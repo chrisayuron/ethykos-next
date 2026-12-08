@@ -133,21 +133,12 @@
               },
               "reflections": {
                 "$activityId": {
-                  ".validate": "$activityId.length <= 40 && newData.hasChildren(['savedAt'])",
-                  "action": {
-                    ".validate": "newData.isString() && newData.val().length <= 2000"
-                  },
-                  "obstacle": {
-                    ".validate": "newData.isString() && newData.val().length <= 2000"
-                  },
-                  "evidence": {
-                    ".validate": "newData.isString() && newData.val().length <= 2000"
-                  },
-                  "savedAt": {
-                    ".validate": "newData.isString() && newData.val().length <= 40"
-                  },
-                  "$other": {
-                    ".validate": false
+                  ".validate": "$activityId.length <= 40 && newData.hasChildren()",
+                  "$field": {
+                    ".validate": "$field.length <= 40 && (newData.isString() ? newData.val().length <= 2000 : (newData.isNumber() || newData.isBoolean() || newData.hasChildren()))",
+                    "$i": {
+                      ".validate": "$i.length <= 3 && ((newData.isNumber() && newData.val() >= -1000000 && newData.val() <= 1000000) || newData.isBoolean() || (newData.isString() && newData.val().length <= 500))"
+                    }
                   }
                 }
               },

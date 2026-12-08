@@ -18,12 +18,12 @@ test('migra progreso antiguo, lo sube con formato válido y lo recupera en otro 
  const compatRef={once:async()=>{const v=(await get(r)).val();return{val:()=>v}},set:v=>{const x=JSON.parse(JSON.stringify(v));x.updatedAt=serverTimestamp();return set(r,x)}};
  await t.startProgressSync({uid:'s1',institutionId:'i1',yearId:'2027',groupId:'6A',ref:compatRef});
  assert.equal(store.ethykosNextDemo,undefined,'clave antigua eliminada tras subir');
- t.state.reflections.commitment={action:'Incluir a alguien',obstacle:'pena',evidence:'clase',savedAt:new Date().toISOString()};t.award('choices',20,'first');
+ t.state.reflections.commitment={action:'Incluir a alguien',obstacle:'pena',evidence:'clase',savedAt:new Date().toISOString()};t.state.reflections.habits={selected:[0,2,3],note:'Saludar a todos'};t.state.reflections.priceGame={openedAt:1765000000000};t.award('choices',20,'first');
  await t.flushProgress();await new Promise(r=>setTimeout(r,800));await t.flushProgress();
- const remote=(await get(r)).val();assert.equal(remote.xp,40);assert.deepEqual(Object.keys(remote.completed).sort(),['choices','meaning']);assert.equal(remote.reflections.commitment.action,'Incluir a alguien');
+ const remote=(await get(r)).val();assert.equal(remote.xp,40);assert.deepEqual(Object.keys(remote.completed).sort(),['choices','meaning']);assert.equal(remote.reflections.commitment.action,'Incluir a alguien');assert.deepEqual(remote.reflections.habits.selected,[0,2,3]);assert.equal(remote.reflections.priceGame.openedAt,1765000000000);
  await t.endProgressSync({clearLocal:true});assert.equal(Object.keys(store).filter(k=>k.startsWith('ethykosNext:progress')).length,0);
  // "otro dispositivo": estado vacío, sin copia local
  Object.assign(t.state,{xp:0,completed:[],completedAt:{},badges:[],reflections:{},lessonProgress:{}});
  await t.startProgressSync({uid:'s1',institutionId:'i1',yearId:'2027',groupId:'6A',ref:compatRef});
- assert.equal(t.state.xp,40);assert.deepEqual([...t.state.completed],['meaning','choices']);assert.equal(t.state.lessonProgress.meaning.stepStates[3].selected,1);
+ assert.equal(t.state.xp,40);assert.deepEqual([...t.state.completed],['meaning','choices']);assert.equal(t.state.lessonProgress.meaning.stepStates[3].selected,1);assert.deepEqual([...t.state.reflections.habits.selected],[0,2,3]);
 });

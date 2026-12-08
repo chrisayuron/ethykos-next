@@ -128,6 +128,13 @@ test('las reglas rechazan progreso con estructura o valores no válidos',async()
  {const {schemaVersion,...sinVersion}=validProgress();await assertFails(set(ref(db,progressPath()),sinVersion));}
  await assertFails(set(ref(db,progressPath()),null));
 });
+test('las reflexiones aceptan campos libres por actividad: textos, números y listas de índices',async()=>{
+ await seedProgressWorld();
+ const db=pinStudent('studentP','instP');
+ await assertSucceeds(set(ref(db,progressPath()),{...validProgress(),reflections:{digital:{ownWords:'Respeto en línea',beforeSharing:'Pregunto antes de publicar'},habits:{selected:[0,2,3]},priceGame:{openedAt:1765000000000}}}));
+ await assertFails(set(ref(db,progressPath()),{...validProgress(),reflections:{habits:{selected:{0:{nested:true}}}}}));
+ await assertFails(set(ref(db,progressPath()),{...validProgress(),reflections:{digital:{['x'.repeat(41)]:'campo demasiado largo'}}}));
+});
 test('docente del grupo lee el progreso del grupo pero no lo modifica; otro docente no lo lee',async()=>{
  await seedProgressWorld();
  const teacher=ctx('teacherP');
