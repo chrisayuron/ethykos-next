@@ -5,50 +5,48 @@ Implementación: `estudiante.html` (arreglos `activities` y `lessonData`).
 
 > **Supuestos marcados con (S):** son decisiones tomadas para poder implementar y deben validarse con el docente.
 
-## Estructura: 8 semanas
+## Estructura: 8 semanas (versión de prueba)
 
-La unidad dura 8 semanas. Cada semana agrupa 1 o más actividades (`weeks` y `activity.week` en `estudiante.html`).
-Una semana queda completa cuando todas sus actividades están completas. Por ahora cada semana tiene una actividad; para agregar otra a una semana basta con crearla en `activities`/`lessonData` con el mismo `week`, en el orden en que debe hacerse.
+Fuente de la secuencia: «Plan de actividades por curso y periodo — Ética 2026» (grado 6.º, periodo 1) y Plan de Área de Ética y Valores 2027 (6.º, periodo I: Génesis 1:26–27, logros 1–4).
+La unidad dura 8 semanas; cada semana agrupa 1 o más actividades (`weeks` y `activity.week` en `estudiante.html`).
+Una semana se completa cuando están completas todas sus actividades **obligatorias**. Las actividades `optional` no bloquean el avance.
 
-| Semana | Momento | Actividades |
-|---|---|---|
-| 1 | Comprender | ¿Qué es la dignidad? |
-| 2 | Discernir | ¿Qué decisión tomarías? |
-| 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir |
-| 4 | Aplicar | Mi compromiso con la dignidad |
-| 5 | Practicar | Acciones cotidianas de respeto |
-| 6 | Transferir | La dignidad también se cuida en entornos digitales |
-| 7 | Conectar | El precio es… |
-| 8 | Reflexionar | Lo que estoy aprendiendo: dignidad en acción |
+Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aquí; **Plataforma** = se hace en Éthykos; **Mixta** = ambas.
+
+| Semana | Momento | Actividad | Lugar | Nota | Criterio de finalización en la app |
+|---|---|---|---|---|---|
+| 1 | Conectar | Autoevaluación inicial (diagnóstico) | Plataforma | No | Preguntas 1, 3 y 4 respondidas; la 2 (experiencia personal) es opcional. (S) |
+| 1 | Comprender | ¿Qué es la dignidad? (lectura PDF) | Plataforma | No | Pregunta respondida + explicación con sus palabras (≥30 caracteres). |
+| 2 | Comprender | Juego de memoria | Clase | No | Confirma participación + elige exactamente las 4 situaciones que respetan la dignidad. |
+| 2 | Discernir | ¿Qué decisión tomarías? | Plataforma | No | 2 elecciones + razón escrita. |
+| 3 | Discernir | **Evaluación 1:** caso de María | Mixta | Sí | 4 respuestas (≥25 caracteres). El docente califica 30/40/30. |
+| 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir | Plataforma | No | Elección + respuesta respetuosa escrita. |
+| 4 | Aplicar | Mini-cartel | Clase | No | Confirma + título (≤6 palabras), frase y consejo. |
+| 4 | Aplicar | Mi compromiso con la dignidad (48 h) | Plataforma | No | Acción, obstáculo y evidencia. |
+| 5 | Comprender | **Evaluación 2:** prueba de 12 preguntas | Plataforma | Sí | Las 12 respondidas. Nota = % de aciertos en escala 0–5 (`scoreCorrect`, `scoreTotal`, `grade05`). Reemplaza o acompaña al Kahoot. (S) |
+| 5 | Practicar | Acciones cotidianas de respeto | Plataforma | No | 2–3 hábitos seguros + plan. |
+| 6 | Aplicar | Teatro relámpago sin palabras | Clase | No | Confirma + qué representaron y qué aprendió. |
+| 6 | Transferir | La dignidad en entornos digitales | Plataforma | No | Decisión + protocolo con ≥3 acciones seguras. |
+| 7 | Aplicar | **Evaluación 3:** cómic | Clase | Sí | Confirma entrega + título, conflicto y resolución. El docente califica 40/30/30. |
+| 7 | Aplicar | **Evaluación 4:** revisión de cuaderno | Clase | Sí | Lista de chequeo de 5 puntos. El docente califica 60/20/20. |
+| 7 | Conectar | El precio es… (complementaria, juego externo) | Mixta | No | Opcional. Reflexión en Éthykos; abrir el juego no la completa. |
+| 8 | Reflexionar | Autoevaluación actitudinal | Mixta | 10 % | 5 aspectos de 1 a 5. La heteroevaluación (30 %) se hace en clase en papel. |
+| 8 | Reflexionar | Lo que estoy aprendiendo: dignidad en acción | Plataforma | No | 5 preguntas de cierre. |
 
 ## Cómo funciona la finalización
 
-Cada actividad está dividida en pasos. El botón «Continuar» solo se habilita cuando el paso cumple su condición:
-
 | Tipo de paso | Condición para avanzar |
 |---|---|
-| `intro` (lectura/caso) | Ninguna. |
-| `link` (juego externo) | Ninguna. Abrir el enlace solo registra `openedAt` como indicador de acceso. |
-| `question` (opción múltiple) | Elegir una respuesta. No se exige acertar: la retroalimentación explica por qué. (S) |
-| `write` (respuesta abierta) | Al menos `minChars` caracteres (20–30). (S) |
-| `pick` (selección múltiple) | Entre `min` y `max` opciones y **ninguna** opción que vulnere la dignidad. |
-| `form` (varias preguntas) | Todas las preguntas obligatorias con al menos `minChars` caracteres (10–25). (S) |
+| `intro` | Ninguna. |
+| `link` | Ninguna. Abrir el enlace registra `openedAt` solo como indicador. |
+| `question` | Elegir una respuesta (no se exige acertar; en la prueba sí cuenta para la nota). |
+| `write` | Al menos `minChars` caracteres. (S) |
+| `pick` | Entre `min` y `max` opciones y ninguna que vulnere la dignidad. |
+| `form` | Campos obligatorios con `minChars`; `maxWords` cuando aplica. (S) |
+| `clase` | El estudiante marca que hizo la actividad en clase (`confirm{paso}`). El docente verifica. (S) |
+| `scale` | Todos los aspectos calificados de 1 a 5. |
 
-La actividad queda completada al terminar el último paso. La siguiente actividad se desbloquea en orden.
-Los mínimos de caracteres solo evitan respuestas vacías; no evalúan la calidad. La valoración la hace el docente.
-
-## Criterios por actividad
-
-| Semana | Actividad | Tiempo (S) | Evidencia registrada | Criterio de finalización |
-|---|---|---|---|---|
-| 1 | ¿Qué es la dignidad? | 30 min | Respuesta a la pregunta de comprensión + `ownWords` | Lee, responde y explica con sus palabras qué significa que toda persona tiene dignidad. |
-| 2 | ¿Qué decisión tomarías? | 25 min | 2 elecciones + `reason` | Elige una alternativa en cada situación y da una razón coherente. |
-| 3 | Mis palabras y acciones pueden dignificar o herir | 25 min | Elección + `response` | Reconoce el impacto de la burla y propone una respuesta respetuosa y segura. |
-| 4 | Mi compromiso con la dignidad | 20 min | `action`, `obstacle`, `evidence` (+ `followUp` opcional) | Compromiso concreto para 24–48 h, obstáculo con estrategia y evidencia observable. |
-| 5 | Acciones cotidianas de respeto | 25 min | Elección + `habits` (2–3) + `when`, `tracking` | Identifica hábitos que protegen la dignidad y planea su práctica y seguimiento de 3 días. |
-| 6 | La dignidad también se cuida en entornos digitales (**nueva**) | 30 min | 2 elecciones + `protocol` (≥3 acciones seguras) + `beforeSharing` | Decide ante el caso del chat y selecciona solo acciones seguras. |
-| 7 | El precio es… | 40 min | `openedAt` (indicador) + elección + `r2`, `r3` (`r1` opcional) | Reflexión respondida en Éthykos. Abrir o terminar el juego **no** completa la actividad. |
-| 8 | Lo que estoy aprendiendo: dignidad en acción | 25 min | `before`, `now`, `change`, `exclusion`, `evidence` | Reflexión de cierre completa y compromiso observable. No se califica la confesión ni se exige respuesta religiosa. |
+Los mínimos de caracteres solo evitan respuestas vacías; la valoración la hace el docente.
 
 ## Reglas de privacidad aplicadas
 
