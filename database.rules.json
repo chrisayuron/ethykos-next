@@ -101,6 +101,94 @@
           }
         }
       }
+    },
+    "studentProgress": {
+      ".read": "auth != null && auth.uid === '8mheoQqcekSQkpK5S8qTonUWKt83'",
+      "$institutionId": {
+        "$yearId": {
+          "$groupId": {
+            ".read": "auth != null && (auth.uid === '8mheoQqcekSQkpK5S8qTonUWKt83' || (auth.token.email_verified === true && root.child('memberships').child(auth.uid).child($institutionId).child('status').val() === 'active' && root.child('memberships').child(auth.uid).child($institutionId).child('role').val() === 'teacher' && root.child('institutions').child($institutionId).child('profile').child('activeAcademicYearId').val() === $yearId && root.child('academicYears').child($institutionId).child($yearId).child('profile').child('status').val() === 'active' && root.child('academicYears').child($institutionId).child($yearId).child('groups').child($groupId).child('profile').child('status').val() === 'active' && root.child('academicYears').child($institutionId).child($yearId).child('groups').child($groupId).child('teacher').child('uid').val() === auth.uid && root.child('academicYears').child($institutionId).child($yearId).child('groups').child($groupId).child('teacher').child('status').val() === 'active'))",
+            "$studentUid": {
+              ".read": "auth != null && (auth.uid === '8mheoQqcekSQkpK5S8qTonUWKt83' || (auth.uid === $studentUid && (auth.token.email_verified === true || (auth.token.role === 'student' && auth.token.institutionId === $institutionId)) && root.child('memberships').child(auth.uid).child($institutionId).child('status').val() === 'active' && root.child('memberships').child(auth.uid).child($institutionId).child('role').val() === 'student' && root.child('institutions').child($institutionId).child('profile').child('activeAcademicYearId').val() === $yearId && root.child('academicYears').child($institutionId).child($yearId).child('profile').child('status').val() === 'active' && root.child('academicYears').child($institutionId).child($yearId).child('groups').child($groupId).child('profile').child('status').val() === 'active' && root.child('academicYears').child($institutionId).child($yearId).child('groups').child($groupId).child('enrollments').child($studentUid).child('status').val() === 'active'))",
+              ".write": "auth != null && (auth.uid === '8mheoQqcekSQkpK5S8qTonUWKt83' || (newData.exists() && auth.uid === $studentUid && (auth.token.email_verified === true || (auth.token.role === 'student' && auth.token.institutionId === $institutionId)) && root.child('memberships').child(auth.uid).child($institutionId).child('status').val() === 'active' && root.child('memberships').child(auth.uid).child($institutionId).child('role').val() === 'student' && root.child('institutions').child($institutionId).child('profile').child('activeAcademicYearId').val() === $yearId && root.child('academicYears').child($institutionId).child($yearId).child('profile').child('status').val() === 'active' && root.child('academicYears').child($institutionId).child($yearId).child('groups').child($groupId).child('profile').child('status').val() === 'active' && root.child('academicYears').child($institutionId).child($yearId).child('groups').child($groupId).child('enrollments').child($studentUid).child('status').val() === 'active'))",
+              ".validate": "newData.hasChildren(['schemaVersion', 'updatedAt'])",
+              "schemaVersion": {
+                ".validate": "newData.val() === 1"
+              },
+              "updatedAt": {
+                ".validate": "newData.val() === now"
+              },
+              "xp": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+              },
+              "completed": {
+                "$activityId": {
+                  ".validate": "$activityId.length <= 40 && newData.isNumber() && newData.val() <= now"
+                }
+              },
+              "badges": {
+                "$badgeId": {
+                  ".validate": "$badgeId.length <= 40 && newData.val() === true"
+                }
+              },
+              "reflections": {
+                "$activityId": {
+                  ".validate": "$activityId.length <= 40 && newData.hasChildren(['savedAt'])",
+                  "action": {
+                    ".validate": "newData.isString() && newData.val().length <= 2000"
+                  },
+                  "obstacle": {
+                    ".validate": "newData.isString() && newData.val().length <= 2000"
+                  },
+                  "evidence": {
+                    ".validate": "newData.isString() && newData.val().length <= 2000"
+                  },
+                  "savedAt": {
+                    ".validate": "newData.isString() && newData.val().length <= 40"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              },
+              "lessonProgress": {
+                "$activityId": {
+                  ".validate": "$activityId.length <= 40",
+                  "step": {
+                    ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50"
+                  },
+                  "selected": {
+                    ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20"
+                  },
+                  "answered": {
+                    ".validate": "newData.isBoolean()"
+                  },
+                  "stepStates": {
+                    "$step": {
+                      ".validate": "$step.length <= 2",
+                      "selected": {
+                        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20"
+                      },
+                      "answered": {
+                        ".validate": "newData.isBoolean()"
+                      },
+                      "$other": {
+                        ".validate": false
+                      }
+                    }
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
