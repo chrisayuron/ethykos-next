@@ -12,9 +12,9 @@
 <div class="app">
 <header class="topbar"><div class="brand"><div class="brandmark">✦</div><div>Éthykos<small>La Ruta del Carácter</small></div></div><div class="topstats"><div class="stat">⚡ <b id="topXp">0</b> <span>XP</span></div><div class="stat">🏅 <b id="topBadges">0</b></div></div></header>
 <main id="mapScreen" class="screen active"><div class="layout"><section>
-<div class="hero"><div class="hero-row"><div><div class="eyebrow">Grado 6.º · Unidad 1 · Dignidad</div><h1>Mi dignidad y la de los demás<br>importan.</h1><p>Explora el valor de cada persona, cómo expresar respeto y cómo actuar ante situaciones que afectan la dignidad propia y ajena.</p></div><div class="hero-icon">🌱</div></div><div class="progressline"><span id="heroProgress" style="width:0%"></span></div><div class="progresscaption"><span id="progressText">0 de 8 actividades completadas</span><span id="progressPct">0%</span></div></div>
+<div class="hero"><div class="hero-row"><div><div class="eyebrow">Grado 6.º · Unidad 1 · Dignidad</div><h1>Mi dignidad y la de los demás<br>importan.</h1><p>Explora el valor de cada persona, cómo expresar respeto y cómo actuar ante situaciones que afectan la dignidad propia y ajena.</p></div><div class="hero-icon">🌱</div></div><div class="progressline"><span id="heroProgress" style="width:0%"></span></div><div class="progresscaption"><span id="progressText">0 de 8 semanas completadas</span><span id="progressPct">0%</span></div></div>
 <div class="section-head"><div><div class="eyebrow">Tu camino</div><h2>El mundo de la Dignidad</h2><p>Avanza paso a paso. Cada decisión te enseña algo.</p></div></div>
-<div class="map-card"><div class="worldbar"><div class="worldicon">🧭</div><div><strong>SEMANA 1 · DESCUBRIR</strong><small>Conócete, decide y empieza a actuar.</small></div></div><div class="nodes" id="nodesA"></div><div class="node-side"><span>🎒</span><div><strong>Desafío de la semana</strong><small>Completa una misión y registra lo que aprendiste.</small></div></div><div class="worldbar gold"><div class="worldicon">🌟</div><div><strong>SEMANA 2 · PONER EN PRÁCTICA</strong><small>La dignidad se reconoce en nuestras decisiones cotidianas.</small></div></div><div class="nodes" id="nodesB"></div></div>
+<div class="map-card" id="weeksMap"></div>
 </section><aside class="sidebar"><div class="sidecard"><div class="avatar">🦊</div><div id="studentProfileName" style="font-size:15px;font-weight:900;color:var(--ink);margin:-2px 0 12px;display:none"></div><div id="syncStatus" class="sub" role="status" aria-live="polite" style="font-size:12px;margin:-6px 0 12px;display:none"></div><div class="eyebrow">Tu perfil de aventura</div><h3>Explorador del carácter</h3><p class="sub" style="font-size:13px">Grado 6.º</p><div class="profileline"><span>Nivel <b id="levelNum">1</b></span><b id="levelLabel">Semilla</b></div><div class="mini-progress"><span id="levelProgress" style="width:0%"></span></div><div class="profileline"><span id="levelXp">0 / 100 XP</span><span>⚡</span></div><div style="margin-top:18px;font-weight:850;font-size:13px">Tus insignias</div><div class="badge-list" id="badgeList"><div class="badge-icon muted" title="Primera lección">📘</div><div class="badge-icon muted" title="Misión práctica">🌱</div><div class="badge-icon muted" title="Buen razonamiento">🧠</div></div><button id="studentLogout" class="btn btn-light full" style="margin-top:18px;display:none">Cerrar sesión</button></div><div class="sidecard tip"><div class="eyebrow">Una idea para recordar</div><h3>Toda persona merece respeto</h3><p>Reconocer la dignidad implica tratar a cada persona con respeto, escuchar sin humillar y comprender que el valor de alguien no depende de sus capacidades, apariencia o popularidad.</p></div><div class="sidecard"><div style="font-size:23px;margin-bottom:7px">🎯</div><h3>Tu misión de hoy</h3><p class="sub" style="font-size:13px;margin-bottom:14px">Identifica una acción concreta con la que puedas proteger la dignidad de alguien en tu entorno escolar.</p><button class="btn btn-primary full" id="startMission">Ver mi misión</button></div></aside></div><footer class="footer-note">Éthykos Next · Tu progreso se guarda en tu cuenta.</footer></main>
 <section id="lessonScreen" class="screen"><div class="lesson-layout"><button class="back" id="backMap">← Volver a la ruta</button><div class="lesson-hero"><div class="big" id="lessonEmoji">🌱</div><div><div class="eyebrow" id="lessonEyebrow">LECCIÓN 1 · DESCUBRIR</div><h1 id="lessonTitle" style="font-size:29px">La dignidad empieza por reconocer el valor de cada persona</h1><p id="lessonSubtitle">Comprende por qué cada persona merece respeto.</p></div></div><div class="stepbar" id="stepbar"><span class="on"></span><span></span><span></span><span></span></div><div id="lessonContent"></div></div></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="modalback" id="modalBack"><div class="modal"><div class="modal-icon" id="modalIcon">🔒</div><h2 id="modalTitle">Actividad bloqueada</h2><p id="modalText">Completa la actividad anterior para continuar.</p><button class="btn btn-primary full" id="modalClose">Entendido</button></div></div>
@@ -37,7 +37,7 @@ const activities=[
   "emoji": "🧩",
   "title": "¿Qué decisión tomarías?",
   "desc": "Un dilema cotidiano",
-  "week": 1,
+  "week": 2,
   "type": "lesson",
   "minutes": 25,
   "criteria": "Elige una alternativa en cada situación y escribe una razón que explique tu decisión."
@@ -47,7 +47,7 @@ const activities=[
   "emoji": "🔎",
   "title": "Mis palabras y acciones pueden dignificar o herir",
   "desc": "Reconoce las consecuencias",
-  "week": 1,
+  "week": 3,
   "type": "lesson",
   "minutes": 25,
   "criteria": "Reconoce el efecto de una burla y propone una respuesta respetuosa y segura."
@@ -57,7 +57,7 @@ const activities=[
   "emoji": "🎯",
   "title": "Mi compromiso con la dignidad",
   "desc": "Elige una acción concreta",
-  "week": 1,
+  "week": 4,
   "type": "mission",
   "minutes": 20,
   "criteria": "Registra un compromiso concreto para las próximas 24 a 48 horas, una dificultad posible con su estrategia y cómo sabrás que lo cumpliste."
@@ -67,7 +67,7 @@ const activities=[
   "emoji": "🗓️",
   "title": "Acciones cotidianas de respeto",
   "desc": "Construye una rutina",
-  "week": 2,
+  "week": 5,
   "type": "lesson",
   "minutes": 25,
   "criteria": "Elige de dos a tres hábitos que protegen la dignidad y planea cuándo los practicarás y cómo harás seguimiento."
@@ -77,7 +77,7 @@ const activities=[
   "emoji": "📱",
   "title": "La dignidad también se cuida en entornos digitales",
   "desc": "Chats, redes y videojuegos",
-  "week": 2,
+  "week": 6,
   "type": "lesson",
   "minutes": 30,
   "criteria": "Decide qué hacer ante el caso del chat y arma tu protocolo eligiendo solo acciones seguras."
@@ -87,7 +87,7 @@ const activities=[
   "emoji": "🏷️",
   "title": "El precio es…",
   "desc": "Juego externo y reflexión",
-  "week": 2,
+  "week": 7,
   "type": "external",
   "minutes": 40,
   "criteria": "Participa en el juego cuando tu docente lo indique y responde aquí la reflexión. Abrir el juego no completa la actividad."
@@ -97,15 +97,66 @@ const activities=[
   "emoji": "🌟",
   "title": "Lo que estoy aprendiendo: dignidad en acción",
   "desc": "Cierra tu primera ruta",
-  "week": 2,
+  "week": 8,
   "type": "reflection",
   "minutes": 25,
   "criteria": "Responde las preguntas de cierre y escribe un compromiso que se pueda observar."
  }
 ];
+/* La unidad dura 8 semanas; cada semana agrupa 1 o más actividades (activity.week). Una semana se completa cuando todas sus actividades están completas. */
+const weeks=[
+ {
+  "n": 1,
+  "icon": "💡",
+  "moment": "COMPRENDER",
+  "summary": "Descubre qué es la dignidad y por qué toda persona la tiene."
+ },
+ {
+  "n": 2,
+  "icon": "🧩",
+  "moment": "DISCERNIR",
+  "summary": "Analiza decisiones ante la exclusión y sus consecuencias."
+ },
+ {
+  "n": 3,
+  "icon": "🔎",
+  "moment": "REFLEXIONAR",
+  "summary": "Reconoce el efecto de las palabras y las burlas."
+ },
+ {
+  "n": 4,
+  "icon": "🎯",
+  "moment": "APLICAR",
+  "summary": "Convierte lo aprendido en un compromiso concreto."
+ },
+ {
+  "n": 5,
+  "icon": "🗓️",
+  "moment": "PRACTICAR",
+  "summary": "Construye hábitos cotidianos de respeto."
+ },
+ {
+  "n": 6,
+  "icon": "📱",
+  "moment": "TRANSFERIR",
+  "summary": "Cuida la dignidad en chats, redes y videojuegos."
+ },
+ {
+  "n": 7,
+  "icon": "🏷️",
+  "moment": "CONECTAR",
+  "summary": "Distingue entre el precio de un objeto y el valor de una persona."
+ },
+ {
+  "n": 8,
+  "icon": "🌟",
+  "moment": "REFLEXIONAR",
+  "summary": "Integra lo aprendido y define tu siguiente paso."
+ }
+];
 const lessonData={
  "meaning": {
-  "eyebrow": "ACTIVIDAD 1 · COMPRENDER",
+  "eyebrow": "SEMANA 1 · COMPRENDER",
   "title": "La dignidad: el valor de cada persona",
   "subtitle": "Lee, analiza y aplica el concepto a una situación nueva.",
   "closing": "Explicaste con tus palabras qué es la dignidad. Recuerda: no se gana ni se pierde; es el valor que toda persona tiene.",
@@ -167,7 +218,7 @@ const lessonData={
   ]
  },
  "choices": {
-  "eyebrow": "ACTIVIDAD 2 · DISCERNIR",
+  "eyebrow": "SEMANA 2 · DISCERNIR",
   "title": "¿Qué decisión tomarías?",
   "subtitle": "Un dilema cotidiano: respeto y diferencias.",
   "closing": "Analizaste alternativas y explicaste tu decisión. Pensar en las consecuencias antes de actuar es una forma de cuidar la dignidad.",
@@ -239,7 +290,7 @@ const lessonData={
   ]
  },
  "consequences": {
-  "eyebrow": "ACTIVIDAD 3 · REFLEXIONAR",
+  "eyebrow": "SEMANA 3 · REFLEXIONAR",
   "title": "Mis palabras y acciones pueden dignificar o herir",
   "subtitle": "Reconoce cómo el trato cotidiano afecta a otras personas.",
   "closing": "Reconociste el impacto de una burla y propusiste una respuesta respetuosa. Cuidar las palabras también es cuidar a las personas.",
@@ -290,7 +341,7 @@ const lessonData={
   ]
  },
  "commitment": {
-  "eyebrow": "ACTIVIDAD 4 · APLICAR",
+  "eyebrow": "SEMANA 4 · APLICAR",
   "title": "Mi compromiso con la dignidad",
   "subtitle": "Lleva lo aprendido a una situación real.",
   "xp": 30,
@@ -341,7 +392,7 @@ const lessonData={
   ]
  },
  "habits": {
-  "eyebrow": "ACTIVIDAD 5 · PRACTICAR",
+  "eyebrow": "SEMANA 5 · PRACTICAR",
   "title": "Acciones cotidianas de respeto",
   "subtitle": "El respeto se demuestra en decisiones pequeñas y repetidas.",
   "xp": 20,
@@ -444,7 +495,7 @@ const lessonData={
   ]
  },
  "digital": {
-  "eyebrow": "ACTIVIDAD 6 · TRANSFERIR",
+  "eyebrow": "SEMANA 6 · TRANSFERIR",
   "title": "La dignidad también se cuida en entornos digitales",
   "subtitle": "Chats, redes, videojuegos y publicaciones también son espacios de respeto.",
   "closing": "Armaste tu protocolo digital. Recuerda: antes de reenviar, piensa en la persona que está detrás de la pantalla.",
@@ -563,7 +614,7 @@ const lessonData={
   ]
  },
  "priceGame": {
-  "eyebrow": "ACTIVIDAD 7 · CONECTAR Y REFLEXIONAR",
+  "eyebrow": "SEMANA 7 · CONECTAR Y REFLEXIONAR",
   "title": "El precio es…",
   "subtitle": "El precio de un objeto no es el valor de una persona.",
   "xp": 20,
@@ -635,7 +686,7 @@ const lessonData={
   ]
  },
  "reflection": {
-  "eyebrow": "ACTIVIDAD 8 · REFLEXIONAR",
+  "eyebrow": "SEMANA 8 · REFLEXIONAR",
   "title": "Lo que estoy aprendiendo: dignidad en acción",
   "subtitle": "Reconoce tu progreso y elige tu siguiente paso.",
   "xp": 30,
@@ -736,8 +787,9 @@ async function endProgressSync({clearLocal}={}){try{await Promise.race([flushPro
  if(clearLocal&&cloudSynced&&!remoteSaveTimer){const key=progressCacheKey();if(key)try{localStorage.removeItem(key)}catch(e){}}progressCtx=null}
 window.addEventListener('pagehide',()=>{if(remoteSaveTimer)pushRemote()});
 function unlocked(i){return i===0||state.completed.includes(activities[i-1].id)}function getStatus(a,i){if(state.completed.includes(a.id))return'done';if(unlocked(i))return'current';return'locked'}
-function renderNodes(){for(const [week,target] of [[1,'nodesA'],[2,'nodesB']]){const arr=activities.map((a,i)=>({...a,i})).filter(a=>a.week===week);$(target).innerHTML=arr.map((a,j)=>{const s=getStatus(a,a.i),cls=s==='done'?'done':s==='current'?'current':'locked',label=s==='done'?'✓':s==='current'?'▶':'🔒';return `${j>0?`<div class="connector ${getStatus(arr[j-1],arr[j-1].i)==='done'?'done':''}"></div>`:''}<div class="node-wrap"><button class="node ${cls}" data-node="${a.id}" ${s==='locked'?'disabled':''} aria-label="Actividad ${a.i+1}: ${a.title}${s==='locked'?', bloqueada':''}">${a.emoji}<span class="node-num">${label}</span></button><div class="node-label">${a.i+1}. ${a.title}</div><div class="node-desc">${s==='done'?'Actividad completada':`${a.desc} · ${a.minutes} min`}</div></div>`}).join('')}}
-function render(){const count=activities.filter(a=>state.completed.includes(a.id)).length,pct=Math.round(count/activities.length*100),level=Math.floor(state.xp/100)+1,within=state.xp%100; $('topXp').textContent=state.xp;$('topBadges').textContent=state.badges.length;$('heroProgress').style.width=pct+'%';$('progressText').textContent=`${count} de ${activities.length} actividades completadas`;$('progressPct').textContent=pct+'%';$('levelNum').textContent=level;$('levelLabel').textContent=['Semilla','Brote','Explorador','Guardián','Inspirador'][Math.min(level-1,4)];$('levelProgress').style.width=within+'%';$('levelXp').textContent=`${within} / 100 XP`;const icons=[['first','📘'],['mission','🌱'],['thinker','🧠']];$('badgeList').innerHTML=icons.map(([id,icon])=>`<div class="badge-icon ${state.badges.includes(id)?'':'muted'}" title="${({first:'Primera actividad',mission:'Misión práctica',thinker:'Buen razonamiento'})[id]}">${icon}</div>`).join('');renderNodes()}
+function weekDone(w){const arr=activities.filter(a=>a.week===w.n);return arr.length>0&&arr.every(a=>state.completed.includes(a.id))}
+function renderNodes(){$('weeksMap').innerHTML=weeks.map((w,k)=>{const arr=activities.map((a,i)=>({...a,i})).filter(a=>a.week===w.n),done=arr.filter(a=>state.completed.includes(a.id)).length;return `<div class="worldbar ${weekDone(w)?'gold':''}" style="${k>0?'margin-top:14px':''}"><div class="worldicon">${weekDone(w)?'✅':w.icon}</div><div><strong>SEMANA ${w.n} · ${w.moment}</strong><small>${w.summary} · ${done} de ${arr.length} ${arr.length===1?'actividad':'actividades'}</small></div></div><div class="nodes">${arr.map((a,j)=>{const s=getStatus(a,a.i),cls=s==='done'?'done':s==='current'?'current':'locked',label=s==='done'?'✓':s==='current'?'▶':'🔒';return `${j>0?`<div class="connector ${getStatus(arr[j-1],arr[j-1].i)==='done'?'done':''}"></div>`:''}<div class="node-wrap"><button class="node ${cls}" data-node="${a.id}" ${s==='locked'?'disabled':''} aria-label="Semana ${w.n}: ${a.title}${s==='locked'?', bloqueada':''}">${a.emoji}<span class="node-num">${label}</span></button><div class="node-label">${a.title}</div><div class="node-desc">${s==='done'?'Actividad completada':`${a.desc} · ${a.minutes} min`}</div></div>`}).join('')}</div>`}).join('')}
+function render(){const count=activities.filter(a=>state.completed.includes(a.id)).length,pct=Math.round(count/activities.length*100),level=Math.floor(state.xp/100)+1,within=state.xp%100; $('topXp').textContent=state.xp;$('topBadges').textContent=state.badges.length;$('heroProgress').style.width=pct+'%';$('progressText').textContent=`${weeks.filter(weekDone).length} de ${weeks.length} semanas completadas`;$('progressPct').textContent=pct+'%';$('levelNum').textContent=level;$('levelLabel').textContent=['Semilla','Brote','Explorador','Guardián','Inspirador'][Math.min(level-1,4)];$('levelProgress').style.width=within+'%';$('levelXp').textContent=`${within} / 100 XP`;const icons=[['first','📘'],['mission','🌱'],['thinker','🧠']];$('badgeList').innerHTML=icons.map(([id,icon])=>`<div class="badge-icon ${state.badges.includes(id)?'':'muted'}" title="${({first:'Primera actividad',mission:'Misión práctica',thinker:'Buen razonamiento'})[id]}">${icon}</div>`).join('');renderNodes()}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2600)}function award(id,xp,badge){if(!state.completed.includes(id)){state.completed.push(id);state.completedAt[id]=Date.now();state.xp+=xp;if(badge&&!state.badges.includes(badge))state.badges.push(badge);save();render();toast(`¡Actividad completada! +${xp} XP`)}else toast('Ya completaste esta actividad. ¡Puedes repasar cuando quieras!')}
 function openNode(id){const i=activities.findIndex(a=>a.id===id);if(i<0)return;if(!unlocked(i)){$('modalIcon').textContent='🔒';$('modalTitle').textContent='¡Sigue tu ruta!';$('modalText').textContent='Completa la actividad anterior para desbloquear esta. Cada paso te prepara para el siguiente.';$('modalBack').classList.add('open');return}state.activeId=id;const saved=state.lessonProgress[id]||{};state.step=Math.min(Math.max(Number(saved.step)||0,0),lessonData[id].sections.length-1);renderLesson()}
 function setScreen(id){['mapScreen','lessonScreen'].forEach(s=>$(s).classList.toggle('active',s===id));window.scrollTo({top:0,behavior:'smooth'})}

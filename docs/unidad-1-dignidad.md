@@ -5,6 +5,22 @@ Implementación: `estudiante.html` (arreglos `activities` y `lessonData`).
 
 > **Supuestos marcados con (S):** son decisiones tomadas para poder implementar y deben validarse con el docente.
 
+## Estructura: 8 semanas
+
+La unidad dura 8 semanas. Cada semana agrupa 1 o más actividades (`weeks` y `activity.week` en `estudiante.html`).
+Una semana queda completa cuando todas sus actividades están completas. Por ahora cada semana tiene una actividad; para agregar otra a una semana basta con crearla en `activities`/`lessonData` con el mismo `week`, en el orden en que debe hacerse.
+
+| Semana | Momento | Actividades |
+|---|---|---|
+| 1 | Comprender | ¿Qué es la dignidad? |
+| 2 | Discernir | ¿Qué decisión tomarías? |
+| 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir |
+| 4 | Aplicar | Mi compromiso con la dignidad |
+| 5 | Practicar | Acciones cotidianas de respeto |
+| 6 | Transferir | La dignidad también se cuida en entornos digitales |
+| 7 | Conectar | El precio es… |
+| 8 | Reflexionar | Lo que estoy aprendiendo: dignidad en acción |
+
 ## Cómo funciona la finalización
 
 Cada actividad está dividida en pasos. El botón «Continuar» solo se habilita cuando el paso cumple su condición:
@@ -23,7 +39,7 @@ Los mínimos de caracteres solo evitan respuestas vacías; no evalúan la calida
 
 ## Criterios por actividad
 
-| # | Actividad | Tiempo (S) | Evidencia registrada | Criterio de finalización |
+| Semana | Actividad | Tiempo (S) | Evidencia registrada | Criterio de finalización |
 |---|---|---|---|---|
 | 1 | ¿Qué es la dignidad? | 30 min | Respuesta a la pregunta de comprensión + `ownWords` | Lee, responde y explica con sus palabras qué significa que toda persona tiene dignidad. |
 | 2 | ¿Qué decisión tomarías? | 25 min | 2 elecciones + `reason` | Elige una alternativa en cada situación y da una razón coherente. |
