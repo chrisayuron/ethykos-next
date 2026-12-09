@@ -75,3 +75,11 @@ test('bloquea acceso cuando la fecha final del año lectivo ya pasó en Colombia
  const app=fakeApp({data:{memberships:{'teacher-1':{schoolA:{role:'teacher',status:'active'}}},institutions:{schoolA:{profile:{name:'Colegio A',status:'active',academicYear:'2027'}}},academicYears:{schoolA:{2027:{profile:{status:'active',startsAt:'2020-01-01',endsAt:end},groups:{'6A':{profile:{status:'active'},teacher:{uid:'teacher-1',status:'active'}}}}}}}});
  assert.equal((await listActiveInstitutionContexts('teacher-1',app)).length,0);
 });
+
+test('el contexto del estudiante incluye el grupo de su matrícula activa',async()=>{
+ const app=fakeApp({token:{uid:'student-1',role:'student',institutionId:'schoolA'},data:{memberships:{'student-1':{schoolA:{role:'student',status:'active'}}},institutions:{schoolA:{profile:{name:'Colegio A',status:'active',academicYear:'2027'}}},academicYears:{schoolA:{2027:{profile:{status:'active'},groups:{'6A':{profile:{status:'active'},enrollments:{'student-2':{status:'active'}}},'6B':{profile:{status:'active'},enrollments:{'student-1':{status:'active'}}},'6C':{profile:{status:'inactive'},enrollments:{'student-1':{status:'active'}}}}}}}}});
+ const [context]=await listActiveInstitutionContexts('student-1',app);
+ assert.equal(context.groupId,'6B');
+ assert.deepEqual(context.groupIds,['6B']);
+ assert.equal(context.institution.academicYear,'2027');
+});
