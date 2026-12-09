@@ -30,7 +30,7 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 | 7 | Aplicar | **Evaluación 3:** cómic | Clase | Sí | Consigna y rúbrica; el cómic se entrega al docente (40/30/30). Sin campos de respuesta. |
 | 7 | Aplicar | **Evaluación 4:** revisión de cuaderno | Clase | Sí | Lista de chequeo de 5 puntos. El docente califica 60/20/20. |
 | 7 | Conectar | El precio es… (complementaria, juego externo) | Mixta | No | Opcional. Reflexión en Éthykos; abrir el juego no la completa. |
-| 8 | Reflexionar | Autoevaluación actitudinal | Plataforma | 10 % | 5 aspectos calificados de 1 a 20 (`selfScores20`). No se hace heteroevaluación. Ítems provisionales hasta recibir el formato de autoevaluación del docente. (S) |
+| 8 | Reflexionar | Autoevaluación actitudinal | Plataforma | 10 % | 5 aspectos del formato de autoevaluación de Ética (respeto por la clase, trabajo autónomo, participación, uso del material, seguimiento de instrucciones), calificados de 1 a 20 (`selfScores20`), y 5 preguntas abiertas (2 obligatorias). Al terminar se muestran fortalezas (≥18) y oportunidades de mejora (≤14). No se hace heteroevaluación. |
 | 8 | Reflexionar | Lo que estoy aprendiendo: dignidad en acción | Plataforma | No | 5 preguntas de cierre. |
 
 ## Cómo funciona la finalización
