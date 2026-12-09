@@ -17,7 +17,7 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 |---|---|---|---|---|---|
 | 1 | Conectar | Autoevaluación inicial (diagnóstico) | Plataforma | No | Preguntas 1, 3 y 4 respondidas; la 2 (experiencia personal) es opcional. (S) |
 | 1 | Comprender | ¿Qué es la dignidad? (lectura PDF) | Plataforma | No | Pregunta respondida + explicación con sus palabras (≥30 caracteres). |
-| 2 | Comprender | Juego de memoria digital por turnos (2–5 jugadores en un mismo dispositivo) | Plataforma | No | Encontrar las 8 parejas situación ↔ significado (`memoryDone`, `memoryScores`) o marcar que se jugó con tarjetas físicas; luego elegir las 4 situaciones que respetan la dignidad. |
+| 2 | Comprender | Juego de memoria por turnos (1–5 jugadores en un mismo dispositivo), en página independiente `juegos/memoria-dignidad/` | Plataforma | No | Terminar el juego en cualquier nivel (6, 8 o 12 parejas); el juego avisa a la actividad con `postMessage` (respaldo: `localStorage` `ethykosMemoriaDignidad`) y se guardan `memoryDone`, `memoryPairs`, `memoryMoves`, `memoryScores`. O marcar que se jugó con tarjetas físicas. Luego elegir las 4 situaciones que respetan la dignidad. |
 | 2 | Discernir | ¿Qué decisión tomarías? | Plataforma | No | 2 elecciones + razón escrita. |
 | 3 | Discernir | **Evaluación 1:** caso de María | Mixta | Sí | 4 respuestas (≥25 caracteres). El docente califica 30/40/30. |
 | 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir | Plataforma | No | Elección + respuesta respetuosa escrita. |
@@ -45,7 +45,7 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 | `form` | Campos obligatorios con `minChars`; `maxWords` cuando aplica. (S) |
 | `clase` | Indicaciones de una actividad práctica o de experiencia, con el recuadro de evidencia (cuaderno o entrega). No lleva campos de respuesta; se completa al leerla. |
 | `scale` | Todos los aspectos calificados con un entero de 1 a `max` (5 por defecto; 20 en la autoevaluación). |
-| `memory` | Juego completo (8 parejas) o casilla de juego con tarjetas físicas. |
+| `memory` | Abre el juego independiente (`href`); se completa cuando llega el resultado del juego o con la casilla de juego con tarjetas físicas. |
 
 En los pasos `write` y `form` se muestra el recuadro «En tu cuaderno»: fecha, tema y nombre de la actividad, para copiar las respuestas y presentarlas al profesor.
 

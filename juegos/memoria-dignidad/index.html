@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memoria de la dignidad · Juego en grupo</title>
+<meta name="description" content="Juego de memoria por turnos para 1 a 5 jugadores: une cada situación con lo que significa para la dignidad.">
+<style>
+:root{--night:#14213d;--night2:#1d2f55;--ink:#14213d;--cream:#fff8ec;--sun:#ffb703;--coral:#fb6f5b;--teal:#2ec4b6;--sky:#8ecae6;--white:#fff;--radius:18px;--shadow:0 14px 34px #0b14304d}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Nunito","Segoe UI Rounded","Trebuchet MS",system-ui,sans-serif;color:var(--white);background:radial-gradient(1200px 700px at 15% -10%,#2b4a86 0,transparent 60%),radial-gradient(900px 600px at 110% 110%,#7a3b69 0,transparent 55%),var(--night);min-height:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.screen{display:none;min-height:100vh;min-height:100dvh}.screen.on{display:flex}
+.btn{border-radius:999px;padding:12px 22px;font-weight:800;font-size:16px;background:#ffffff1f;color:var(--white);transition:transform .12s,background .2s}
+.btn:hover{background:#ffffff33}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--sun);color:var(--night);box-shadow:0 6px 0 #c98a00}.btn.main:hover{background:#ffc53d}
+.btn.small{padding:8px 14px;font-size:14px}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:#ffffff1f;font-size:19px;display:grid;place-items:center}
+.icon-btn:hover{background:#ffffff33}
+/* Portada */
+#setup{flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;gap:22px;text-align:center}
+.logo{font-size:56px;line-height:1;filter:drop-shadow(0 6px 10px #0006)}
+h1{margin:0;font-size:clamp(30px,6vw,52px);letter-spacing:-.5px;line-height:1.05}
+h1 span{color:var(--sun)}
+.lead{margin:0;max-width:620px;color:#dbe4ff;font-size:clamp(15px,2.2vw,18px);line-height:1.5}
+.panel{background:#ffffff14;border:1px solid #ffffff26;border-radius:24px;padding:20px;width:min(640px,100%);backdrop-filter:blur(6px);display:grid;gap:18px;text-align:left}
+.panel h2{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:var(--sky)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:#ffffff1a;border-radius:14px;padding:10px 14px;font-weight:800;min-width:54px}
+.seg button.on{background:var(--sun);color:var(--night)}
+.seg small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.names label{display:flex;align-items:center;gap:8px;background:#ffffff12;border-radius:14px;padding:6px 10px}
+.names input{flex:1;min-width:0;background:transparent;border:0;border-bottom:2px solid #ffffff40;color:var(--white);font:inherit;font-weight:700;padding:6px 2px}
+.names input:focus{outline:none;border-color:var(--sun)}
+.dot{width:16px;height:16px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px #ffffff30}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(640px,100%)}
+.how div{background:#ffffff10;border-radius:16px;padding:12px;font-size:13.5px;line-height:1.35;color:#dbe4ff}
+.how b{display:block;font-size:22px;margin-bottom:4px}
+@media(max-width:560px){.how{grid-template-columns:1fr}}
+/* Juego */
+#game{flex-direction:column;height:100vh;height:100dvh;padding:10px clamp(8px,2vw,22px) 12px;gap:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .title{font-weight:900;font-size:18px;margin-right:auto;white-space:nowrap}
+.top .title span{color:var(--sun)}
+.stats{display:flex;gap:8px;font-weight:800;font-size:14px}
+.stats span{background:#ffffff1a;border-radius:999px;padding:7px 12px}
+.players{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.player{display:flex;align-items:center;gap:8px;background:#ffffff14;border-radius:999px;padding:6px 14px 6px 8px;font-weight:800;transition:transform .25s,background .25s;border:2px solid transparent}
+.player .score{background:#0003;border-radius:999px;padding:1px 9px;font-size:15px}
+.player.turn{background:var(--white);color:var(--night);transform:scale(1.08);border-color:var(--pc)}
+.player.turn .score{background:var(--pc);color:var(--white)}
+.turn-msg{text-align:center;font-weight:800;font-size:clamp(15px,2.4vw,19px);min-height:1.4em}
+.board-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.board{display:grid;gap:var(--gap,10px);grid-template-columns:repeat(var(--cols),var(--cw));grid-auto-rows:var(--ch)}
+.card{perspective:900px;background:none;padding:0;width:var(--cw);height:var(--ch)}
+.card .in{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.3,1.4,.6,1);transform-style:preserve-3d}
+.card.up .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;box-shadow:var(--shadow)}
+.back{background:repeating-linear-gradient(45deg,#ffffff10 0 8px,transparent 8px 16px),linear-gradient(150deg,#ffb703,#fb8500);border:3px solid #fff3}
+.back::after{content:"✦";font-size:calc(var(--ch)*.32);color:#fff;text-shadow:0 3px 6px #0004}
+.card:not(:disabled):hover .back{filter:brightness(1.08)}
+.front{transform:rotateY(180deg);color:var(--ink);text-align:center;font-weight:800;line-height:1.2;font-size:var(--fs,15px);gap:6px}
+.front.sit{background:var(--cream);border:3px solid var(--sky)}
+.front.mean{background:#e9fbf8;border:3px solid var(--teal)}
+.front .tag{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:900;padding:2px 8px;border-radius:999px}
+.front.sit .tag{background:var(--sky);color:var(--night)}
+.front.mean .tag{background:var(--teal);color:var(--night)}
+.front .em{font-size:calc(var(--fs,15px)*1.5)}
+.front.mean.bad .tag{background:var(--coral);color:#fff}
+.front.mean.bad{border-color:var(--coral);background:#fff0ed}
+.card.ok .face{box-shadow:0 0 0 4px var(--pc,#2ec4b6),var(--shadow)}
+.card.ok{animation:pop .5s}
+.card.no .in{animation:shake .4s}
+.card:disabled{cursor:default}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{25%{transform:rotateY(180deg) translateX(-6px)}75%{transform:rotateY(180deg) translateX(6px)}}
+/* Explicación */
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);width:min(620px,calc(100% - 24px));background:var(--white);color:var(--ink);border-radius:22px;padding:16px 18px;box-shadow:0 20px 50px #0008;transition:transform .35s cubic-bezier(.3,1.3,.6,1),visibility 0s .35s;visibility:hidden;z-index:20;display:grid;gap:8px}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.3,1.3,.6,1)}
+.toast h3{margin:0;font-size:18px}
+.toast p{margin:0;font-size:16px;line-height:1.45}
+.toast .read{font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#7a5600}
+.toast .row{display:flex;justify-content:flex-end}
+/* Final */
+#end{flex-direction:column;align-items:center;padding:28px 16px 40px;gap:18px;text-align:center}
+.podium{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.podium div{background:#ffffff14;border-radius:18px;padding:12px 16px;min-width:120px;font-weight:800}
+.podium div.win{background:var(--sun);color:var(--night)}
+.podium b{display:block;font-size:28px}
+.review{width:min(760px,100%);display:grid;gap:8px;text-align:left}
+.review div{background:#ffffff12;border-radius:16px;padding:12px 14px;line-height:1.4;font-size:15px}
+.review .r-mean{font-weight:900}
+.review .r-mean.good{color:#7ef0e3}.review .r-mean.bad{color:#ffab9e}
+.review small{display:block;color:#dbe4ff;margin-top:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.sent{font-size:14px;color:#b9f5ec;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Juego de memoria «Dignidad» (Ética y Valores 6.º, periodo 1, semana 2).
+     Página independiente: no depende de la plataforma Éthykos. Al terminar avisa a la ventana que la abrió
+     (postMessage {source:'ethykos-memoria',type:'done',...}) y guarda el resultado en localStorage. -->
+<section id="setup" class="screen on" aria-labelledby="t1">
+  <div class="logo" aria-hidden="true">🃏</div>
+  <h1 id="t1">Memoria de la <span>dignidad</span></h1>
+  <p class="lead">Encuentren las parejas: cada <b>situación</b> con lo que significa para la dignidad. Jueguen por turnos en el mismo computador, tablet o celular.</p>
+  <div class="panel">
+    <div><h2>¿Cuántos juegan?</h2><div class="seg" id="playersSeg"></div></div>
+    <div><h2>Nombres (opcional)</h2><div class="names" id="names"></div></div>
+    <div><h2>Nivel</h2><div class="seg" id="levelSeg"></div></div>
+  </div>
+  <div class="how" aria-label="Cómo se juega">
+    <div><b>1️⃣</b>En tu turno voltea dos tarjetas.</div>
+    <div><b>2️⃣</b>Si forman pareja, ganas el par, <b style="display:inline;font-size:inherit">lees la explicación en voz alta</b> y vuelves a jugar.</div>
+    <div><b>3️⃣</b>Si no son pareja, se voltean y pasa el turno.</div>
+  </div>
+  <button class="btn main" id="startBtn" style="font-size:20px;padding:15px 34px">¡A jugar!</button>
+</section>
+
+<section id="game" class="screen" aria-label="Tablero">
+  <div class="top">
+    <div class="title">🃏 Memoria de la <span>dignidad</span></div>
+    <div class="stats"><span id="pairsStat">0/8 parejas</span><span id="timeStat">0:00</span></div>
+    <button class="icon-btn" id="soundBtn" aria-label="Sonido activado" title="Sonido">🔊</button>
+    <button class="icon-btn" id="fsBtn" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+    <button class="icon-btn" id="quitBtn" aria-label="Volver al inicio" title="Volver al inicio">↺</button>
+  </div>
+  <div class="players" id="players"></div>
+  <div class="turn-msg" id="turnMsg" aria-live="polite"></div>
+  <div class="board-wrap" id="boardWrap"><div class="board" id="board"></div></div>
+</section>
+
+<section id="end" class="screen" aria-labelledby="t3">
+  <div class="logo" aria-hidden="true">🏆</div>
+  <h1 id="t3">¡Encontraron <span>todas</span> las parejas!</h1>
+  <p class="lead" id="endLead"></p>
+  <div class="podium" id="podium"></div>
+  <p class="sent" id="sentMsg" hidden>✓ Resultado enviado a Éthykos. Ya pueden volver a la actividad.</p>
+  <h2 style="margin:6px 0 0">Repasemos juntos</h2>
+  <div class="review" id="review"></div>
+  <div class="actions">
+    <button class="btn main" id="againBtn">Jugar otra vez</button>
+    <button class="btn" id="backBtn">Volver a Éthykos</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="dialog" aria-live="assertive" aria-labelledby="toastTitle">
+  <span class="read">📢 Lee en voz alta para el grupo</span>
+  <h3 id="toastTitle"></h3>
+  <p id="toastText"></p>
+  <div class="row"><button class="btn main small" id="toastOk">Seguir jugando</button></div>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+'use strict';
+/* Contenido: cada pareja une una situación cotidiana con su significado para la dignidad (good = respeta). */
+const PAIRS=[
+ {a:'Burlarse de alguien por su ropa',b:'Vulnera: juzga a la persona por su apariencia',good:false,ea:'👕',explain:'La ropa es algo que se tiene, no lo que se es. El valor de una persona no depende de su apariencia.'},
+ {a:'Escuchar sin interrumpir',b:'Respeta: muestra que su voz importa',good:true,ea:'👂',explain:'Escuchar con atención le dice a la otra persona que lo que piensa tiene valor.'},
+ {a:'Poner un apodo por una característica del cuerpo',b:'Vulnera: reduce a la persona a un rasgo',good:false,ea:'🏷️',explain:'Una persona es mucho más que una característica física. Los apodos así suelen humillar.'},
+ {a:'Invitar a participar a quien está solo',b:'Respeta: incluye y da oportunidades',good:true,ea:'🤝',explain:'Incluir reconoce que todos merecen un lugar en el grupo.'},
+ {a:'Reenviar una foto que ridiculiza a alguien',b:'Vulnera: multiplica la humillación',good:false,ea:'📱',explain:'Cada reenvío hace que más personas vean la burla. No reenviar frena el daño.'},
+ {a:'Pedir disculpas después de herir a alguien',b:'Respeta: repara el daño',good:true,ea:'🙏',explain:'Reconocer el error y cambiar la conducta ayuda a reparar la relación.'},
+ {a:'Reírse de quien se equivoca al leer',b:'Vulnera: confunde el error con el valor',good:false,ea:'📖',explain:'Equivocarse es parte de aprender. El error no le quita valor a nadie.'},
+ {a:'Pedir permiso antes de tomar algo ajeno',b:'Respeta: reconoce los límites del otro',good:true,ea:'✋',explain:'Pedir permiso muestra que el otro decide sobre lo suyo.'},
+ {a:'Dejar a alguien por fuera porque «no es de nuestro grupo»',b:'Vulnera: le hace sentir que vale menos',good:false,ea:'🚪',explain:'Excluir sin razón comunica que alguien no merece estar. Toda persona tiene el mismo valor.'},
+ {a:'Defender a un compañero al que humillan',b:'Respeta: protege a quien es tratado injustamente',good:true,ea:'🛡️',explain:'Defender (o buscar a un adulto si es necesario) muestra que la dignidad del otro también nos importa.'},
+ {a:'Comentar con burlas la publicación de alguien',b:'Vulnera: humilla frente a muchas personas',good:false,ea:'💬',explain:'En redes, una burla la ven muchos y queda guardada. Lo que no dirías en persona, tampoco lo escribas.'},
+ {a:'Respetar el turno para hablar en clase',b:'Respeta: reconoce que todos tienen derecho a opinar',good:true,ea:'🙋',explain:'Esperar el turno permite que cada voz sea escuchada, no solo la más fuerte.'}
+];
+const LEVELS=[{n:6,label:'Fácil',sub:'6 parejas'},{n:8,label:'Normal',sub:'8 parejas'},{n:12,label:'Reto',sub:'12 parejas'}];
+const COLORS=['#fb6f5b','#2ec4b6','#8e7dff','#ffb703','#4cc9f0'];
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+let cfg={players:Math.min(5,Math.max(1,Number(qs.get('jugadores'))||2)),level:1,names:[]};
+let G=null,sound=true,timer=null;
+
+/* ---------- Portada ---------- */
+function renderSetup(){
+ $('playersSeg').innerHTML=[1,2,3,4,5].map(n=>`<button class="${n===cfg.players?'on':''}" data-p="${n}" aria-pressed="${n===cfg.players}">${n}<small>${n===1?'práctica':'jugadores'}</small></button>`).join('');
+ $('levelSeg').innerHTML=LEVELS.map((l,i)=>`<button class="${i===cfg.level?'on':''}" data-l="${i}" aria-pressed="${i===cfg.level}">${l.label}<small>${l.sub}</small></button>`).join('');
+ $('names').innerHTML=Array.from({length:cfg.players},(_,i)=>`<label><span class="dot" style="background:${COLORS[i]}"></span><input maxlength="14" data-n="${i}" value="${esc(cfg.names[i]||'')}" placeholder="Jugador ${i+1}" aria-label="Nombre del jugador ${i+1}"></label>`).join('');
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cfg.players=+b.dataset.p;renderSetup()});
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{cfg.level=+b.dataset.l;renderSetup()});
+ document.querySelectorAll('[data-n]').forEach(i=>i.oninput=()=>{cfg.names[+i.dataset.n]=i.value.trim()});
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- Juego ---------- */
+function start(){
+ const n=LEVELS[cfg.level].n,pairs=shuffle(PAIRS.slice()).slice(0,n);
+ const deck=shuffle(pairs.flatMap((p,i)=>[{pair:i,side:'a'},{pair:i,side:'b'}]));
+ G={pairs,deck,players:Array.from({length:cfg.players},(_,i)=>({name:cfg.names[i]||`Jugador ${i+1}`,color:COLORS[i],score:0})),turn:0,open:[],matched:new Set(),busy:false,moves:0,t0:Date.now()};
+ show('game');buildBoard();renderPlayers();layout();
+ clearInterval(timer);timer=setInterval(tick,1000);tick();
+}
+function tick(){if(!G)return;const s=Math.floor((Date.now()-G.t0)/1000);$('timeStat').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function buildBoard(){
+ $('board').innerHTML=G.deck.map((c,i)=>{const p=G.pairs[c.pair];const front=c.side==='a'
+  ?`<div class="face front sit"><span class="tag">Situación</span><span class="em">${p.ea}</span><span>${esc(p.a)}</span></div>`
+  :`<div class="face front mean ${p.good?'':'bad'}"><span class="tag">${p.good?'Respeta':'Vulnera'}</span><span>${esc(p.b.replace(/^(Respeta|Vulnera):\s*/,''))}</span></div>`;
+  return `<button class="card" data-i="${i}" aria-label="Tarjeta ${i+1}, boca abajo"><div class="in"><div class="face back"></div>${front}</div></button>`}).join('');
+ document.querySelectorAll('.card').forEach(b=>b.onclick=()=>flip(+b.dataset.i));
+ updateStats();
+}
+function renderPlayers(){
+ $('players').innerHTML=G.players.map((p,i)=>`<div class="player${i===G.turn&&G.players.length>1?' turn':''}" style="--pc:${p.color}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)} <span class="score">${p.score}</span></div>`).join('');
+ const p=G.players[G.turn];
+ $('turnMsg').innerHTML=G.players.length>1?`Turno de <span style="color:${p.color}">${esc(p.name)}</span> · voltea dos tarjetas`:'Voltea dos tarjetas';
+}
+function updateStats(){$('pairsStat').textContent=`${G.matched.size}/${G.pairs.length} parejas`}
+function cardEl(i){return document.querySelector(`.card[data-i="${i}"]`)}
+function flip(i){
+ if(!G||G.busy||G.open.includes(i)||G.matched.has(G.deck[i].pair))return;
+ const el=cardEl(i);el.classList.add('up');const c=G.deck[i],p=G.pairs[c.pair];el.setAttribute('aria-label',c.side==='a'?`Situación: ${p.a}`:p.b);
+ beep(520,.05);G.open.push(i);if(G.open.length<2)return;
+ G.moves++;const [x,y]=G.open.map(k=>G.deck[k]);
+ if(x.pair===y.pair){
+  G.matched.add(x.pair);const pl=G.players[G.turn];pl.score++;
+  G.open.forEach(k=>{const e=cardEl(k);e.classList.add('ok');e.style.setProperty('--pc',pl.color);e.disabled=true});
+  G.open=[];updateStats();renderPlayers();beep(660,.08);setTimeout(()=>beep(880,.12),90);
+  G.busy=true;showToast(p,pl,()=>{G.busy=false;if(G.matched.size===G.pairs.length)finish()});
+ }else{
+  G.busy=true;setTimeout(()=>G.open.forEach(k=>cardEl(k).classList.add('no')),350);beep(220,.12);
+  setTimeout(()=>{G.open.forEach(k=>{const e=cardEl(k);e.classList.remove('up','no');e.setAttribute('aria-label',`Tarjeta ${k+1}, boca abajo`)});G.open=[];G.busy=false;G.turn=(G.turn+1)%G.players.length;renderPlayers()},1500);
+ }
+}
+function showToast(p,pl,done){
+ $('toastTitle').innerHTML=`${G.players.length>1?`¡Pareja para ${esc(pl.name)}! `:'¡Pareja! '}<span style="color:${p.good?'#0f9e8f':'#d9442f'}">${p.good?'Respeta':'Vulnera'}</span>`;
+ $('toastText').innerHTML=`<b>${esc(p.a)}</b>: ${esc(p.explain)}`;
+ $('toastOk').textContent=G.matched.size===G.pairs.length?'Ver resultados':(G.players.length>1?`${pl.name} vuelve a jugar`:'Seguir jugando');
+ $('toast').classList.add('on');setTimeout(()=>$('toastOk').focus(),50);
+ $('toastOk').onclick=()=>{$('toast').classList.remove('on');done()};
+}
+function finish(){
+ clearInterval(timer);const secs=Math.round((Date.now()-G.t0)/1000);
+ const best=Math.max(...G.players.map(p=>p.score)),win=G.players.filter(p=>p.score===best);
+ $('endLead').textContent=`${G.pairs.length} parejas en ${G.moves} turnos y ${Math.floor(secs/60)} min ${secs%60} s. `+(G.players.length>1?(win.length>1?`¡Empate entre ${win.map(p=>p.name).join(' y ')}!`:`¡Gana ${win[0].name}!`):'')+' Lo importante no es ganar: repasen juntos lo que aprendieron.';
+ $('podium').innerHTML=G.players.length>1?G.players.slice().sort((a,b)=>b.score-a.score).map(p=>`<div class="${p.score===best?'win':''}"><b>${p.score}</b>${esc(p.name)}</div>`).join(''):'';
+ $('review').innerHTML=G.pairs.map(p=>`<div>${p.ea} <b>${esc(p.a)}</b> → <span class="r-mean ${p.good?'good':'bad'}">${esc(p.b)}</span><small>${esc(p.explain)}</small></div>`).join('');
+ show('end');confetti();
+ const result={source:'ethykos-memoria',type:'done',game:'dignidad-6',pairs:G.pairs.length,moves:G.moves,seconds:secs,players:G.players.length,scores:G.players.map(p=>p.score),doneAt:new Date().toISOString()};
+ try{localStorage.setItem('ethykosMemoriaDignidad',JSON.stringify(result))}catch(e){}
+ let sent=false;try{if(window.opener&&!window.opener.closed){window.opener.postMessage(result,'*');sent=true}}catch(e){}
+ $('sentMsg').hidden=!sent;
+}
+function confetti(){const box=$('confetti');box.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${COLORS[Math.floor(Math.random()*5)]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s"></i>`).join('');setTimeout(()=>box.innerHTML='',5500)}
+
+/* Tamaño de tarjetas: elige las columnas que dan la tarjeta más grande en el espacio disponible. */
+function layout(){
+ if(!G)return;const wrap=$('boardWrap'),W=wrap.clientWidth,H=wrap.clientHeight,n=G.deck.length,gap=W<520?6:10;let best=null;
+ for(let cols=2;cols<=8;cols++){const rows=Math.ceil(n/cols);const cw=(W-gap*(cols-1))/cols,ch=(H-gap*(rows-1))/rows;const w=Math.min(cw,ch*1.25),h=Math.min(ch,cw*1.1);const area=w*h;if(!best||area>best.area)best={cols,w,h,area}}
+ const b=$('board');b.style.setProperty('--cols',best.cols);b.style.setProperty('--cw',Math.floor(best.w)+'px');b.style.setProperty('--ch',Math.floor(best.h)+'px');b.style.setProperty('--gap',gap+'px');
+ b.style.setProperty('--fs',Math.max(11,Math.min(19,Math.floor(Math.min(best.w,best.h*1.2)/9)))+'px');
+}
+addEventListener('resize',layout);
+
+/* Sonido corto (Web Audio), se puede apagar. */
+let ac=null;function beep(f,d){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.08);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.1)}catch(e){}}
+
+$('startBtn').onclick=start;
+$('againBtn').onclick=()=>{show('setup');renderSetup()};
+$('quitBtn').onclick=()=>{if(confirmQuit()){clearInterval(timer);G=null;show('setup');renderSetup()}};
+function confirmQuit(){return !G||G.matched.size===0||window.confirm('¿Salir de esta partida? Se perderá el avance.')}
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊':'🔇';$('soundBtn').setAttribute('aria-label',sound?'Sonido activado':'Sonido apagado')};
+$('fsBtn').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen?.();else d.documentElement.requestFullscreen?.().catch(()=>{});setTimeout(layout,200)};
+$('backBtn').onclick=()=>{if(window.opener&&!window.opener.closed){window.close()}else{location.href=qs.get('volver')&&/^\/[^/]/.test(qs.get('volver'))?qs.get('volver'):'/estudiante'}};
+document.addEventListener('fullscreenchange',()=>setTimeout(layout,100));
+renderSetup();
+</script>
+</body>
+</html>
