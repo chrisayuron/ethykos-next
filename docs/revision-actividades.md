@@ -13,7 +13,7 @@ Referencias: Plan de Área Ética 2027 (6.º, periodo I, Génesis 1:26–27, log
 |---|---|---|---|---|---|
 | 1 | 1 | Autoevaluación inicial | Aprobada (9-dic) | Ninguno | ✓ |
 | 2 | 1 | ¿Qué es la dignidad? | Aprobada (9-dic) | Ninguno | ✓ |
-| 3 | 2 | Juego de memoria | Aprobada (9-dic) | Abrir el juego en pantalla completa para mejorar la disposición | PR |
+| 3 | 2 | Juego de memoria | Aprobada (9-dic) | Juego en página externa independiente (`juegos/memoria-dignidad/`), con diseño propio, enlazada desde la actividad | PR |
 | 4 | 2 | ¿Qué decisión tomarías? | Aprobada (9-dic) | Ninguno | ✓ |
 | 5 | 3 | Evaluación 1: caso de María | Pendiente | | |
 | 6 | 3 | Mis palabras pueden dignificar o herir | Pendiente | | |
@@ -37,7 +37,7 @@ Referencias: Plan de Área Ética 2027 (6.º, periodo I, Génesis 1:26–27, log
 ## Cambios generales pedidos por Ronald
 
 - (9-dic) La barra de avance de cada actividad se puede pulsar para volver a cualquier paso ya visitado, en todas las actividades y semanas. También permite volver a avanzar hasta el último paso visitado si los pasos intermedios siguen completos.
-- (9-dic) El juego de memoria tiene un botón «Abrir el juego en pantalla completa» (vista aparte dentro de la app, con tarjetas más grandes; se cierra con «Cerrar» o Esc).
+- (9-dic) Juegos: deben ser páginas externas independientes, con diseño propio y contenido de la temática, enlazadas desde la actividad por URL (no dentro de la plataforma). El juego de memoria se rehízo así (primero se había hecho como pantalla completa dentro de la app; Ronald lo descartó).
 
 ## Propuestas no adoptadas (por si se retoman)
 
