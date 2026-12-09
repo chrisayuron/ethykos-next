@@ -4,55 +4,778 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f5ff"><title>Éthykos Next — La Ruta del Carácter · V4.21.0</title>
 <style>
-:root{--ink:#20284b;--muted:#6d7593;--blue:#4968e8;--blue2:#3152d4;--gold:#f4b43b;--mint:#54c5a0;--lilac:#9a83ed;--paper:#fff;--bg:#f3f5ff;--line:#e3e7f5;--shadow:0 12px 32px #24336b12}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #f4b43b;outline-offset:3px}.app{max-width:1120px;margin:auto;min-height:100vh}.topbar{height:76px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffffdc;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.5px;font-size:20px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#617cf5,#3c52cf);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 6px 14px #4968e844}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin-top:-3px}.topstats{display:flex;gap:9px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 12px;font-weight:800;display:flex;align-items:center;gap:6px}.stat span{color:var(--muted);font-size:12px;font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:22px;padding:26px 24px 48px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:900;color:var(--blue)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1.3px;line-height:1.1;margin:7px 0 9px}h2{font-size:23px;letter-spacing:-.5px;margin-bottom:8px}h3{font-size:16px;margin-bottom:6px}.sub{color:var(--muted);margin-bottom:0}.hero{background:linear-gradient(115deg,#2d4bc8,#5277f3);color:#fff;border-radius:24px;padding:24px;position:relative;overflow:hidden;box-shadow:0 12px 25px #3d58d52a}.hero:after{content:'✦';position:absolute;font-size:180px;color:#ffffff0c;right:20px;top:-55px;transform:rotate(18deg)}.hero .eyebrow{color:#d8e1ff}.hero p{color:#e9edff;max-width:520px}.hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.hero-icon{width:75px;height:75px;border-radius:24px;background:#ffffff1c;display:grid;place-items:center;font-size:42px;flex-shrink:0}.progressline{height:9px;background:#ffffff36;border-radius:9px;overflow:hidden;margin-top:20px}.progressline span{display:block;height:100%;background:#ffcf61;border-radius:9px;transition:width .3s}.progresscaption{display:flex;justify-content:space-between;font-size:12px;color:#eef1ff;margin-top:7px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 0 12px}.section-head p{font-size:13px;color:var(--muted);margin:0}.map-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 12px 24px;box-shadow:var(--shadow);overflow:hidden}.worldbar{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:15px;color:#fff;background:linear-gradient(100deg,#3f60e4,#5177f2);box-shadow:0 7px 15px #4968e82b}.worldbar.gold{background:linear-gradient(100deg,#db8e16,#f4b02c);color:#4b3007;box-shadow:0 7px 15px #dc981c20}.worldicon{font-size:25px}.worldbar strong{display:block;font-size:14px}.worldbar small{display:block;opacity:.85;font-size:11px}.nodes{display:flex;flex-direction:column;align-items:center;padding:8px 0 15px}.node-wrap{display:flex;flex-direction:column;align-items:center;width:100%;position:relative}.node{width:62px;height:62px;border-radius:50%;border:4px solid #e0e7ff;background:#fff;box-shadow:0 5px 0 #dce2f5,0 8px 13px #293e8010;display:grid;place-items:center;font-size:27px;position:relative;transition:transform .18s,border-color .18s}.node:hover:not(:disabled){transform:translateY(-3px) scale(1.04)}.node.done{background:#e4fbf1;border-color:#69d2af;box-shadow:0 5px 0 #bcebd9}.node.current{background:#fff5d8;border-color:#f4bc43;box-shadow:0 5px 0 #f4d991,0 0 0 6px #f4bc4324;animation:breathe 2s infinite}.node.locked{background:#f1f3fa;border-color:#e5e8f1;filter:grayscale(.7);opacity:.65}.node:disabled{cursor:not-allowed}.node-num{position:absolute;right:-2px;bottom:-3px;background:#fff;border:1px solid var(--line);border-radius:99px;font-size:10px;font-weight:900;width:22px;height:22px;display:grid;place-items:center}.node-label{font-size:12px;font-weight:800;margin-top:7px;text-align:center;max-width:180px}.node-desc{font-size:10px;color:var(--muted);text-align:center;max-width:210px}.connector{height:25px;width:5px;border-radius:8px;background:#e1e6f7;margin:5px 0}.connector.done{background:#75d5b5}.node-side{display:flex;align-items:center;gap:12px;margin:8px auto 18px;max-width:330px;width:100%;padding:12px 14px;border:1px dashed #d8def1;border-radius:14px;background:#fafbff}.node-side span{font-size:25px}.node-side strong{display:block;font-size:12px}.node-side small{color:var(--muted);font-size:11px}.sidebar{display:flex;flex-direction:column;gap:14px}.sidecard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.avatar{width:58px;height:58px;border-radius:20px;background:#e9e6ff;display:grid;place-items:center;font-size:32px;margin-bottom:12px}.profileline{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:14px}.mini-progress{height:7px;background:#edf0fa;border-radius:8px;margin-top:6px;overflow:hidden}.mini-progress span{display:block;height:100%;background:var(--mint);border-radius:8px}.badge-list{display:flex;gap:8px;margin-top:13px}.badge-icon{width:48px;height:48px;background:#fff6d9;border:1px solid #f5e2a4;border-radius:15px;display:grid;place-items:center;font-size:24px}.badge-icon.muted{filter:grayscale(1);opacity:.5}.tip{background:#f0edff;border-color:#e1d9ff}.tip .eyebrow{color:#7557d4}.tip p{font-size:13px;color:#5b5681;margin:8px 0 0}.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:850;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.03);transform:translateY(-1px)}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 5px 12px #4968e82e}.btn-light{background:#f0f2ff;color:var(--blue2)}.btn-ghost{background:transparent;color:var(--muted);padding:8px}.full{width:100%}.screen{display:none}.screen.active{display:block}.lesson-layout{max-width:760px;margin:0 auto;padding:26px 22px 50px}.back{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--muted);font-weight:800;padding:7px 0;margin-bottom:14px}.lesson-hero{border-radius:23px;background:linear-gradient(130deg,#fff0c9,#fff9e9);padding:22px;display:flex;align-items:center;gap:18px;border:1px solid #f6e4ad}.lesson-hero .big{font-size:52px;width:78px;height:78px;display:grid;place-items:center;background:#fff9e9;border-radius:23px;flex-shrink:0}.lesson-hero p{color:#756344;margin:0}.stepbar{display:flex;gap:5px;margin:22px 0}.stepbar span{height:6px;border-radius:9px;background:#e5e8f5;flex:1}.stepbar span.on{background:var(--blue)}.lesson-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);margin-top:15px}.lesson-card p{color:#555f7d}.quote{background:#f5f6ff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:0 12px 12px 0;color:#424c70;margin:17px 0}.choice-list{display:grid;gap:10px;margin:17px 0}.choice{display:flex;align-items:start;gap:11px;text-align:left;background:#fff;border:2px solid #e4e8f5;border-radius:15px;padding:14px;color:var(--ink);width:100%;line-height:1.4}.choice:hover{border-color:#a8b7fa}.choice.selected{border-color:var(--blue);background:#f3f5ff}.choice.correct{border-color:#51bc96;background:#effbf6}.choice.wrong{border-color:#ef9c83;background:#fff5f1}.choice-letter{width:29px;height:29px;flex-shrink:0;border-radius:9px;background:#eef1ff;color:var(--blue);font-weight:900;display:grid;place-items:center}.feedback{padding:13px 15px;border-radius:13px;margin:12px 0;font-size:14px}.feedback.good{background:#eaf9f2;color:#23664d}.feedback.try{background:#fff4e7;color:#80501b}.lesson-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.field{width:100%;min-height:110px;resize:vertical;border:1.5px solid #dfe4f3;border-radius:14px;padding:13px;font:inherit;color:var(--ink);background:#fcfcff}.field:focus{outline:3px solid #4968e822;border-color:var(--blue)}.reflection-prompts{display:grid;gap:13px}.prompt-label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.complete-box{text-align:center;padding:32px 20px}.complete-icon{width:94px;height:94px;background:#e2fbf0;border:5px solid #8cdec2;border-radius:50%;display:grid;place-items:center;font-size:48px;margin:0 auto 18px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20284b;color:#fff;padding:12px 18px;border-radius:13px;box-shadow:var(--shadow);z-index:10;display:none;max-width:90vw}.toast.show{display:block;animation:fade .2s}.footer-note{text-align:center;font-size:11px;color:#8b91aa;padding:0 20px 25px}.modalback{position:fixed;inset:0;background:#18204477;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.open{display:flex}.modal{background:#fff;border-radius:22px;padding:25px;max-width:420px;width:100%;box-shadow:0 25px 80px #10183855}.modal .modal-icon{font-size:42px}.modal p{color:var(--muted)}@keyframes breathe{0%,100%{box-shadow:0 5px 0 #f4d991,0 0 0 5px #f4bc431a}50%{box-shadow:0 5px 0 #f4d991,0 0 0 9px #f4bc4308}}@keyframes fade{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+:root{--ink:#20284b;--muted:#6d7593;--blue:#4968e8;--blue2:#3152d4;--gold:#f4b43b;--mint:#54c5a0;--lilac:#9a83ed;--paper:#fff;--bg:#f3f5ff;--line:#e3e7f5;--shadow:0 12px 32px #24336b12}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #f4b43b;outline-offset:3px}.app{max-width:1120px;margin:auto;min-height:100vh}.topbar{height:76px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffffdc;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.5px;font-size:20px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#617cf5,#3c52cf);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 6px 14px #4968e844}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin-top:-3px}.topstats{display:flex;gap:9px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 12px;font-weight:800;display:flex;align-items:center;gap:6px}.stat span{color:var(--muted);font-size:12px;font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:22px;padding:26px 24px 48px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:900;color:var(--blue)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1.3px;line-height:1.1;margin:7px 0 9px}h2{font-size:23px;letter-spacing:-.5px;margin-bottom:8px}h3{font-size:16px;margin-bottom:6px}.sub{color:var(--muted);margin-bottom:0}.hero{background:linear-gradient(115deg,#2d4bc8,#5277f3);color:#fff;border-radius:24px;padding:24px;position:relative;overflow:hidden;box-shadow:0 12px 25px #3d58d52a}.hero:after{content:'✦';position:absolute;font-size:180px;color:#ffffff0c;right:20px;top:-55px;transform:rotate(18deg)}.hero .eyebrow{color:#d8e1ff}.hero p{color:#e9edff;max-width:520px}.hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.hero-icon{width:75px;height:75px;border-radius:24px;background:#ffffff1c;display:grid;place-items:center;font-size:42px;flex-shrink:0}.progressline{height:9px;background:#ffffff36;border-radius:9px;overflow:hidden;margin-top:20px}.progressline span{display:block;height:100%;background:#ffcf61;border-radius:9px;transition:width .3s}.progresscaption{display:flex;justify-content:space-between;font-size:12px;color:#eef1ff;margin-top:7px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 0 12px}.section-head p{font-size:13px;color:var(--muted);margin:0}.map-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 12px 24px;box-shadow:var(--shadow);overflow:hidden}.worldbar{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:15px;color:#fff;background:linear-gradient(100deg,#3f60e4,#5177f2);box-shadow:0 7px 15px #4968e82b}.worldbar.gold{background:linear-gradient(100deg,#db8e16,#f4b02c);color:#4b3007;box-shadow:0 7px 15px #dc981c20}.worldicon{font-size:25px}.worldbar strong{display:block;font-size:14px}.worldbar small{display:block;opacity:.85;font-size:11px}.nodes{display:flex;flex-direction:column;align-items:center;padding:8px 0 15px}.node-wrap{display:flex;flex-direction:column;align-items:center;width:100%;position:relative}.node{width:62px;height:62px;border-radius:50%;border:4px solid #e0e7ff;background:#fff;box-shadow:0 5px 0 #dce2f5,0 8px 13px #293e8010;display:grid;place-items:center;font-size:27px;position:relative;transition:transform .18s,border-color .18s}.node:hover:not(:disabled){transform:translateY(-3px) scale(1.04)}.node.done{background:#e4fbf1;border-color:#69d2af;box-shadow:0 5px 0 #bcebd9}.node.current{background:#fff5d8;border-color:#f4bc43;box-shadow:0 5px 0 #f4d991,0 0 0 6px #f4bc4324;animation:breathe 2s infinite}.node.locked{background:#f1f3fa;border-color:#e5e8f1;filter:grayscale(.7);opacity:.65}.node:disabled{cursor:not-allowed}.btn:disabled{opacity:.45;cursor:not-allowed}.node-num{position:absolute;right:-2px;bottom:-3px;background:#fff;border:1px solid var(--line);border-radius:99px;font-size:10px;font-weight:900;width:22px;height:22px;display:grid;place-items:center}.node-label{font-size:12px;font-weight:800;margin-top:7px;text-align:center;max-width:180px}.node-desc{font-size:10px;color:var(--muted);text-align:center;max-width:210px}.connector{height:25px;width:5px;border-radius:8px;background:#e1e6f7;margin:5px 0}.connector.done{background:#75d5b5}.node-side{display:flex;align-items:center;gap:12px;margin:8px auto 18px;max-width:330px;width:100%;padding:12px 14px;border:1px dashed #d8def1;border-radius:14px;background:#fafbff}.node-side span{font-size:25px}.node-side strong{display:block;font-size:12px}.node-side small{color:var(--muted);font-size:11px}.sidebar{display:flex;flex-direction:column;gap:14px}.sidecard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.avatar{width:58px;height:58px;border-radius:20px;background:#e9e6ff;display:grid;place-items:center;font-size:32px;margin-bottom:12px}.profileline{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:14px}.mini-progress{height:7px;background:#edf0fa;border-radius:8px;margin-top:6px;overflow:hidden}.mini-progress span{display:block;height:100%;background:var(--mint);border-radius:8px}.badge-list{display:flex;gap:8px;margin-top:13px}.badge-icon{width:48px;height:48px;background:#fff6d9;border:1px solid #f5e2a4;border-radius:15px;display:grid;place-items:center;font-size:24px}.badge-icon.muted{filter:grayscale(1);opacity:.5}.tip{background:#f0edff;border-color:#e1d9ff}.tip .eyebrow{color:#7557d4}.tip p{font-size:13px;color:#5b5681;margin:8px 0 0}.btn{border:0;border-radius:13px;padding:11px 16px;font-weight:850;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.03);transform:translateY(-1px)}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 5px 12px #4968e82e}.btn-light{background:#f0f2ff;color:var(--blue2)}.btn-ghost{background:transparent;color:var(--muted);padding:8px}.full{width:100%}.screen{display:none}.screen.active{display:block}.lesson-layout{max-width:760px;margin:0 auto;padding:26px 22px 50px}.back{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--muted);font-weight:800;padding:7px 0;margin-bottom:14px}.lesson-hero{border-radius:23px;background:linear-gradient(130deg,#fff0c9,#fff9e9);padding:22px;display:flex;align-items:center;gap:18px;border:1px solid #f6e4ad}.lesson-hero .big{font-size:52px;width:78px;height:78px;display:grid;place-items:center;background:#fff9e9;border-radius:23px;flex-shrink:0}.lesson-hero p{color:#756344;margin:0}.stepbar{display:flex;gap:5px;margin:22px 0}.stepbar span{height:6px;border-radius:9px;background:#e5e8f5;flex:1}.stepbar span.on{background:var(--blue)}.lesson-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);margin-top:15px}.lesson-card p{color:#555f7d}.quote{background:#f5f6ff;border-left:4px solid var(--blue);padding:14px 16px;border-radius:0 12px 12px 0;color:#424c70;margin:17px 0}.choice-list{display:grid;gap:10px;margin:17px 0}.choice{display:flex;align-items:start;gap:11px;text-align:left;background:#fff;border:2px solid #e4e8f5;border-radius:15px;padding:14px;color:var(--ink);width:100%;line-height:1.4}.choice:hover{border-color:#a8b7fa}.choice.selected{border-color:var(--blue);background:#f3f5ff}.choice.correct{border-color:#51bc96;background:#effbf6}.choice.wrong{border-color:#ef9c83;background:#fff5f1}.choice-letter{width:29px;height:29px;flex-shrink:0;border-radius:9px;background:#eef1ff;color:var(--blue);font-weight:900;display:grid;place-items:center}.feedback{padding:13px 15px;border-radius:13px;margin:12px 0;font-size:14px}.feedback.good{background:#eaf9f2;color:#23664d}.feedback.try{background:#fff4e7;color:#80501b}.lesson-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.field{width:100%;min-height:110px;resize:vertical;border:1.5px solid #dfe4f3;border-radius:14px;padding:13px;font:inherit;color:var(--ink);background:#fcfcff}.field:focus{outline:3px solid #4968e822;border-color:var(--blue)}.reflection-prompts{display:grid;gap:13px}.prompt-label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.complete-box{text-align:center;padding:32px 20px}.complete-icon{width:94px;height:94px;background:#e2fbf0;border:5px solid #8cdec2;border-radius:50%;display:grid;place-items:center;font-size:48px;margin:0 auto 18px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20284b;color:#fff;padding:12px 18px;border-radius:13px;box-shadow:var(--shadow);z-index:10;display:none;max-width:90vw}.toast.show{display:block;animation:fade .2s}.footer-note{text-align:center;font-size:11px;color:#8b91aa;padding:0 20px 25px}.modalback{position:fixed;inset:0;background:#18204477;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.open{display:flex}.modal{background:#fff;border-radius:22px;padding:25px;max-width:420px;width:100%;box-shadow:0 25px 80px #10183855}.modal .modal-icon{font-size:42px}.modal p{color:var(--muted)}@keyframes breathe{0%,100%{box-shadow:0 5px 0 #f4d991,0 0 0 5px #f4bc431a}50%{box-shadow:0 5px 0 #f4d991,0 0 0 9px #f4bc4308}}@keyframes fade{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(max-width:820px){.layout{grid-template-columns:1fr;padding:18px 14px 35px}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidecard:first-child{grid-column:span 2}.topbar{padding:0 14px;height:68px}.brand{font-size:17px}.stat{padding:7px 9px}.stat span{display:none}.lesson-layout{padding:18px 14px 35px}}@media(max-width:460px){.topstats{gap:5px}.stat{padding:7px;border-radius:11px;font-size:13px}.brand small{font-size:8px}.brandmark{width:35px;height:35px}.hero{padding:19px}.hero-icon{width:60px;height:60px;font-size:33px;border-radius:19px}.sidebar{grid-template-columns:1fr}.sidecard:first-child{grid-column:auto}.lesson-hero{padding:16px;gap:12px}.lesson-hero .big{width:60px;height:60px;font-size:39px}.lesson-card{padding:19px}.lesson-actions .btn{padding:11px 12px}.node{width:58px;height:58px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="brand"><div class="brandmark">✦</div><div>Éthykos<small>La Ruta del Carácter</small></div></div><div class="topstats"><div class="stat">⚡ <b id="topXp">0</b> <span>XP</span></div><div class="stat">🏅 <b id="topBadges">0</b></div><button class="btn btn-ghost" id="resetBtn" title="Reiniciar demostración">↻</button></div></header>
+<header class="topbar"><div class="brand"><div class="brandmark">✦</div><div>Éthykos<small>La Ruta del Carácter</small></div></div><div class="topstats"><div class="stat">⚡ <b id="topXp">0</b> <span>XP</span></div><div class="stat">🏅 <b id="topBadges">0</b></div></div></header>
 <main id="mapScreen" class="screen active"><div class="layout"><section>
-<div class="hero"><div class="hero-row"><div><div class="eyebrow">Grado 6.º · Periodo 1 · Dignidad</div><h1>Mi dignidad y la de los demás<br>importan.</h1><p>Explora el valor de cada persona, cómo expresar respeto y cómo actuar ante situaciones que afectan la dignidad propia y ajena.</p></div><div class="hero-icon">🌱</div></div><div class="progressline"><span id="heroProgress" style="width:0%"></span></div><div class="progresscaption"><span id="progressText">0 de 7 actividades completadas</span><span id="progressPct">0%</span></div></div>
-<div class="section-head"><div><div class="eyebrow">Tu camino</div><h2>El mundo de la Responsabilidad</h2><p>Avanza paso a paso. Cada decisión te enseña algo.</p></div></div>
+<div class="hero"><div class="hero-row"><div><div class="eyebrow">Grado 6.º · Unidad 1 · Dignidad</div><h1>Mi dignidad y la de los demás<br>importan.</h1><p>Explora el valor de cada persona, cómo expresar respeto y cómo actuar ante situaciones que afectan la dignidad propia y ajena.</p></div><div class="hero-icon">🌱</div></div><div class="progressline"><span id="heroProgress" style="width:0%"></span></div><div class="progresscaption"><span id="progressText">0 de 8 actividades completadas</span><span id="progressPct">0%</span></div></div>
+<div class="section-head"><div><div class="eyebrow">Tu camino</div><h2>El mundo de la Dignidad</h2><p>Avanza paso a paso. Cada decisión te enseña algo.</p></div></div>
 <div class="map-card"><div class="worldbar"><div class="worldicon">🧭</div><div><strong>SEMANA 1 · DESCUBRIR</strong><small>Conócete, decide y empieza a actuar.</small></div></div><div class="nodes" id="nodesA"></div><div class="node-side"><span>🎒</span><div><strong>Desafío de la semana</strong><small>Completa una misión y registra lo que aprendiste.</small></div></div><div class="worldbar gold"><div class="worldicon">🌟</div><div><strong>SEMANA 2 · PONER EN PRÁCTICA</strong><small>La dignidad se reconoce en nuestras decisiones cotidianas.</small></div></div><div class="nodes" id="nodesB"></div></div>
-</section><aside class="sidebar"><div class="sidecard"><div class="avatar">🦊</div><div class="eyebrow">Tu perfil de aventura</div><h3>Explorador del carácter</h3><p class="sub" style="font-size:13px">Grado 6.º · Perfil de demostración · Datos ficticios</p><div class="profileline"><span>Nivel <b id="levelNum">1</b></span><b id="levelLabel">Semilla</b></div><div class="mini-progress"><span id="levelProgress" style="width:0%"></span></div><div class="profileline"><span id="levelXp">0 / 100 XP</span><span>⚡</span></div><div style="margin-top:18px;font-weight:850;font-size:13px">Tus insignias</div><div class="badge-list" id="badgeList"><div class="badge-icon muted" title="Primera lección">📘</div><div class="badge-icon muted" title="Misión práctica">🌱</div><div class="badge-icon muted" title="Buen razonamiento">🧠</div></div></div><div class="sidecard tip"><div class="eyebrow">Una idea para recordar</div><h3>Toda persona merece respeto</h3><p>Reconocer la dignidad implica tratar a cada persona con respeto, escuchar sin humillar y comprender que el valor de alguien no depende de sus capacidades, apariencia o popularidad.</p></div><div class="sidecard"><div style="font-size:23px;margin-bottom:7px">🎯</div><h3>Tu misión de hoy</h3><p class="sub" style="font-size:13px;margin-bottom:14px">Identifica una acción concreta con la que puedas proteger la dignidad de alguien en tu entorno escolar.</p><button class="btn btn-primary full" id="startMission">Ver mi misión</button></div></aside></div><footer class="footer-note">Prototipo educativo · Datos ficticios guardados solo en este navegador.<div style="margin-top:8px"><a href="/admin" style="color:#7d849e;text-decoration:none;font-weight:700;border-bottom:1px solid #cfd4e4;padding-bottom:2px">Administración</a></div></footer></main>
+</section><aside class="sidebar"><div class="sidecard"><div class="avatar">🦊</div><div id="studentProfileName" style="font-size:15px;font-weight:900;color:var(--ink);margin:-2px 0 12px;display:none"></div><div id="syncStatus" class="sub" role="status" aria-live="polite" style="font-size:12px;margin:-6px 0 12px;display:none"></div><div class="eyebrow">Tu perfil de aventura</div><h3>Explorador del carácter</h3><p class="sub" style="font-size:13px">Grado 6.º</p><div class="profileline"><span>Nivel <b id="levelNum">1</b></span><b id="levelLabel">Semilla</b></div><div class="mini-progress"><span id="levelProgress" style="width:0%"></span></div><div class="profileline"><span id="levelXp">0 / 100 XP</span><span>⚡</span></div><div style="margin-top:18px;font-weight:850;font-size:13px">Tus insignias</div><div class="badge-list" id="badgeList"><div class="badge-icon muted" title="Primera lección">📘</div><div class="badge-icon muted" title="Misión práctica">🌱</div><div class="badge-icon muted" title="Buen razonamiento">🧠</div></div><button id="studentLogout" class="btn btn-light full" style="margin-top:18px;display:none">Cerrar sesión</button></div><div class="sidecard tip"><div class="eyebrow">Una idea para recordar</div><h3>Toda persona merece respeto</h3><p>Reconocer la dignidad implica tratar a cada persona con respeto, escuchar sin humillar y comprender que el valor de alguien no depende de sus capacidades, apariencia o popularidad.</p></div><div class="sidecard"><div style="font-size:23px;margin-bottom:7px">🎯</div><h3>Tu misión de hoy</h3><p class="sub" style="font-size:13px;margin-bottom:14px">Identifica una acción concreta con la que puedas proteger la dignidad de alguien en tu entorno escolar.</p><button class="btn btn-primary full" id="startMission">Ver mi misión</button></div></aside></div><footer class="footer-note">Éthykos Next · Tu progreso se guarda en tu cuenta.</footer></main>
 <section id="lessonScreen" class="screen"><div class="lesson-layout"><button class="back" id="backMap">← Volver a la ruta</button><div class="lesson-hero"><div class="big" id="lessonEmoji">🌱</div><div><div class="eyebrow" id="lessonEyebrow">LECCIÓN 1 · DESCUBRIR</div><h1 id="lessonTitle" style="font-size:29px">La dignidad empieza por reconocer el valor de cada persona</h1><p id="lessonSubtitle">Comprende por qué cada persona merece respeto.</p></div></div><div class="stepbar" id="stepbar"><span class="on"></span><span></span><span></span><span></span></div><div id="lessonContent"></div></div></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="modalback" id="modalBack"><div class="modal"><div class="modal-icon" id="modalIcon">🔒</div><h2 id="modalTitle">Actividad bloqueada</h2><p id="modalText">Completa la actividad anterior para continuar.</p><button class="btn btn-primary full" id="modalClose">Entendido</button></div></div>
 </div>
 <script>
+/* Unidad 1 · Grado 6.º · Dignidad — 8 actividades. Contenido según el Documento Maestro (§8.4) y el documento de la Unidad 1 (§7). */
 const activities=[
- {id:'meaning',emoji:'💡',title:'¿Qué es la dignidad?',desc:'Lectura y comprensión',week:1,type:'lesson'},
- {id:'choices',emoji:'🧩',title:'¿Qué decisión tomarías?',desc:'Un dilema cotidiano',week:1,type:'lesson'},
- {id:'priceGame',emoji:'🏷️',title:'El precio es…',desc:'Juego y reflexión · Sesión 2',week:1,type:'external'},
- {id:'consequences',emoji:'🔎',title:'Mis palabras y acciones pueden dignificar o herir',desc:'Reconoce las consecuencias',week:1,type:'lesson'},
- {id:'commitment',emoji:'🎯',title:'Mi compromiso con la dignidad',desc:'Elige una acción concreta',week:1,type:'mission'},
- {id:'habits',emoji:'🗓️',title:'Acciones cotidianas de respeto',desc:'Construye una rutina',week:2,type:'lesson'},
- {id:'reflection',emoji:'🌟',title:'Lo que estoy aprendiendo',desc:'Cierra tu primera ruta',week:2,type:'reflection'}
+ {
+  "id": "meaning",
+  "emoji": "💡",
+  "title": "¿Qué es la dignidad?",
+  "desc": "Lectura y comprensión",
+  "week": 1,
+  "type": "lesson",
+  "minutes": 30,
+  "criteria": "Lee el texto, responde la pregunta de comprensión y explica con tus palabras qué significa que toda persona tiene dignidad."
+ },
+ {
+  "id": "choices",
+  "emoji": "🧩",
+  "title": "¿Qué decisión tomarías?",
+  "desc": "Un dilema cotidiano",
+  "week": 1,
+  "type": "lesson",
+  "minutes": 25,
+  "criteria": "Elige una alternativa en cada situación y escribe una razón que explique tu decisión."
+ },
+ {
+  "id": "consequences",
+  "emoji": "🔎",
+  "title": "Mis palabras y acciones pueden dignificar o herir",
+  "desc": "Reconoce las consecuencias",
+  "week": 1,
+  "type": "lesson",
+  "minutes": 25,
+  "criteria": "Reconoce el efecto de una burla y propone una respuesta respetuosa y segura."
+ },
+ {
+  "id": "commitment",
+  "emoji": "🎯",
+  "title": "Mi compromiso con la dignidad",
+  "desc": "Elige una acción concreta",
+  "week": 1,
+  "type": "mission",
+  "minutes": 20,
+  "criteria": "Registra un compromiso concreto para las próximas 24 a 48 horas, una dificultad posible con su estrategia y cómo sabrás que lo cumpliste."
+ },
+ {
+  "id": "habits",
+  "emoji": "🗓️",
+  "title": "Acciones cotidianas de respeto",
+  "desc": "Construye una rutina",
+  "week": 2,
+  "type": "lesson",
+  "minutes": 25,
+  "criteria": "Elige de dos a tres hábitos que protegen la dignidad y planea cuándo los practicarás y cómo harás seguimiento."
+ },
+ {
+  "id": "digital",
+  "emoji": "📱",
+  "title": "La dignidad también se cuida en entornos digitales",
+  "desc": "Chats, redes y videojuegos",
+  "week": 2,
+  "type": "lesson",
+  "minutes": 30,
+  "criteria": "Decide qué hacer ante el caso del chat y arma tu protocolo eligiendo solo acciones seguras."
+ },
+ {
+  "id": "priceGame",
+  "emoji": "🏷️",
+  "title": "El precio es…",
+  "desc": "Juego externo y reflexión",
+  "week": 2,
+  "type": "external",
+  "minutes": 40,
+  "criteria": "Participa en el juego cuando tu docente lo indique y responde aquí la reflexión. Abrir el juego no completa la actividad."
+ },
+ {
+  "id": "reflection",
+  "emoji": "🌟",
+  "title": "Lo que estoy aprendiendo: dignidad en acción",
+  "desc": "Cierra tu primera ruta",
+  "week": 2,
+  "type": "reflection",
+  "minutes": 25,
+  "criteria": "Responde las preguntas de cierre y escribe un compromiso que se pueda observar."
+ }
 ];
-const lessonData={meaning:{eyebrow:'LECCIÓN 1 · COMPRENDER',title:'La dignidad: el valor de cada persona',subtitle:'Lee, analiza y aplica el concepto a una situación nueva.',sections:[
-{kind:'intro',title:'Antes de empezar: ¿quién merece respeto?',body:'Imagina que en tu curso se elige a los integrantes de un equipo. Una estudiante queda por fuera porque algunos compañeros dicen que no es popular y que suele equivocarse. Nadie pregunta qué puede aportar. ¿Es justo tratarla como si valiera menos por esas razones? Esta situación nos invita a distinguir entre las diferencias que tenemos y el valor que compartimos como personas.',quote:'Pregunta inicial: ¿el valor de una persona depende de sus notas, sus habilidades, su apariencia o de que los demás la acepten? Piensa tu respuesta antes de continuar.'},
-{kind:'intro',title:'Lectura: ¿qué significa la dignidad humana?',body:'La dignidad humana es el valor propio de cada persona. Desde la perspectiva cristiana, Génesis 1:26–27 presenta al ser humano como creado a imagen de Dios. Esta enseñanza invita a reconocer que cada persona merece consideración y un trato respetuoso. La dignidad no se gana obteniendo buenas notas, siendo popular, teniendo dinero, destacándose en un deporte o pensando igual que la mayoría. Tampoco desaparece cuando alguien se equivoca, necesita ayuda o tiene capacidades distintas.\n\nReconocer la dignidad no significa aprobar todo lo que alguien hace. Podemos cuestionar una conducta que hace daño sin insultar ni humillar a quien la realizó. Por ejemplo, es posible decir «ese comentario lastima; por favor, no lo repitas» sin atacar a la persona. El respeto incluye escuchar, cuidar las palabras, no excluir deliberadamente y buscar ayuda cuando una situación de humillación o maltrato continúa.',quote:'Idea clave: puedo estar en desacuerdo con una acción y, al mismo tiempo, tratar con dignidad a la persona que la realizó.'},
-{kind:'intro',title:'¿Cómo se reconoce en la vida diaria?',body:'La dignidad se vuelve visible en nuestras decisiones. Se reconoce cuando escuchamos sin ridiculizar, permitimos que otros participen, respetamos los límites personales y evitamos compartir mensajes que humillan. También se reconoce al reparar: si una broma hirió a alguien, no basta con decir «era jugando»; conviene escuchar cómo le afectó, reconocer nuestra responsabilidad y cambiar la conducta.\n\nNo siempre será sencillo actuar con respeto. A veces sentimos presión por seguir al grupo, nos enojamos o respondemos sin pensar. Por eso podemos detenernos y preguntarnos: ¿mi decisión ayuda a que esta persona sea tratada con consideración?, ¿estoy juzgando su valor por una diferencia?, ¿qué alternativa evita el daño?',quote:'Fundamento bíblico: Génesis 1:26–27 relaciona la dignidad humana con la creación del ser humano a imagen de Dios. Reflexiona cómo esta idea orienta el trato que damos a personas diferentes de nosotros.'},
-{kind:'question',title:'Comprueba tu comprensión',question:'En una actividad, un compañero se equivoca al leer y dos estudiantes se ríen. Luego alguien dice: «No debería participar si no sabe hacerlo bien». ¿Cuál respuesta demuestra mejor que comprendiste la dignidad humana?',options:[{text:'Decir que todos deberían dejarlo participar solo si promete no equivocarse otra vez.',correct:false,feedback:'Condicionar el respeto a no equivocarse convierte el error en una razón para excluir. Todas las personas pueden aprender.'},{text:'Pedir que no se burlen, recordar que equivocarse no reduce el valor de nadie y ofrecer apoyo sin hablar por él.',correct:true,feedback:'Esta respuesta distingue el error del valor de la persona, frena la humillación y ofrece apoyo respetuoso.'},{text:'Burlarte de quienes se rieron para que sepan cómo se siente.',correct:false,feedback:'Responder con otra humillación puede repetir el daño. Es posible cuestionar la burla sin humillar a otras personas.'},{text:'No decir nada porque el respeto solo importa cuando se trata de nuestros amigos.',correct:false,feedback:'La dignidad no depende de la amistad o la popularidad. Si la situación no es segura para intervenir, puedes buscar apoyo de un adulto de confianza.'}]}
-]},choices:{eyebrow:'LECCIÓN 2 · DECIDIR',title:'¿Qué decisión tomarías?',subtitle:'Un dilema cotidiano: respeto y diferencias.',sections:[{kind:'intro',title:'Una situación para pensar',body:'En el salón llega un estudiante nuevo que tiene gustos y formas de expresarse diferentes a los de la mayoría. Algunos compañeros proponen dejarlo por fuera de una actividad.',quote:'Antes de elegir, piensa: ¿estoy reconociendo el valor de la otra persona?, ¿mi decisión incluye o excluye?, ¿cómo puedo expresar respeto?'},{kind:'question',title:'Elige y analiza',question:'¿Qué decisión reconoce mejor la dignidad del estudiante nuevo?',options:[{text:'Aceptar que lo excluyan para evitar una discusión.',correct:false,feedback:'No intervenir puede permitir que la exclusión continúe.'},{text:'Invitarlo a participar y proponer una actividad en la que todos puedan aportar.',correct:true,feedback:'Bien pensado. La inclusión reconoce que cada persona merece oportunidades de participar.'},{text:'Decir que solo merece participar quien piensa igual que el grupo.',correct:false,feedback:'La dignidad no depende de compartir los mismos gustos u opiniones.'}]}]},consequences:{eyebrow:'LECCIÓN 3 · REFLEXIONAR',title:'Mis palabras y acciones pueden dignificar o herir',subtitle:'Reconoce cómo el trato cotidiano afecta a otras personas.',sections:[{kind:'intro',title:'Acciones y consecuencias',body:'Las palabras, bromas y decisiones pueden hacer que alguien se sienta valorado o humillado. Antes de actuar, conviene pensar en el efecto de lo que hacemos y buscar formas de reparar el daño cuando sea necesario.',quote:'Puedo preguntarme: ¿cómo puede sentirse la otra persona?, ¿estoy respetando sus límites?, ¿qué puedo hacer si mi acción le hizo daño?'},{kind:'question',title:'Ponlo en práctica',question:'Escuchas que un grupo usa un apodo humillante para referirse a una compañera. ¿Qué opción ayuda a proteger su dignidad?',options:[{text:'Repetir el apodo para demostrar que haces parte del grupo.',correct:false,feedback:'Repetir una burla contribuye a la humillación, aunque otras personas también lo hagan.'},{text:'No reforzar la burla, hablar con respeto y buscar apoyo de un adulto si continúa.',correct:true,feedback:'Esta respuesta evita amplificar la humillación y busca apoyo si la situación persiste.'},{text:'Decirle a la compañera que debe acostumbrarse porque es solo una broma.',correct:false,feedback:'Llamar “broma” a una acción no elimina el efecto que puede tener en otra persona.'}]}]},habits:{eyebrow:'LECCIÓN 5 · PRACTICAR',title:'Acciones cotidianas de respeto',subtitle:'El respeto se demuestra en decisiones pequeñas y repetidas.',sections:[{kind:'intro',title:'Hazlo posible',body:'Puedes practicar el respeto escuchando sin interrumpir, evitando compartir mensajes humillantes, incluyendo a quienes quedan por fuera y usando palabras que no ataquen a la persona. Si te equivocas, reconoce el efecto y busca reparar el daño.',quote:'Una acción respetuosa, repetida cada día, puede ayudar a construir un entorno donde todos se sientan seguros y valorados.'},{kind:'question',title:'Elige una estrategia',question:'¿Qué acción concreta ayuda a reconocer la dignidad de tus compañeros?',options:[{text:'Compartir un comentario humillante si todos los demás lo hacen.',correct:false,feedback:'La presión del grupo no convierte una acción humillante en una acción respetuosa.'},{text:'Escuchar, usar un lenguaje respetuoso e incluir a quien está siendo excluido.',correct:true,feedback:'Sí. Son acciones observables que ayudan a crear relaciones respetuosas e inclusivas.'},{text:'Decir que el respeto solo se debe a quienes me caen bien.',correct:false,feedback:'La dignidad de una persona no depende de que sea nuestro amigo o nos caiga bien.'}]}]}}
-const state={xp:0,completed:[],badges:[],reflections:{},activeId:null,step:0,selected:null,answered:false};
-const $=id=>document.getElementById(id);function safeLoad(){try{const raw=localStorage.getItem('ethykosNextDemo');if(raw){const d=JSON.parse(raw);state.xp=Number(d.xp)||0;state.completed=Array.isArray(d.completed)?d.completed:[];state.badges=Array.isArray(d.badges)?d.badges:[];state.reflections=d.reflections||{}}}catch(e){}}
-function save(){try{localStorage.setItem('ethykosNextDemo',JSON.stringify({xp:state.xp,completed:state.completed,badges:state.badges,reflections:state.reflections}))}catch(e){}}
+const lessonData={
+ "meaning": {
+  "eyebrow": "ACTIVIDAD 1 · COMPRENDER",
+  "title": "La dignidad: el valor de cada persona",
+  "subtitle": "Lee, analiza y aplica el concepto a una situación nueva.",
+  "closing": "Explicaste con tus palabras qué es la dignidad. Recuerda: no se gana ni se pierde; es el valor que toda persona tiene.",
+  "sections": [
+   {
+    "kind": "intro",
+    "title": "Antes de empezar: ¿quién merece respeto?",
+    "body": "Imagina que en tu curso se elige a los integrantes de un equipo. Una estudiante queda por fuera porque algunos compañeros dicen que no es popular y que suele equivocarse. Nadie pregunta qué puede aportar. ¿Es justo tratarla como si valiera menos por esas razones? Esta situación nos invita a distinguir entre las diferencias que tenemos y el valor que compartimos como personas.",
+    "quote": "Pregunta inicial: ¿el valor de una persona depende de sus notas, sus habilidades, su apariencia o de que los demás la acepten? Piensa tu respuesta antes de continuar."
+   },
+   {
+    "kind": "intro",
+    "title": "Lectura: ¿qué significa la dignidad humana?",
+    "body": "La dignidad humana es el valor propio de cada persona. Desde la perspectiva cristiana, Génesis 1:26–27 presenta al ser humano como creado a imagen de Dios. Esta enseñanza invita a reconocer que cada persona merece consideración y un trato respetuoso. La dignidad no se gana obteniendo buenas notas, siendo popular, teniendo dinero, destacándose en un deporte o pensando igual que la mayoría. Tampoco desaparece cuando alguien se equivoca, necesita ayuda o tiene capacidades distintas.\n\nReconocer la dignidad no significa aprobar todo lo que alguien hace. Podemos cuestionar una conducta que hace daño sin insultar ni humillar a quien la realizó. Por ejemplo, es posible decir «ese comentario lastima; por favor, no lo repitas» sin atacar a la persona. El respeto incluye escuchar, cuidar las palabras, no excluir deliberadamente y buscar ayuda cuando una situación de humillación o maltrato continúa.",
+    "quote": "Idea clave: puedo estar en desacuerdo con una acción y, al mismo tiempo, tratar con dignidad a la persona que la realizó."
+   },
+   {
+    "kind": "intro",
+    "title": "¿Cómo se reconoce en la vida diaria?",
+    "body": "La dignidad se vuelve visible en nuestras decisiones. Se reconoce cuando escuchamos sin ridiculizar, permitimos que otros participen, respetamos los límites personales y evitamos compartir mensajes que humillan. También se reconoce al reparar: si una broma hirió a alguien, no basta con decir «era jugando»; conviene escuchar cómo le afectó, reconocer nuestra responsabilidad y cambiar la conducta.\n\nNo siempre será sencillo actuar con respeto. A veces sentimos presión por seguir al grupo, nos enojamos o respondemos sin pensar. Por eso podemos detenernos y preguntarnos: ¿mi decisión ayuda a que esta persona sea tratada con consideración?, ¿estoy juzgando su valor por una diferencia?, ¿qué alternativa evita el daño?",
+    "quote": "Fundamento bíblico: Génesis 1:26–27 relaciona la dignidad humana con la creación del ser humano a imagen de Dios. Reflexiona cómo esta idea orienta el trato que damos a personas diferentes de nosotros."
+   },
+   {
+    "kind": "question",
+    "title": "Comprueba tu comprensión",
+    "question": "En una actividad, un compañero se equivoca al leer y dos estudiantes se ríen. Luego alguien dice: «No debería participar si no sabe hacerlo bien». ¿Cuál respuesta demuestra mejor que comprendiste la dignidad humana?",
+    "options": [
+     {
+      "text": "Decir que todos deberían dejarlo participar solo si promete no equivocarse otra vez.",
+      "correct": false,
+      "feedback": "Condicionar el respeto a no equivocarse convierte el error en una razón para excluir. Todas las personas pueden aprender."
+     },
+     {
+      "text": "Pedir que no se burlen, recordar que equivocarse no reduce el valor de nadie y ofrecer apoyo sin hablar por él.",
+      "correct": true,
+      "feedback": "Esta respuesta distingue el error del valor de la persona, frena la humillación y ofrece apoyo respetuoso."
+     },
+     {
+      "text": "Burlarte de quienes se rieron para que sepan cómo se siente.",
+      "correct": false,
+      "feedback": "Responder con otra humillación puede repetir el daño. Es posible cuestionar la burla sin humillar a otras personas."
+     },
+     {
+      "text": "No decir nada porque el respeto solo importa cuando se trata de nuestros amigos.",
+      "correct": false,
+      "feedback": "La dignidad no depende de la amistad o la popularidad. Si la situación no es segura para intervenir, puedes buscar apoyo de un adulto de confianza."
+     }
+    ]
+   },
+   {
+    "kind": "write",
+    "title": "Mi idea clave",
+    "key": "ownWords",
+    "minChars": 30,
+    "prompt": "Explica con tus palabras qué significa que toda persona tiene dignidad. Puedes usar un ejemplo de la vida escolar.",
+    "placeholder": "Para mí, que toda persona tenga dignidad significa…",
+    "note": "No escribas nombres de compañeros ni detalles íntimos. Describe acciones, no personas."
+   }
+  ]
+ },
+ "choices": {
+  "eyebrow": "ACTIVIDAD 2 · DISCERNIR",
+  "title": "¿Qué decisión tomarías?",
+  "subtitle": "Un dilema cotidiano: respeto y diferencias.",
+  "closing": "Analizaste alternativas y explicaste tu decisión. Pensar en las consecuencias antes de actuar es una forma de cuidar la dignidad.",
+  "sections": [
+   {
+    "kind": "intro",
+    "title": "Una situación para pensar",
+    "body": "En el salón llega un estudiante nuevo que tiene gustos y formas de expresarse diferentes a los de la mayoría. Algunos compañeros proponen dejarlo por fuera de una actividad.",
+    "quote": "Antes de elegir, piensa: ¿estoy reconociendo el valor de la otra persona?, ¿mi decisión incluye o excluye?, ¿cómo puedo expresar respeto?"
+   },
+   {
+    "kind": "question",
+    "title": "Elige y analiza",
+    "question": "¿Qué decisión reconoce mejor la dignidad del estudiante nuevo?",
+    "options": [
+     {
+      "text": "Aceptar que lo excluyan para evitar una discusión.",
+      "correct": false,
+      "feedback": "No intervenir puede permitir que la exclusión continúe."
+     },
+     {
+      "text": "Invitarlo a participar y proponer una actividad en la que todos puedan aportar.",
+      "correct": true,
+      "feedback": "Bien pensado. La inclusión reconoce que cada persona merece oportunidades de participar."
+     },
+     {
+      "text": "Decir que solo merece participar quien piensa igual que el grupo.",
+      "correct": false,
+      "feedback": "La dignidad no depende de compartir los mismos gustos u opiniones."
+     }
+    ]
+   },
+   {
+    "kind": "intro",
+    "title": "¿Qué puede pasar con cada decisión?",
+    "body": "Si el grupo acepta la exclusión «para evitar problemas», el estudiante nuevo aprende que no es bienvenido y los demás aprenden que excluir no tiene consecuencias. Si alguien lo invita y propone una actividad en la que todos aportan, el estudiante tiene la oportunidad de mostrar quién es y el grupo descubre lo que puede aportar. Si el grupo exige que todos piensen igual, se pierde la riqueza de las diferencias y cualquiera podría ser el próximo excluido.\n\nUna buena decisión no siempre es la más cómoda. Muchas veces requiere valor para ir en contra de lo que la mayoría propone.",
+    "quote": "Pregúntate: si yo fuera el estudiante nuevo, ¿qué decisión me gustaría que tomaran mis compañeros?"
+   },
+   {
+    "kind": "write",
+    "title": "Explica tu decisión",
+    "key": "reason",
+    "minChars": 30,
+    "prompt": "¿Qué decisión tomarías en el caso del estudiante nuevo y por qué? Escribe al menos una razón relacionada con la dignidad.",
+    "placeholder": "Yo decidiría… porque…"
+   },
+   {
+    "kind": "question",
+    "title": "Ahora en tu salón",
+    "question": "En clase de educación física, al formar equipos, siempre queda de último un compañero que corre más despacio. Hoy te toca elegir. ¿Qué decisión reconoce mejor su dignidad?",
+    "options": [
+     {
+      "text": "Elegirlo de último otra vez, porque así funcionan los equipos.",
+      "correct": false,
+      "feedback": "Repetir siempre la misma exclusión hace que la persona se sienta menos valiosa. Las reglas del juego pueden cambiar para que nadie quede expuesto."
+     },
+     {
+      "text": "Elegirlo y, además, proponer al docente otra forma de armar equipos para que nadie quede expuesto.",
+      "correct": true,
+      "feedback": "Esta decisión incluye al compañero y busca una solución para todo el grupo, sin señalar a nadie."
+     },
+     {
+      "text": "Elegirlo, pero decirle en voz alta que lo haces por lástima.",
+      "correct": false,
+      "feedback": "Incluir a alguien mientras se le humilla no reconoce su dignidad. La forma de incluir también importa."
+     }
+    ]
+   }
+  ]
+ },
+ "consequences": {
+  "eyebrow": "ACTIVIDAD 3 · REFLEXIONAR",
+  "title": "Mis palabras y acciones pueden dignificar o herir",
+  "subtitle": "Reconoce cómo el trato cotidiano afecta a otras personas.",
+  "closing": "Reconociste el impacto de una burla y propusiste una respuesta respetuosa. Cuidar las palabras también es cuidar a las personas.",
+  "sections": [
+   {
+    "kind": "intro",
+    "title": "Acciones y consecuencias",
+    "body": "Las palabras, bromas y decisiones pueden hacer que alguien se sienta valorado o humillado. Antes de actuar, conviene pensar en el efecto de lo que hacemos y buscar formas de reparar el daño cuando sea necesario.",
+    "quote": "Puedo preguntarme: ¿cómo puede sentirse la otra persona?, ¿estoy respetando sus límites?, ¿qué puedo hacer si mi acción le hizo daño?"
+   },
+   {
+    "kind": "intro",
+    "title": "Intención e impacto",
+    "body": "A veces alguien dice: «No lo dije con mala intención». La intención importa, pero no borra el impacto: lo que la otra persona siente y vive después. Un apodo repetido todos los días puede hacer que alguien no quiera participar, se aísle o sienta vergüenza de sí mismo.\n\nCuando reconocemos el impacto, podemos reparar: dejar de usar el apodo, pedir disculpas sin justificarnos y cambiar la conducta. Si presencias una burla, no tienes que enfrentarte solo a un grupo: puedes no reforzarla, apoyar a la persona y buscar a un adulto de confianza.",
+    "quote": "Idea clave: no basta con preguntar «¿qué quise decir?»; también hay que preguntar «¿qué le hizo sentir a la otra persona?»."
+   },
+   {
+    "kind": "question",
+    "title": "Ponlo en práctica",
+    "question": "Escuchas que un grupo usa un apodo humillante para referirse a una compañera. ¿Qué opción ayuda a proteger su dignidad?",
+    "options": [
+     {
+      "text": "Repetir el apodo para demostrar que haces parte del grupo.",
+      "correct": false,
+      "feedback": "Repetir una burla contribuye a la humillación, aunque otras personas también lo hagan."
+     },
+     {
+      "text": "No reforzar la burla, hablar con respeto y buscar apoyo de un adulto si continúa.",
+      "correct": true,
+      "feedback": "Esta respuesta evita amplificar la humillación y busca apoyo si la situación persiste."
+     },
+     {
+      "text": "Decirle a la compañera que debe acostumbrarse porque es solo una broma.",
+      "correct": false,
+      "feedback": "Llamar “broma” a una acción no elimina el efecto que puede tener en otra persona."
+     }
+    ]
+   },
+   {
+    "kind": "write",
+    "title": "Mi respuesta respetuosa",
+    "key": "response",
+    "minChars": 30,
+    "prompt": "En el caso del apodo humillante: ¿cómo puede sentirse la compañera? Escribe una frase respetuosa que podrías decir o una acción segura que podrías hacer.",
+    "placeholder": "Ella puede sentirse… Yo podría…",
+    "note": "No escribas nombres de compañeros ni detalles íntimos. Describe acciones, no personas."
+   }
+  ]
+ },
+ "commitment": {
+  "eyebrow": "ACTIVIDAD 4 · APLICAR",
+  "title": "Mi compromiso con la dignidad",
+  "subtitle": "Lleva lo aprendido a una situación real.",
+  "xp": 30,
+  "badge": "mission",
+  "closing": "Convertiste una idea en una acción concreta. Cuando la realices, vuelve a esta actividad y escribe cómo te fue en el seguimiento.",
+  "sections": [
+   {
+    "kind": "intro",
+    "title": "Una acción pequeña, pero real",
+    "body": "Elige una acción concreta para reconocer la dignidad de alguien durante las próximas 24 a 48 horas. Puede ser incluir a un compañero que suele quedarse solo, frenar una burla de forma segura, escuchar sin interrumpir o reparar algo que hiciste y que pudo herir a alguien.\n\nUn buen compromiso es concreto (se sabe qué vas a hacer), realizable (está a tu alcance) y observable (se puede notar si lo hiciste).",
+    "quote": "No necesitas compartir algo íntimo ni escribir nombres. Es suficiente con describir la acción."
+   },
+   {
+    "kind": "form",
+    "title": "Registra tu compromiso",
+    "key": "commitment",
+    "fields": [
+     {
+      "key": "action",
+      "label": "1. ¿Qué acción concreta vas a realizar en las próximas 24 a 48 horas?",
+      "placeholder": "Ej.: invitaré a trabajar conmigo a alguien que suele quedarse por fuera…",
+      "required": true,
+      "minChars": 15
+     },
+     {
+      "key": "obstacle",
+      "label": "2. ¿Qué podría dificultarte hacerlo y cómo responderás?",
+      "placeholder": "Piensa en un obstáculo y una estrategia…",
+      "required": true,
+      "minChars": 15
+     },
+     {
+      "key": "evidence",
+      "label": "3. ¿Cómo sabrás que cumpliste tu compromiso?",
+      "placeholder": "¿Qué podrías observar que te muestre que lo hiciste?",
+      "required": true,
+      "minChars": 10
+     },
+     {
+      "key": "followUp",
+      "label": "Seguimiento (opcional, vuelve después de 48 horas): ¿cómo te fue? ¿Qué aprendiste?",
+      "placeholder": "Puedes completarlo más adelante…",
+      "required": false
+     }
+    ],
+    "note": "No escribas nombres de compañeros ni detalles íntimos. Describe acciones, no personas."
+   }
+  ]
+ },
+ "habits": {
+  "eyebrow": "ACTIVIDAD 5 · PRACTICAR",
+  "title": "Acciones cotidianas de respeto",
+  "subtitle": "El respeto se demuestra en decisiones pequeñas y repetidas.",
+  "xp": 20,
+  "closing": "Elegiste hábitos concretos y planeaste cómo practicarlos. Un hábito se construye repitiendo una acción, no haciéndola perfecta.",
+  "sections": [
+   {
+    "kind": "intro",
+    "title": "Hazlo posible",
+    "body": "Puedes practicar el respeto escuchando sin interrumpir, evitando compartir mensajes humillantes, incluyendo a quienes quedan por fuera y usando palabras que no ataquen a la persona. Si te equivocas, reconoce el efecto y busca reparar el daño.",
+    "quote": "Una acción respetuosa, repetida cada día, puede ayudar a construir un entorno donde todos se sientan seguros y valorados."
+   },
+   {
+    "kind": "question",
+    "title": "Elige una estrategia",
+    "question": "¿Qué acción concreta ayuda a reconocer la dignidad de tus compañeros?",
+    "options": [
+     {
+      "text": "Compartir un comentario humillante si todos los demás lo hacen.",
+      "correct": false,
+      "feedback": "La presión del grupo no convierte una acción humillante en una acción respetuosa."
+     },
+     {
+      "text": "Escuchar, usar un lenguaje respetuoso e incluir a quien está siendo excluido.",
+      "correct": true,
+      "feedback": "Sí. Son acciones observables que ayudan a crear relaciones respetuosas e inclusivas."
+     },
+     {
+      "text": "Decir que el respeto solo se debe a quienes me caen bien.",
+      "correct": false,
+      "feedback": "La dignidad de una persona no depende de que sea nuestro amigo o nos caiga bien."
+     }
+    ]
+   },
+   {
+    "kind": "pick",
+    "title": "¿Cuáles protegen la dignidad?",
+    "key": "habits",
+    "min": 2,
+    "max": 3,
+    "prompt": "Elige de 2 a 3 hábitos que quieras practicar esta semana. Cuidado: no todas las opciones protegen la dignidad.",
+    "options": [
+     {
+      "text": "Escuchar sin interrumpir cuando alguien habla.",
+      "safe": true
+     },
+     {
+      "text": "Usar palabras que critiquen la acción, no a la persona.",
+      "safe": true
+     },
+     {
+      "text": "Respetar el espacio y los límites de los demás («no» es «no»).",
+      "safe": true
+     },
+     {
+      "text": "Invitar a participar a quien se queda por fuera.",
+      "safe": true
+     },
+     {
+      "text": "No compartir memes, fotos o audios que se burlen de alguien.",
+      "safe": true
+     },
+     {
+      "text": "Pedir disculpas y reparar cuando hiero a alguien.",
+      "safe": true
+     },
+     {
+      "text": "Reírme de un apodo para no quedar mal con el grupo.",
+      "safe": false,
+      "feedback": "Reírse de un apodo refuerza la burla, aunque no lo hayas inventado tú."
+     },
+     {
+      "text": "Ser respetuoso solo con mis amigos.",
+      "safe": false,
+      "feedback": "La dignidad no depende de la amistad: todas las personas merecen respeto."
+     }
+    ]
+   },
+   {
+    "kind": "form",
+    "title": "Mi plan de práctica",
+    "key": "habitPlan",
+    "fields": [
+     {
+      "key": "when",
+      "label": "¿Cuándo y dónde practicarás tus hábitos? (por ejemplo: en el descanso, en clase, en el chat del curso)",
+      "placeholder": "Practicaré… en…",
+      "required": true,
+      "minChars": 15
+     },
+     {
+      "key": "tracking",
+      "label": "¿Cómo harás seguimiento durante tres días? (por ejemplo: una marca en tu cuaderno cada día que lo logres)",
+      "placeholder": "Cada día voy a…",
+      "required": true,
+      "minChars": 15
+     }
+    ],
+    "note": "No escribas nombres de compañeros ni detalles íntimos. Describe acciones, no personas."
+   }
+  ]
+ },
+ "digital": {
+  "eyebrow": "ACTIVIDAD 6 · TRANSFERIR",
+  "title": "La dignidad también se cuida en entornos digitales",
+  "subtitle": "Chats, redes, videojuegos y publicaciones también son espacios de respeto.",
+  "closing": "Armaste tu protocolo digital. Recuerda: antes de reenviar, piensa en la persona que está detrás de la pantalla.",
+  "sections": [
+   {
+    "kind": "intro",
+    "title": "Un caso en el chat del curso",
+    "body": "Este caso es inventado. Un domingo, en el chat del curso, alguien comparte una foto de «Andrés» tomada sin que él lo supiera, justo cuando se caía en el descanso. Le agregan stickers y comentarios burlones. En pocos minutos hay muchos emojis de risa. Luego alguien escribe: «¿Lo paso al chat del otro curso?».\n\nAndrés todavía no ha visto la foto. El lunes tiene que volver al colegio.",
+    "quote": "Antes de seguir, piensa: ¿cómo se sentirá Andrés el lunes?, ¿quién decidió que su foto se podía compartir?",
+    "note": "Si una situación parecida te está pasando a ti o a alguien que conoces, habla con un adulto de confianza. No tienes que contarlo aquí."
+   },
+   {
+    "kind": "intro",
+    "title": "Lo que pasa en una pantalla le pasa a una persona",
+    "body": "En los entornos digitales la dignidad se cuida igual que en el salón, pero hay algo distinto: lo que se publica puede copiarse, reenviarse y quedarse guardado durante mucho tiempo. Una burla que en persona dura un minuto, en un chat puede llegar a cientos de personas.\n\nPor eso hay dos ideas clave. Privacidad: cada persona tiene derecho a decidir qué se muestra de ella. Consentimiento: antes de publicar o reenviar una foto, un video o un audio de alguien, se necesita su permiso. Además, quien reacciona con risas o reenvía también participa en la humillación, aunque no la haya empezado.",
+    "quote": "Regla de oro digital: si no te gustaría que lo compartieran de ti, no lo compartas de otra persona."
+   },
+   {
+    "kind": "question",
+    "title": "¿Qué haces?",
+    "question": "Estás en el chat del curso y ves la foto de Andrés. ¿Cuál es la mejor decisión?",
+    "options": [
+     {
+      "text": "Reenviarla al otro curso, porque de todas formas ya muchos la vieron.",
+      "correct": false,
+      "feedback": "Cada reenvío multiplica la humillación. Que otros ya la hayan visto no hace que compartirla sea correcto."
+     },
+     {
+      "text": "No reenviarla, pero reaccionar con un emoji de risa para no quedar mal.",
+      "correct": false,
+      "feedback": "Las reacciones también le dicen al grupo que la burla está bien y animan a que continúe."
+     },
+     {
+      "text": "No reenviar ni reaccionar, apoyar a Andrés en privado y contarle a un adulto de confianza.",
+      "correct": true,
+      "feedback": "Así frenas la cadena, apoyas a Andrés sin exponerlo más y buscas ayuda para que la situación se resuelva."
+     },
+     {
+      "text": "Publicar en el chat insultos contra quien subió la foto.",
+      "correct": false,
+      "feedback": "Responder con otra humillación puede empeorar la situación. Es mejor no amplificar y buscar ayuda."
+     }
+    ]
+   },
+   {
+    "kind": "question",
+    "title": "Privacidad y consentimiento",
+    "question": "¿Cuándo está bien publicar una foto en la que aparece otra persona?",
+    "options": [
+     {
+      "text": "Cuando yo tomé la foto, porque entonces es mía.",
+      "correct": false,
+      "feedback": "Haber tomado la foto no te da derecho a decidir sobre la imagen de otra persona."
+     },
+     {
+      "text": "Cuando la persona dio su permiso y la foto no la ridiculiza ni la expone.",
+      "correct": true,
+      "feedback": "El consentimiento y el cuidado de la imagen de la otra persona son la base del respeto digital."
+     },
+     {
+      "text": "Cuando la comparto solo en un grupo pequeño.",
+      "correct": false,
+      "feedback": "Lo que se comparte en un grupo pequeño puede reenviarse en segundos a muchas personas."
+     }
+    ]
+   },
+   {
+    "kind": "pick",
+    "title": "Mi protocolo digital",
+    "key": "protocol",
+    "min": 3,
+    "max": 6,
+    "prompt": "Arma tu protocolo: elige al menos 3 acciones seguras para proteger la dignidad de alguien en un chat, red o videojuego. Cuidado: no todas lo son.",
+    "options": [
+     {
+      "text": "No reenviar ni descargar el contenido.",
+      "safe": true
+     },
+     {
+      "text": "No reaccionar con risas ni comentarios que amplifiquen la burla.",
+      "safe": true
+     },
+     {
+      "text": "Apoyar a la persona afectada en privado, sin enviarle de nuevo el contenido.",
+      "safe": true
+     },
+     {
+      "text": "Reportar la publicación o bloquear a quien acosa, cuando la plataforma lo permita.",
+      "safe": true
+     },
+     {
+      "text": "Contarle a un adulto de confianza: familia, docente u orientación escolar.",
+      "safe": true
+     },
+     {
+      "text": "Reenviar el contenido a más personas para que todos sepan lo que pasó.",
+      "safe": false,
+      "feedback": "Aunque la intención sea denunciar, reenviar expone más a la persona. Es mejor acudir a un adulto de confianza."
+     },
+     {
+      "text": "Publicar los datos de quien subió la foto para que lo castiguen.",
+      "safe": false,
+      "feedback": "Exponer a otra persona repite el daño. Las consecuencias deben manejarlas los adultos responsables."
+     }
+    ]
+   },
+   {
+    "kind": "write",
+    "title": "Antes de compartir…",
+    "key": "beforeSharing",
+    "minChars": 20,
+    "prompt": "Completa la frase con tus palabras: «Antes de publicar o reenviar algo sobre otra persona, yo…»",
+    "placeholder": "Antes de publicar o reenviar algo sobre otra persona, yo…",
+    "note": "No escribas nombres de compañeros ni detalles íntimos. Describe acciones, no personas."
+   }
+  ]
+ },
+ "priceGame": {
+  "eyebrow": "ACTIVIDAD 7 · CONECTAR Y REFLEXIONAR",
+  "title": "El precio es…",
+  "subtitle": "El precio de un objeto no es el valor de una persona.",
+  "xp": 20,
+  "closing": "Registraste tu reflexión. Lo importante no era acertar los precios, sino distinguir entre lo que cuesta un objeto y lo que vale una persona.",
+  "sections": [
+   {
+    "kind": "link",
+    "title": "Primero, el juego",
+    "body": "«El precio es…» es un juego aparte en el que se estima el precio de distintos objetos. Tu docente te dirá cuándo y cómo jugarlo: puede ser en el computador o proyectado para todo el curso.\n\nCuando termines el juego, vuelve aquí para la reflexión. Esta actividad se completa con tu reflexión, no con el resultado del juego.",
+    "href": "sesion2-precio-es.html",
+    "cta": "Abrir el juego «El precio es…»",
+    "note": "Si tu curso jugó en proyección, no necesitas abrir el juego: continúa con la reflexión."
+   },
+   {
+    "kind": "intro",
+    "title": "Del precio al valor",
+    "body": "Durante el juego comparamos objetos y estimamos cuánto cuestan. Algunos valen mucho dinero y otros poco. Sin embargo, cuando pensamos en las personas, a veces hacemos comparaciones injustas: asociamos su valor con la ropa que usan, el celular que tienen, sus notas, sus habilidades o su popularidad.\n\nUna persona merece respeto aunque no tenga objetos costosos, cometa errores o no destaque en aquello que otros valoran. Los objetos tienen precio; las personas tienen dignidad.",
+    "quote": "Piensa: ¿qué criterios usamos a veces para juzgar a alguien? ¿Cómo podemos cuestionarlos sin humillar ni excluir?"
+   },
+   {
+    "kind": "question",
+    "title": "Comprueba tu comprensión",
+    "question": "Un compañero tiene un celular muy costoso y otro no tiene celular. ¿Qué afirmación es correcta?",
+    "options": [
+     {
+      "text": "El que tiene el celular costoso merece más respeto porque tiene más.",
+      "correct": false,
+      "feedback": "El precio de lo que alguien posee no cambia su valor como persona."
+     },
+     {
+      "text": "Los dos merecen el mismo respeto, porque la dignidad no depende de lo que se tiene.",
+      "correct": true,
+      "feedback": "Exacto: la dignidad es igual para todas las personas, tengan lo que tengan."
+     },
+     {
+      "text": "El que no tiene celular merece menos atención porque no puede estar en el chat.",
+      "correct": false,
+      "feedback": "No tener un objeto no hace a nadie menos importante. Incluir también es pensar en quien no tiene acceso."
+     }
+    ]
+   },
+   {
+    "kind": "form",
+    "title": "Mi reflexión",
+    "key": "priceReflection",
+    "fields": [
+     {
+      "key": "r1",
+      "label": "1. ¿Qué descubriste sobre tu manera de estimar los precios? (si no jugaste, puedes dejarla en blanco)",
+      "placeholder": "Me sorprendió que…",
+      "required": false
+     },
+     {
+      "key": "r2",
+      "label": "2. ¿Una persona vale más por tener objetos costosos, sacar mejores notas o destacar en un deporte? Explica tu respuesta.",
+      "placeholder": "Explica cómo distingues el precio de un objeto y la dignidad de una persona…",
+      "required": true,
+      "minChars": 25
+     },
+     {
+      "key": "r3",
+      "label": "3. Si un compañero obtiene un resultado excelente y otro comete varios errores, ¿el primero merece más respeto? ¿Por qué?",
+      "placeholder": "Piensa en una situación concreta, sin nombres…",
+      "required": true,
+      "minChars": 25
+     }
+    ]
+   }
+  ]
+ },
+ "reflection": {
+  "eyebrow": "ACTIVIDAD 8 · REFLEXIONAR",
+  "title": "Lo que estoy aprendiendo: dignidad en acción",
+  "subtitle": "Reconoce tu progreso y elige tu siguiente paso.",
+  "xp": 30,
+  "badge": null,
+  "closing": "Terminaste la ruta de la Dignidad. Tu progreso no consiste en ser perfecto, sino en reconocer el valor de las personas y practicar el respeto en situaciones reales.",
+  "sections": [
+   {
+    "kind": "intro",
+    "title": "Mira tu recorrido",
+    "body": "En esta unidad leíste sobre la dignidad, tomaste decisiones ante la exclusión, analizaste el efecto de las palabras, registraste un compromiso, elegiste hábitos de respeto, armaste un protocolo digital y reflexionaste sobre la diferencia entre el precio y el valor.\n\nAhora es momento de mirar hacia atrás y hacia adelante. Aquí no hay respuestas correctas o incorrectas: se valora que expliques lo que comprendes y que tu compromiso sea concreto.",
+    "quote": "No se califican confesiones personales ni se espera una respuesta religiosa determinada. Escribe con sinceridad y sin nombres de otras personas."
+   },
+   {
+    "kind": "form",
+    "title": "Mi cierre",
+    "key": "closure",
+    "fields": [
+     {
+      "key": "before",
+      "label": "1. ¿Qué entendía antes por dignidad?",
+      "placeholder": "Antes pensaba que…",
+      "required": true,
+      "minChars": 15
+     },
+     {
+      "key": "now",
+      "label": "2. ¿Qué comprendo ahora?",
+      "placeholder": "Ahora comprendo que…",
+      "required": true,
+      "minChars": 15
+     },
+     {
+      "key": "change",
+      "label": "3. ¿Qué conducta deseo cambiar o fortalecer?",
+      "placeholder": "Quiero…",
+      "required": true,
+      "minChars": 15
+     },
+     {
+      "key": "exclusion",
+      "label": "4. ¿Cómo actuaré si presencio una situación de exclusión o humillación?",
+      "placeholder": "Si veo que…, yo…",
+      "required": true,
+      "minChars": 15
+     },
+     {
+      "key": "evidence",
+      "label": "5. ¿Qué evidencia mostraría que estoy practicando el respeto?",
+      "placeholder": "Se notaría porque…",
+      "required": true,
+      "minChars": 15
+     }
+    ],
+    "note": "No escribas nombres de compañeros ni detalles íntimos. Describe acciones, no personas."
+   }
+  ]
+ }
+};
+const state={xp:0,completed:[],completedAt:{},badges:[],reflections:{},lessonProgress:{},activeId:null,step:0,selected:null,answered:false};
+const $=id=>document.getElementById(id);/* ===== Progreso del estudiante: Firebase RTDB (studentProgress/{institución}/{año}/{grupo}/{uid}) con copia local por usuario ===== */
+const LEGACY_PROGRESS_KEY='ethykosNextDemo';
+let progressCtx=null,remoteSaveTimer=null,remoteSavePromise=Promise.resolve(),syncErrorShown=false,cloudSynced=false;
+function progressCacheKey(){return progressCtx?`ethykosNext:progress:${progressCtx.uid}:${progressCtx.institutionId}:${progressCtx.yearId}:${progressCtx.groupId||'sin-grupo'}`:null}
+function readJson(key){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch(e){return null}}
+function asList(v){if(Array.isArray(v))return v.filter(x=>typeof x==='string');if(v&&typeof v==='object')return Object.keys(v).filter(k=>v[k]);return[]}
+function normalizeProgress(d){d=d&&typeof d==='object'?d:{};const completedAt={};if(d.completed&&typeof d.completed==='object'&&!Array.isArray(d.completed))for(const[k,v]of Object.entries(d.completed))if(typeof v==='number')completedAt[k]=v;Object.assign(completedAt,d.completedAt&&typeof d.completedAt==='object'?d.completedAt:{});return{xp:Math.max(0,Number(d.xp)||0),completed:asList(d.completed),completedAt,badges:asList(d.badges),reflections:d.reflections&&typeof d.reflections==='object'?d.reflections:{},lessonProgress:d.lessonProgress&&typeof d.lessonProgress==='object'?d.lessonProgress:{}}}
+function hasProgress(d){return!!d&&(d.xp>0||d.completed.length>0||Object.keys(d.reflections).length>0||Object.keys(d.lessonProgress).length>0)}
+function mergeProgress(remote,local){const order=id=>{const i=activities.findIndex(a=>a.id===id);return i<0?999:i};const completed=[...new Set([...remote.completed,...local.completed])].sort((a,b)=>order(a)-order(b));const reflections={...remote.reflections};for(const[id,r]of Object.entries(local.reflections)){const cur=reflections[id];if(!cur||String(r?.savedAt||'')>String(cur?.savedAt||''))reflections[id]=r}return{xp:Math.max(remote.xp,local.xp),completed,completedAt:{...local.completedAt,...remote.completedAt},badges:[...new Set([...remote.badges,...local.badges])],reflections,lessonProgress:{...remote.lessonProgress,...local.lessonProgress}}}
+function applyProgress(d){state.xp=d.xp;state.completed=d.completed;state.completedAt=d.completedAt;state.badges=d.badges;state.reflections=d.reflections;state.lessonProgress=d.lessonProgress}
+function progressSnapshot(){return{xp:state.xp,completed:state.completed,completedAt:state.completedAt,badges:state.badges,reflections:state.reflections,lessonProgress:state.lessonProgress}}
+const intIn=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+function stepStateForDb(s){const o={};if(intIn(s?.selected,0,20))o.selected=s.selected;if(typeof s?.answered==='boolean')o.answered=s.answered;return o}
+function progressForDb(){const now=Date.now(),completed={},badges={},reflections={},lessonProgress={};const okKey=k=>typeof k==='string'&&k.length>0&&k.length<=40&&!/[.#$\[\]\/]/.test(k);
+ for(const id of state.completed)if(okKey(id))completed[id]=Number(state.completedAt[id])>0?Number(state.completedAt[id]):now;
+ for(const b of state.badges)if(okKey(b))badges[b]=true;
+ /* Reflexiones y respuestas por actividad: cualquier campo con texto (≤2000), número, booleano o lista corta de números/textos. */
+ const scalar=(v,max)=>typeof v==='string'?v.slice(0,max):typeof v==='boolean'?v:(typeof v==='number'&&Number.isFinite(v))?v:undefined;
+ for(const[id,r]of Object.entries(state.reflections))if(okKey(id)&&r&&typeof r==='object'){const o={};for(const[k,v]of Object.entries(r)){if(!okKey(k))continue;if(Array.isArray(v)||(v&&typeof v==='object')){const list={};Object.entries(v).slice(0,200).forEach(([i,x])=>{const y=scalar(x,500);if(/^\d{1,3}$/.test(i)&&y!==undefined)list[i]=y});if(Object.keys(list).length)o[k]=list}else{const y=scalar(v,2000);if(y!==undefined)o[k]=y}}if(Object.keys(o).length)reflections[id]=o}
+ for(const[id,p]of Object.entries(state.lessonProgress))if(okKey(id)&&p){const o=stepStateForDb(p);if(intIn(p.step,0,50))o.step=p.step;const ss=p.stepStates;if(ss&&typeof ss==='object'){const out={};Object.entries(ss).forEach(([k,v])=>{if(v&&/^\d{1,2}$/.test(k)){const x=stepStateForDb(v);if(Object.keys(x).length)out[k]=x}});if(Object.keys(out).length)o.stepStates=out}lessonProgress[id]=o}
+ return{schemaVersion:1,updatedAt:firebase.database.ServerValue.TIMESTAMP,xp:Math.min(100000,Math.max(0,Math.round(state.xp))),completed,badges,reflections,lessonProgress}}
+function setSyncStatus(text,error){const el=$('syncStatus');if(!el)return;el.textContent=text;el.style.display=text?'block':'none';el.style.color=error?'#b42318':''}
+function saveLocal(){const key=progressCacheKey();if(!key)return;try{localStorage.setItem(key,JSON.stringify(progressSnapshot()))}catch(e){}}
+function pushRemote(){clearTimeout(remoteSaveTimer);remoteSaveTimer=null;if(!progressCtx||!progressCtx.ref)return remoteSavePromise;setSyncStatus('Guardando…');remoteSavePromise=progressCtx.ref.set(progressForDb()).then(()=>{cloudSynced=!remoteSaveTimer;syncErrorShown=false;setSyncStatus('✓ Progreso guardado en tu cuenta')}).catch(err=>{cloudSynced=false;console.error('[Éthykos Next] No se pudo guardar el progreso en Firebase',err&&err.code||err);setSyncStatus('Sin conexión: tu progreso se guardó en este dispositivo y se sincronizará al volver a entrar.',true);if(!syncErrorShown){syncErrorShown=true;toast('No pudimos guardar en la nube. Tu avance quedó en este dispositivo.')}});return remoteSavePromise}
+function save(){if(!progressCtx)return;cloudSynced=false;saveLocal();clearTimeout(remoteSaveTimer);remoteSaveTimer=setTimeout(pushRemote,700)}
+function flushProgress(){if(remoteSaveTimer)pushRemote();return remoteSavePromise}
+function applyPriceSessionFlag(){if(localStorage.getItem('ethykosPriceSessionDone')==='true'&&!state.completed.includes('priceGame')){state.completed.push('priceGame');state.completedAt.priceGame=Date.now();return true}return false}
+async function startProgressSync(ctx){progressCtx=ctx;const local=normalizeProgress(readJson(progressCacheKey()));let remote=null,remoteOk=false;
+ if(ctx.ref){try{remote=normalizeProgress((await ctx.ref.once('value')).val());remoteOk=true}catch(err){console.error('[Éthykos Next] No se pudo leer el progreso en Firebase',err&&err.code||err)}}
+ let merged=mergeProgress(remote||normalizeProgress(null),local);
+ /* Migración única del progreso anterior (guardado sin usuario): solo si esta cuenta aún no tiene progreso. */
+ const legacy=normalizeProgress(readJson(LEGACY_PROGRESS_KEY));let usedLegacy=false;
+ if(hasProgress(legacy)&&!hasProgress(merged)){merged=legacy;usedLegacy=true}
+ applyProgress(merged);applyPriceSessionFlag();saveLocal();render();
+ if(!ctx.ref){setSyncStatus('Tu progreso se guarda solo en este dispositivo.',true);return}
+ if(!remoteOk){setSyncStatus('Sin conexión con la nube: tu progreso se guarda en este dispositivo.',true);return}
+ await pushRemote();if(usedLegacy&&!syncErrorShown){try{localStorage.removeItem(LEGACY_PROGRESS_KEY)}catch(e){}}}
+async function endProgressSync({clearLocal}={}){try{await Promise.race([flushProgress(),new Promise(r=>setTimeout(r,2500))])}catch(e){}/* Solo se borra la copia local cuando la nube confirmó el guardado; si no, se conserva (la clave es por estudiante) y se sincroniza en el próximo ingreso. */
+ if(clearLocal&&cloudSynced&&!remoteSaveTimer){const key=progressCacheKey();if(key)try{localStorage.removeItem(key)}catch(e){}}progressCtx=null}
+window.addEventListener('pagehide',()=>{if(remoteSaveTimer)pushRemote()});
 function unlocked(i){return i===0||state.completed.includes(activities[i-1].id)}function getStatus(a,i){if(state.completed.includes(a.id))return'done';if(unlocked(i))return'current';return'locked'}
-function renderNodes(){for(const [week,target] of [[1,'nodesA'],[2,'nodesB']]){const arr=activities.map((a,i)=>({...a,i})).filter(a=>a.week===week);$(target).innerHTML=arr.map((a,j)=>{const s=getStatus(a,a.i),cls=s==='done'?'done':s==='current'?'current':'locked',label=s==='done'?'✓':s==='current'?'▶':'🔒';return `${j>0?`<div class="connector ${getStatus(arr[j-1],arr[j-1].i)==='done'?'done':''}"></div>`:''}<div class="node-wrap"><button class="node ${cls}" data-node="${a.id}" ${s==='locked'?'disabled':''} aria-label="${a.title}${s==='locked'?', bloqueado':''}">${a.emoji}<span class="node-num">${label}</span></button><div class="node-label">${a.title}</div><div class="node-desc">${s==='done'?'Actividad completada':a.desc}</div></div>`}).join('')}}
-function render(){const count=state.completed.length,pct=Math.round(count/activities.length*100),level=Math.floor(state.xp/100)+1,within=state.xp%100; $('topXp').textContent=state.xp;$('topBadges').textContent=state.badges.length;$('heroProgress').style.width=pct+'%';$('progressText').textContent=`${count} de ${activities.length} actividades completadas`;$('progressPct').textContent=pct+'%';$('levelNum').textContent=level;$('levelLabel').textContent=['Semilla','Brote','Explorador','Guardián','Inspirador'][Math.min(level-1,4)];$('levelProgress').style.width=within+'%';$('levelXp').textContent=`${within} / 100 XP`;const icons=[['first','📘'],['mission','🌱'],['thinker','🧠']];$('badgeList').innerHTML=icons.map(([id,icon])=>`<div class="badge-icon ${state.badges.includes(id)?'':'muted'}" title="${({first:'Primera lección',mission:'Misión práctica',thinker:'Buen razonamiento'})[id]}">${icon}</div>`).join('');renderNodes()}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2600)}function award(id,xp,badge){if(!state.completed.includes(id)){state.completed.push(id);state.xp+=xp;if(badge&&!state.badges.includes(badge))state.badges.push(badge);save();render();toast(`¡Actividad completada! +${xp} XP`)}else toast('Ya completaste esta actividad. ¡Puedes repasar cuando quieras!')}
-function openNode(id){const i=activities.findIndex(a=>a.id===id),a=activities[i];if(!unlocked(i)){ $('modalIcon').textContent='🔒';$('modalTitle').textContent='¡Sigue tu ruta!';$('modalText').textContent='Completa la actividad anterior para desbloquear este nodo. Cada paso te prepara para el siguiente.';$('modalBack').classList.add('open');return}state.activeId=id;state.step=0;state.selected=null;state.answered=false;if(a.type==='mission'||a.type==='reflection'){renderMission(a);return}if(!lessonData[id]){renderLessonFallback(a);return}renderLesson()}
+function renderNodes(){for(const [week,target] of [[1,'nodesA'],[2,'nodesB']]){const arr=activities.map((a,i)=>({...a,i})).filter(a=>a.week===week);$(target).innerHTML=arr.map((a,j)=>{const s=getStatus(a,a.i),cls=s==='done'?'done':s==='current'?'current':'locked',label=s==='done'?'✓':s==='current'?'▶':'🔒';return `${j>0?`<div class="connector ${getStatus(arr[j-1],arr[j-1].i)==='done'?'done':''}"></div>`:''}<div class="node-wrap"><button class="node ${cls}" data-node="${a.id}" ${s==='locked'?'disabled':''} aria-label="Actividad ${a.i+1}: ${a.title}${s==='locked'?', bloqueada':''}">${a.emoji}<span class="node-num">${label}</span></button><div class="node-label">${a.i+1}. ${a.title}</div><div class="node-desc">${s==='done'?'Actividad completada':`${a.desc} · ${a.minutes} min`}</div></div>`}).join('')}}
+function render(){const count=activities.filter(a=>state.completed.includes(a.id)).length,pct=Math.round(count/activities.length*100),level=Math.floor(state.xp/100)+1,within=state.xp%100; $('topXp').textContent=state.xp;$('topBadges').textContent=state.badges.length;$('heroProgress').style.width=pct+'%';$('progressText').textContent=`${count} de ${activities.length} actividades completadas`;$('progressPct').textContent=pct+'%';$('levelNum').textContent=level;$('levelLabel').textContent=['Semilla','Brote','Explorador','Guardián','Inspirador'][Math.min(level-1,4)];$('levelProgress').style.width=within+'%';$('levelXp').textContent=`${within} / 100 XP`;const icons=[['first','📘'],['mission','🌱'],['thinker','🧠']];$('badgeList').innerHTML=icons.map(([id,icon])=>`<div class="badge-icon ${state.badges.includes(id)?'':'muted'}" title="${({first:'Primera actividad',mission:'Misión práctica',thinker:'Buen razonamiento'})[id]}">${icon}</div>`).join('');renderNodes()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2600)}function award(id,xp,badge){if(!state.completed.includes(id)){state.completed.push(id);state.completedAt[id]=Date.now();state.xp+=xp;if(badge&&!state.badges.includes(badge))state.badges.push(badge);save();render();toast(`¡Actividad completada! +${xp} XP`)}else toast('Ya completaste esta actividad. ¡Puedes repasar cuando quieras!')}
+function openNode(id){const i=activities.findIndex(a=>a.id===id);if(i<0)return;if(!unlocked(i)){$('modalIcon').textContent='🔒';$('modalTitle').textContent='¡Sigue tu ruta!';$('modalText').textContent='Completa la actividad anterior para desbloquear esta. Cada paso te prepara para el siguiente.';$('modalBack').classList.add('open');return}state.activeId=id;const saved=state.lessonProgress[id]||{};state.step=Math.min(Math.max(Number(saved.step)||0,0),lessonData[id].sections.length-1);renderLesson()}
 function setScreen(id){['mapScreen','lessonScreen'].forEach(s=>$(s).classList.toggle('active',s===id));window.scrollTo({top:0,behavior:'smooth'})}
-function renderLesson(){const a=activities.find(a=>a.id===state.activeId),d=lessonData[state.activeId];$('lessonEmoji').textContent=a.emoji;$('lessonEyebrow').textContent=d.eyebrow;$('lessonTitle').textContent=d.title;$('lessonSubtitle').textContent=d.subtitle;setScreen('lessonScreen');const sec=d.sections[state.step];$('stepbar').innerHTML=d.sections.map((_,i)=>`<span class="${i<=state.step?'on':''}"></span>`).join('');if(sec.kind==='intro'){$('lessonContent').innerHTML=`<article class="lesson-card"><div class="eyebrow">EXPLORA</div><h2>${sec.title}</h2><p>${sec.body}</p><div class="quote">${sec.quote}</div><div class="lesson-actions"><span class="sub" style="font-size:12px;align-self:center">Paso ${state.step+1} de ${d.sections.length}</span><button class="btn btn-primary" id="nextStep">Continuar →</button></div></article>`;$('nextStep').onclick=()=>{state.step++;renderLesson()}}else if(sec.kind==='question'){ $('lessonContent').innerHTML=`<article class="lesson-card"><div class="eyebrow">PIENSA Y DECIDE</div><h2>${sec.title}</h2><p>${sec.question}</p><div class="choice-list">${sec.options.map((o,i)=>`<button class="choice" data-choice="${i}" ${state.answered?'disabled':''}><span class="choice-letter">${String.fromCharCode(65+i)}</span><span>${o.text}</span></button>`).join('')}</div><div id="answerFeedback"></div><div class="lesson-actions"><span class="sub" style="font-size:12px;align-self:center">Paso ${state.step+1} de ${d.sections.length}</span><button class="btn btn-primary" id="questionContinue" ${state.answered?'':'disabled'}>${state.step===d.sections.length-1?'Terminar lección':'Continuar →'}</button></div></article>`;document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>chooseAnswer(Number(b.dataset.choice),sec));$('questionContinue').onclick=()=>{if(!state.answered)return;if(state.step<d.sections.length-1){state.step++;state.selected=null;state.answered=false;renderLesson()}else finishLesson(a)}}}
-function chooseAnswer(i,sec){state.selected=i;state.answered=true;const o=sec.options[i];document.querySelectorAll('[data-choice]').forEach((b,j)=>{b.classList.toggle('selected',j===i);if(sec.options[j].correct)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});$('answerFeedback').innerHTML=`<div class="feedback ${o.correct?'good':'try'}"><strong>${o.correct?'¡Muy bien!':'Pensemos un poco más.'}</strong> ${o.feedback}</div>`;$('questionContinue').disabled=false}
-function finishLesson(a){award(a.id,20,'first');if(state.selected!==null){const d=lessonData[a.id],q=d.sections.find(s=>s.kind==='question');if(q&&q.options[state.selected]?.correct&&!state.badges.includes('thinker')){state.badges.push('thinker');save();render()}}showCompletion(a,'¡Lección completada!','Has explorado cómo reconocer la dignidad de cada persona. Lo importante es llevar el respeto a tus decisiones y aprender a reparar cuando sea necesario.',20)}
-function renderMission(a){$('lessonEmoji').textContent=a.emoji;$('lessonEyebrow').textContent=a.type==='mission'?'MISIÓN PRÁCTICA':'CIERRE DE RUTA';$('lessonTitle').textContent=a.title;$('lessonSubtitle').textContent=a.type==='mission'?'Lleva lo aprendido a una situación real.':'Reconoce tu progreso y elige tu siguiente paso.';$('stepbar').innerHTML='<span class="on"></span><span class="on"></span><span class="on"></span>';setScreen('lessonScreen');const existing=state.reflections[a.id]||{};$('lessonContent').innerHTML=`<article class="lesson-card"><div class="eyebrow">${a.type==='mission'?'DEL MAPA A LA VIDA':'MI DIARIO DE APRENDIZAJE'}</div><h2>${a.type==='mission'?'Una acción pequeña, pero real':'Mira cuánto has avanzado'}</h2><p>${a.type==='mission'?'Elige una acción concreta para reconocer la dignidad de alguien durante las próximas 24 horas. Puede ser incluir a un compañero, frenar una burla con respeto o escuchar sin interrumpir.':'Tómate un momento para pensar en lo que aprendiste y en una acción que quieres seguir practicando.'}</p><div class="quote">No necesitas compartir algo íntimo. Es suficiente con registrar una meta concreta que te ayude a mejorar.</div><div class="reflection-prompts"><div><label class="prompt-label" for="reflect1">1. ¿Qué acción concreta vas a realizar para demostrar respeto?</label><textarea class="field" id="reflect1" placeholder="Ej.: invitaré a participar a alguien que suele quedarse por fuera…">${escapeHtml(existing.action||'')}</textarea></div><div><label class="prompt-label" for="reflect2">2. ¿Qué podría dificultarte hacerlo y cómo responderás?</label><textarea class="field" id="reflect2" placeholder="Piensa en un obstáculo y una estrategia…">${escapeHtml(existing.obstacle||'')}</textarea></div><div><label class="prompt-label" for="reflect3">3. ¿Cómo sabrás que cumpliste tu compromiso?</label><textarea class="field" id="reflect3" placeholder="¿Qué evidencia te permitirá reconocer que lo hiciste?">${escapeHtml(existing.evidence||'')}</textarea></div></div><div class="lesson-actions"><button class="btn btn-light" id="saveDraft">Guardar borrador</button><button class="btn btn-primary" id="submitMission">Registrar compromiso ✓</button></div><p class="sub" style="font-size:11px;margin-top:13px">Demostración: las respuestas se guardan únicamente en este navegador.</p></article>`;$('saveDraft').onclick=()=>{saveReflection(a.id,false)};$('submitMission').onclick=()=>{const ok=saveReflection(a.id,true);if(ok){award(a.id,30,a.type==='mission'?'mission':null);showCompletion(a,'¡Compromiso registrado!','Has convertido una idea en una acción concreta. Después, reflexiona sobre cómo respondió la otra persona y qué aprendiste sobre el respeto.',30)}}}
-function saveReflection(id,required){const action=$('reflect1').value.trim(),obstacle=$('reflect2').value.trim(),evidence=$('reflect3').value.trim();if(required&&(!action||!obstacle||!evidence)){toast('Completa las tres preguntas para registrar tu compromiso.');return false}state.reflections[id]={action,obstacle,evidence,savedAt:new Date().toISOString()};save();toast(required?'Reflexión registrada en este dispositivo.':'Borrador guardado en este dispositivo.');return true}
-function showCompletion(a,title,body,xp){$('lessonEmoji').textContent='🏆';$('lessonEyebrow').textContent='¡NUEVO LOGRO!';$('lessonTitle').textContent=title;$('lessonSubtitle').textContent='Un paso más en tu ruta.';$('stepbar').innerHTML='<span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>';$('lessonContent').innerHTML=`<article class="lesson-card complete-box"><div class="complete-icon">${a.type==='mission'||a.type==='reflection'?'🌱':'⭐'}</div><div class="eyebrow">+${xp} XP</div><h2>${title}</h2><p>${body}</p><div class="quote">Tu progreso no consiste en ser perfecto: consiste en reconocer el valor de las personas y practicar el respeto en situaciones reales.</div><button class="btn btn-primary full" id="returnMap">Volver a mi ruta →</button></article>`;$('returnMap').onclick=()=>{setScreen('mapScreen');render()}}
-function renderLessonFallback(a){state.step=0;state.selected=null;state.answered=false;lessonData[a.id]={eyebrow:'LECCIÓN · PRACTICAR',title:a.title,subtitle:a.desc,sections:[{kind:'intro',title:'Una pregunta para empezar',body:'Piensa en una situación de tu día a día en la que puedas cumplir un compromiso o mejorar un hábito. ¿Qué haría que tu decisión fuera responsable?',quote:'La dignidad se reconoce mediante acciones concretas, no solo con palabras.'},{kind:'question',title:'Elige una estrategia',question:'¿Qué te ayuda a actuar con respeto?',options:[{text:'Esperar a que alguien me recuerde qué debo hacer.',correct:false,feedback:'Los recordatorios ayudan, pero es útil construir estrategias propias.'},{text:'Pensar cómo puede afectar mi acción a otra persona y elegir una respuesta respetuosa.',correct:true,feedback:'¡Exacto! Pensar en el efecto de nuestras acciones ayuda a reconocer la dignidad de los demás.'},{text:'Prometer que nunca cometeré errores.',correct:false,feedback:'Es mejor prepararse, actuar y aprender de los errores.'}]}]};renderLesson()}
+/* Estado por paso (preguntas) y respuestas escritas por actividad */
+function stepState(){const p=state.lessonProgress[state.activeId]||(state.lessonProgress[state.activeId]={stepStates:{}});p.stepStates=p.stepStates||{};return p.stepStates[state.step]||(p.stepStates[state.step]={selected:null,answered:false})}
+function answers(){return state.reflections[state.activeId]||(state.reflections[state.activeId]={})}
+function saveStepState(){const p=state.lessonProgress[state.activeId]||(state.lessonProgress[state.activeId]={stepStates:{}});p.step=state.step;save()}
+function textLen(v){return String(v||'').trim().length}
+/* Criterio de finalización de cada paso: devuelve '' si está completo o un mensaje que explica qué falta */
+function stepMissing(sec){const r=answers();if(sec.kind==='question')return stepState().answered?'':'Elige una respuesta para continuar.';if(sec.kind==='write')return textLen(r[sec.key])>=sec.minChars?'':`Escribe tu respuesta (al menos ${sec.minChars} caracteres) para continuar.`;if(sec.kind==='pick'){const sel=Array.isArray(r[sec.key])?r[sec.key]:[];if(sel.some(i=>!sec.options[i]?.safe))return'Revisa tu selección: hay una opción que no protege la dignidad.';if(sel.length<sec.min)return`Elige al menos ${sec.min} opciones.`;if(sel.length>sec.max)return`Elige como máximo ${sec.max} opciones.`;return''}if(sec.kind==='form'){const miss=sec.fields.filter(f=>f.required&&textLen(r[f.key])<(f.minChars||1));return miss.length?'Completa las preguntas obligatorias con una respuesta concreta.':''}return''}
+function paragraphs(t){return String(t||'').split('\n\n').map(p=>`<p>${p}</p>`).join('')}
+function renderLesson(){const a=activities.find(x=>x.id===state.activeId),d=lessonData[state.activeId],sec=d.sections[state.step],last=state.step===d.sections.length-1;$('lessonEmoji').textContent=a.emoji;$('lessonEyebrow').textContent=d.eyebrow;$('lessonTitle').textContent=d.title;$('lessonSubtitle').textContent=d.subtitle;setScreen('lessonScreen');$('stepbar').innerHTML=d.sections.map((_,i)=>`<span class="${i<=state.step?'on':''}"></span>`).join('');saveStepState();
+ const criteria=state.step===0?`<div class="feedback" style="background:#f3f5ff;color:#33407a"><strong>Para completar esta actividad (~${a.minutes} min):</strong> ${a.criteria}</div>`:'';
+ const note=sec.note?`<p class="sub" style="font-size:12px;margin-top:10px">🔒 ${sec.note}</p>`:'';
+ const r=answers();let eyebrow='EXPLORA',body='';
+ if(sec.kind==='intro'){body=`<h2>${sec.title}</h2>${paragraphs(sec.body)}${sec.quote?`<div class="quote">${sec.quote}</div>`:''}${state.activeId==='meaning'&&state.step===0?`<section style="margin-top:18px"><h3>Lectura inicial: Una historia para pensar</h3><p>Antes de continuar, lee la historia sobre dignidad humana.</p><div style="border:1px solid #e3e7f5;border-radius:14px;overflow:hidden"><iframe title="Lectura sobre dignidad" src="assets/Lecturas/Grado%206%20-%20Dignidad.pdf" style="width:100%;height:520px;border:0" loading="lazy"></iframe></div><p style="margin-top:10px"><a href="assets/Lecturas/Grado%206%20-%20Dignidad.pdf" target="_blank" rel="noopener">Abrir o descargar PDF de la lectura</a></p></section>`:''}`}
+ else if(sec.kind==='link'){eyebrow='JUEGO EXTERNO';const opened=r.openedAt?`<p class="sub" style="font-size:12px">Abriste el juego por última vez el ${new Date(r.openedAt).toLocaleString('es-CO')}.</p>`:'';body=`<h2>${sec.title}</h2>${paragraphs(sec.body)}<p><a class="btn btn-primary" id="openExternal" href="${sec.href}" target="_blank" rel="noopener">${sec.cta} ↗</a></p>${opened}${sec.note?`<div class="quote">${sec.note}</div>`:''}`}
+ else if(sec.kind==='question'){eyebrow='PIENSA Y DECIDE';const st=stepState();body=`<h2>${sec.title}</h2><p>${sec.question}</p><div class="choice-list">${sec.options.map((o,i)=>`<button class="choice${st.answered&&i===st.selected?' selected':''}${st.answered&&o.correct?' correct':''}${st.answered&&i===st.selected&&!o.correct?' wrong':''}" data-choice="${i}" ${st.answered?'disabled':''}><span class="choice-letter">${String.fromCharCode(65+i)}</span><span>${o.text}</span></button>`).join('')}</div><div id="answerFeedback">${st.answered?feedbackHtml(sec.options[st.selected]):''}</div>`}
+ else if(sec.kind==='write'){eyebrow='ESCRIBE';body=`<h2>${sec.title}</h2><label class="prompt-label" for="writeField">${sec.prompt}</label><textarea class="field" id="writeField" data-key="${sec.key}" placeholder="${sec.placeholder||''}">${escapeHtml(r[sec.key]||'')}</textarea>`}
+ else if(sec.kind==='pick'){eyebrow='ELIGE';const sel=Array.isArray(r[sec.key])?r[sec.key]:[];body=`<h2>${sec.title}</h2><p>${sec.prompt}</p><div class="choice-list">${sec.options.map((o,i)=>`<button class="choice${sel.includes(i)?' selected':''}${sel.includes(i)&&!o.safe?' wrong':''}" data-pick="${i}" aria-pressed="${sel.includes(i)}"><span class="choice-letter">${sel.includes(i)?'✓':String.fromCharCode(65+i)}</span><span>${o.text}</span></button>`).join('')}</div><div id="pickFeedback">${sel.filter(i=>!sec.options[i].safe).map(i=>`<div class="feedback try"><strong>Pensemos un poco más.</strong> ${sec.options[i].feedback}</div>`).join('')}</div>`}
+ else if(sec.kind==='form'){eyebrow='REGISTRA';body=`<h2>${sec.title}</h2><div class="reflection-prompts">${sec.fields.map(f=>`<div><label class="prompt-label" for="f_${f.key}">${f.label}${f.required?'':' <span class="sub">(opcional)</span>'}</label><textarea class="field" id="f_${f.key}" data-key="${f.key}" placeholder="${f.placeholder||''}">${escapeHtml(r[f.key]||'')}</textarea></div>`).join('')}</div>`}
+ $('lessonContent').innerHTML=`<article class="lesson-card"><div class="eyebrow">${eyebrow}</div>${criteria}${body}${note}<div class="lesson-actions"><button class="btn btn-light" id="prevStep" ${state.step===0?'disabled':''}>← Anterior</button><span class="sub" style="font-size:12px;align-self:center">Paso ${state.step+1} de ${d.sections.length}</span><button class="btn btn-primary" id="nextStep">${last?'Terminar actividad ✓':'Continuar →'}</button></div><p class="sub" id="stepHint" style="font-size:12px;text-align:right;margin-top:8px"></p></article>`;
+ $('prevStep').onclick=previousStep;$('nextStep').onclick=()=>nextStep(a,d,sec);
+ document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>chooseAnswer(Number(b.dataset.choice),sec));
+ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>togglePick(Number(b.dataset.pick),sec));
+ document.querySelectorAll('#lessonContent textarea[data-key]').forEach(t=>t.oninput=()=>{const ans=answers();ans[t.dataset.key]=t.value;ans.savedAt=new Date().toISOString();save();updateNext(sec)});
+ if($('openExternal'))$('openExternal').onclick=()=>{answers().openedAt=new Date().toISOString();save()};
+ updateNext(sec)}
+function feedbackHtml(o){return `<div class="feedback ${o.correct?'good':'try'}"><strong>${o.correct?'¡Muy bien!':'Pensemos un poco más.'}</strong> ${o.feedback}</div>`}
+function updateNext(sec){const m=stepMissing(sec);$('nextStep').disabled=!!m;$('stepHint').textContent=m}
+function chooseAnswer(i,sec){const st=stepState();if(st.answered)return;st.selected=i;st.answered=true;save();renderLesson()}
+function togglePick(i,sec){const r=answers();const sel=Array.isArray(r[sec.key])?r[sec.key]:[];r[sec.key]=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i].sort((x,y)=>x-y);save();renderLesson()}
+function previousStep(){if(state.step<=0)return;state.step--;renderLesson()}
+function nextStep(a,d,sec){const m=stepMissing(sec);if(m){toast(m);return}if(state.step<d.sections.length-1){state.step++;renderLesson()}else finishActivity(a,d)}
+function finishActivity(a,d){const xp=d.xp||20,badge=d.badge===undefined?'first':d.badge;const p=state.lessonProgress[a.id]||{},qs=d.sections.map((s,i)=>[s,p.stepStates?.[i]]).filter(([s])=>s.kind==='question');award(a.id,xp,badge);if(qs.length&&qs.every(([s,st])=>st&&s.options[st.selected]?.correct)&&!state.badges.includes('thinker')){state.badges.push('thinker');save();render()}showCompletion(a,'¡Actividad completada!',d.closing,xp)}
+function showCompletion(a,title,body,xp){$('lessonEmoji').textContent='🏆';$('lessonEyebrow').textContent='¡NUEVO LOGRO!';$('lessonTitle').textContent=title;$('lessonSubtitle').textContent='Un paso más en tu ruta.';$('stepbar').innerHTML='<span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>';$('lessonContent').innerHTML=`<article class="lesson-card complete-box"><div class="complete-icon">${a.type==='mission'||a.type==='reflection'?'🌱':'⭐'}</div><div class="eyebrow">+${xp} XP</div><h2>${title}</h2><p>${body}</p><div class="quote">Los puntos reconocen tu participación y tu avance, no tu valor como persona: ese ya lo tienes.</div><button class="btn btn-primary full" id="returnMap">Volver a mi ruta →</button></article>`;$('returnMap').onclick=()=>{setScreen('mapScreen');render()}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b){if(b.dataset.node==='priceGame'){window.location.href='sesion2-precio-es.html';return}openNode(b.dataset.node)}});$('backMap').onclick=()=>{setScreen('mapScreen');render()};$('modalClose').onclick=()=>$('modalBack').classList.remove('open');$('modalBack').onclick=e=>{if(e.target===$('modalBack'))$('modalBack').classList.remove('open')};$('startMission').onclick=()=>openNode('commitment');$('resetBtn').onclick=()=>{if(confirm('¿Reiniciar el progreso de demostración guardado en este navegador?')){state.xp=0;state.completed=[];state.badges=[];state.reflections={};save();render();toast('Progreso de demostración reiniciado.')}};safeLoad();if(localStorage.getItem('ethykosPriceSessionDone')==='true'&&!state.completed.includes('priceGame')){state.completed.push('priceGame');save()}render();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b)openNode(b.dataset.node)});$('backMap').onclick=()=>{if(state.activeId)saveStepState();setScreen('mapScreen');render()};$('modalClose').onclick=()=>$('modalBack').classList.remove('open');$('modalBack').onclick=e=>{if(e.target===$('modalBack'))$('modalBack').classList.remove('open')};$('startMission').onclick=()=>openNode('commitment');render();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -62,7 +785,8 @@ console.info('[Éthykos Next] V4.21.0 — acceso estudiantil ligado a matrícula
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 let membershipRef=null,membershipListener=null,yearRef=null,yearListener=null,accessRevoked=false;
-function revokeStudentAccess(reason){if(accessRevoked)return;accessRevoked=true;document.body.innerHTML=`<main style="max-width:620px;margin:12vh auto;padding:28px;font-family:Inter,sans-serif;text-align:center"><h1>Acceso desactivado</h1><p>${reason||'Tu acceso académico ha finalizado. Comunícate con el administrador.'}</p></main>`;if(membershipRef&&membershipListener)membershipRef.off('value',membershipListener);if(yearRef&&yearListener)yearRef.off('value',yearListener);setTimeout(()=>auth.signOut().finally(()=>{sessionStorage.removeItem('ethykosInstitutionId');location.replace('login.html?error=revoked');}),1800);}
+function revokeStudentAccess(reason){if(accessRevoked)return;accessRevoked=true;clearTimeout(remoteSaveTimer);progressCtx=null;document.body.innerHTML=`<main style="max-width:620px;margin:12vh auto;padding:28px;font-family:Inter,sans-serif;text-align:center"><h1>Acceso desactivado</h1><p>${reason||'Tu acceso académico ha finalizado. Comunícate con el administrador.'}</p></main>`;if(membershipRef&&membershipListener)membershipRef.off('value',membershipListener);if(yearRef&&yearListener)yearRef.off('value',yearListener);setTimeout(()=>auth.signOut().finally(()=>{sessionStorage.removeItem('ethykosInstitutionId');location.replace('login.html?error=revoked');}),1800);}
+const logoutBtn=document.getElementById("studentLogout"),sessionNameEl=document.getElementById("studentProfileName");logoutBtn?.addEventListener("click",async()=>{logoutBtn.disabled=true;try{await endProgressSync({clearLocal:true});sessionStorage.removeItem("ethykosInstitutionId");await auth.signOut();location.replace("login.html");}catch(err){logoutBtn.disabled=false;alert("No se pudo cerrar la sesión. Intenta nuevamente.");}});
 auth.onAuthStateChanged(async user=>{
  if(!user){location.replace('login.html');return;}
  try{
@@ -76,7 +800,10 @@ auth.onAuthStateChanged(async user=>{
   const id=selected.institutionId,yearId=selected.institution.academicYear;sessionStorage.setItem('ethykosInstitutionId',id);
   yearRef=db.ref(`academicYears/${id}/${yearId}/profile`);yearListener=s=>{const y=s.val();if(!y||y.status!=='active')revokeStudentAccess('El año lectivo ha sido cerrado. Tu acceso académico terminó.');};yearRef.on('value',yearListener,()=>revokeStudentAccess('El año lectivo dejó de estar disponible. Tu acceso académico terminó.'));
   membershipRef=db.ref(`memberships/${user.uid}/${id}`);membershipListener=s=>{const m=s.val();if(!m||m.status!=='active'||m.role!=='student')revokeStudentAccess('Tu matrícula en esta institución ha sido desactivada.');};membershipRef.on('value',membershipListener);
-  document.documentElement.dataset.authenticated='true';
+  const groupId=typeof selected.groupId==='string'&&selected.groupId?selected.groupId:null;
+  if(!groupId)console.warn('[Éthykos Next] El contexto no incluye el grupo del estudiante; el progreso se guardará solo en este dispositivo.');
+  startProgressSync({uid:user.uid,institutionId:id,yearId,groupId,ref:groupId?db.ref(`studentProgress/${id}/${yearId}/${groupId}/${user.uid}`):null});
+  const studentName=user.displayName||tokenResult.claims.name||tokenResult.claims.fullName||"Estudiante";if(sessionNameEl){sessionNameEl.textContent=studentName;sessionNameEl.style.display="block";}if(logoutBtn)logoutBtn.style.display="inline-block";document.documentElement.dataset.authenticated='true';
  }catch(e){await auth.signOut();location.replace('login.html?error=access');}
 });
 </script>
