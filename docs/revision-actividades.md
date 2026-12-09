@@ -11,10 +11,10 @@ Referencias: Plan de Área Ética 2027 (6.º, periodo I, Génesis 1:26–27, log
 
 | # | Semana | Actividad | Decisión | Cambios acordados | Estado |
 |---|---|---|---|---|---|
-| 1 | 1 | Autoevaluación inicial | En revisión | | |
-| 2 | 1 | ¿Qué es la dignidad? | Pendiente | | |
-| 3 | 2 | Juego de memoria | Pendiente | | |
-| 4 | 2 | ¿Qué decisión tomarías? | Pendiente | | |
+| 1 | 1 | Autoevaluación inicial | Aprobada (9-dic) | Ninguno | ✓ |
+| 2 | 1 | ¿Qué es la dignidad? | Aprobada (9-dic) | Ninguno | ✓ |
+| 3 | 2 | Juego de memoria | Aprobada (9-dic) | Abrir el juego en pantalla completa para mejorar la disposición | PR |
+| 4 | 2 | ¿Qué decisión tomarías? | Aprobada (9-dic) | Ninguno | ✓ |
 | 5 | 3 | Evaluación 1: caso de María | Pendiente | | |
 | 6 | 3 | Mis palabras pueden dignificar o herir | Pendiente | | |
 | 7 | 4 | Mini-cartel | Pendiente | | |
@@ -33,3 +33,12 @@ Referencias: Plan de Área Ética 2027 (6.º, periodo I, Génesis 1:26–27, log
 
 - Las preguntas de selección dejan avanzar aunque la respuesta sea incorrecta.
 - Las actividades de clase se completan solo con leerlas o marcar una casilla.
+
+## Cambios generales pedidos por Ronald
+
+- (9-dic) La barra de avance de cada actividad se puede pulsar para volver a cualquier paso ya visitado, en todas las actividades y semanas. También permite volver a avanzar hasta el último paso visitado si los pasos intermedios siguen completos.
+- (9-dic) El juego de memoria tiene un botón «Abrir el juego en pantalla completa» (vista aparte dentro de la app, con tarjetas más grandes; se cierra con «Cerrar» o Esc).
+
+## Propuestas no adoptadas (por si se retoman)
+
+- Actividad 1: mostrar en el cierre de la semana 8 la respuesta inicial sobre «dignidad»; «termómetro» de frases De acuerdo / No estoy seguro / En desacuerdo repetido en la semana 8. Ronald aprobó la actividad tal como está.
