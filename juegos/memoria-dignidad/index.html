@@ -52,7 +52,7 @@ h1 span{color:var(--sun)}
 .player.turn{background:var(--white);color:var(--night);transform:scale(1.08);border-color:var(--pc)}
 .player.turn .score{background:var(--pc);color:var(--white)}
 .turn-msg{text-align:center;font-weight:800;font-size:clamp(15px,2.4vw,19px);min-height:1.4em}
-.board-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.board-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.board-wrap.scroll{overflow:auto;align-items:flex-start}
 .board{display:grid;gap:var(--gap,10px);grid-template-columns:repeat(var(--cols),var(--cw));grid-auto-rows:var(--ch)}
 .card{perspective:900px;background:none;padding:0;width:var(--cw);height:var(--ch)}
 .card .in{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.3,1.4,.6,1);transform-style:preserve-3d}
@@ -67,7 +67,7 @@ h1 span{color:var(--sun)}
 .front .tag{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:900;padding:2px 8px;border-radius:999px}
 .front.sit .tag{background:var(--sky);color:var(--night)}
 .front.mean .tag{background:var(--teal);color:var(--night)}
-.front .em{font-size:calc(var(--fs,15px)*1.5)}
+.front .em{font-size:calc(var(--fs,15px)*1.4)}
 .front.mean.bad .tag{background:var(--coral);color:#fff}
 .front.mean.bad{border-color:var(--coral);background:#fff0ed}
 .card.ok .face{box-shadow:0 0 0 4px var(--pc,#2ec4b6),var(--shadow)}
@@ -170,12 +170,20 @@ const PAIRS=[
  {a:'Pedir disculpas después de herir a alguien',b:'Respeta: repara el daño',good:true,ea:'🙏',explain:'Reconocer el error y cambiar la conducta ayuda a reparar la relación.'},
  {a:'Reírse de quien se equivoca al leer',b:'Vulnera: confunde el error con el valor',good:false,ea:'📖',explain:'Equivocarse es parte de aprender. El error no le quita valor a nadie.'},
  {a:'Pedir permiso antes de tomar algo ajeno',b:'Respeta: reconoce los límites del otro',good:true,ea:'✋',explain:'Pedir permiso muestra que el otro decide sobre lo suyo.'},
- {a:'Dejar a alguien por fuera porque «no es de nuestro grupo»',b:'Vulnera: le hace sentir que vale menos',good:false,ea:'🚪',explain:'Excluir sin razón comunica que alguien no merece estar. Toda persona tiene el mismo valor.'},
+ {a:'Excluir a alguien porque «no es del grupo»',b:'Vulnera: le hace sentir que vale menos',good:false,ea:'🚪',explain:'Excluir sin razón comunica que alguien no merece estar. Toda persona tiene el mismo valor.'},
  {a:'Defender a un compañero al que humillan',b:'Respeta: protege a quien es tratado injustamente',good:true,ea:'🛡️',explain:'Defender (o buscar a un adulto si es necesario) muestra que la dignidad del otro también nos importa.'},
  {a:'Comentar con burlas la publicación de alguien',b:'Vulnera: humilla frente a muchas personas',good:false,ea:'💬',explain:'En redes, una burla la ven muchos y queda guardada. Lo que no dirías en persona, tampoco lo escribas.'},
- {a:'Respetar el turno para hablar en clase',b:'Respeta: reconoce que todos tienen derecho a opinar',good:true,ea:'🙋',explain:'Esperar el turno permite que cada voz sea escuchada, no solo la más fuerte.'}
+ {a:'Respetar el turno para hablar en clase',b:'Respeta: reconoce que todos tienen derecho a opinar',good:true,ea:'🙋',explain:'Esperar el turno permite que cada voz sea escuchada, no solo la más fuerte.'},
+ {a:'Esconder las cosas de un compañero para molestarlo',b:'Vulnera: lo convierte en objeto de burla',good:false,ea:'🎒',explain:'Lo que para unos es «un chiste» para el otro es angustia. Nadie existe para divertir a los demás a su costa.'},
+ {a:'Agradecer a quien te ayudó',b:'Respeta: reconoce el valor de lo que el otro hace',good:true,ea:'💛',explain:'Dar las gracias muestra que vemos a la persona y valoramos su esfuerzo.'},
+ {a:'Imitar la forma de hablar de alguien para reírse',b:'Vulnera: ridiculiza lo que hace única a la persona',good:false,ea:'🗣️',explain:'El acento, la voz o la forma de hablar son parte de quién es alguien. Burlarse de eso lo hiere.'},
+ {a:'Saludar con amabilidad al personal de aseo',b:'Respeta: el valor no depende del oficio',good:true,ea:'🧹',explain:'Todas las personas tienen el mismo valor, sin importar su trabajo o su cargo.'},
+ {a:'Difundir un rumor sobre alguien',b:'Vulnera: daña su buen nombre',good:false,ea:'🤫',explain:'Un rumor puede seguir a una persona por mucho tiempo. Si no es tuyo contarlo, no lo cuentes.'},
+ {a:'Pedir la opinión de quien casi nunca habla',b:'Respeta: da espacio a todas las voces',good:true,ea:'🎤',explain:'Invitar a hablar a quien es tímido le muestra que su punto de vista también cuenta.'},
+ {a:'Burlarse del dinero o la casa de un compañero',b:'Vulnera: mide a la persona por lo que tiene',good:false,ea:'💰',explain:'Lo que una familia tiene no cambia el valor de nadie. Toda persona vale por lo que es.'},
+ {a:'Cuidar tu cuerpo, comer bien y descansar',b:'Respeta: cuida tu propia dignidad',good:true,ea:'🌱',explain:'La dignidad también es propia: cuidarte y valorarte es reconocer que eres valioso.'}
 ];
-const LEVELS=[{n:6,label:'Fácil',sub:'6 parejas'},{n:8,label:'Normal',sub:'8 parejas'},{n:12,label:'Reto',sub:'12 parejas'}];
+const LEVELS=[{n:8,label:'Fácil',sub:'8 parejas'},{n:12,label:'Normal',sub:'12 parejas'},{n:18,label:'Reto',sub:'18 parejas'}];
 const COLORS=['#fb6f5b','#2ec4b6','#8e7dff','#ffb703','#4cc9f0'];
 const $=id=>document.getElementById(id);
 const qs=new URLSearchParams(location.search);
@@ -255,12 +263,22 @@ function finish(){
 }
 function confetti(){const box=$('confetti');box.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${COLORS[Math.floor(Math.random()*5)]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s"></i>`).join('');setTimeout(()=>box.innerHTML='',5500)}
 
-/* Tamaño de tarjetas: elige las columnas que dan la tarjeta más grande en el espacio disponible. */
+/* Tamaño de tarjetas: solo se usan cuadrículas con filas completas (columnas que dividen el total de tarjetas)
+   y se elige la que da la tarjeta más grande sin salirse de la pantalla. Si aun así quedan muy pequeñas (celular),
+   se usa la cuadrícula más legible y se permite desplazar el tablero. */
+function needH(w,fs,len){const perLine=Math.max(1,Math.floor((w-26)/(fs*.54))),lines=Math.ceil(len*1.15/perLine);return lines*fs*1.22+fs*1.4*1.2+18+22}
 function layout(){
  if(!G)return;const wrap=$('boardWrap'),W=wrap.clientWidth,H=wrap.clientHeight,n=G.deck.length,gap=W<520?6:10;let best=null;
- for(let cols=2;cols<=8;cols++){const rows=Math.ceil(n/cols);const cw=(W-gap*(cols-1))/cols,ch=(H-gap*(rows-1))/rows;const w=Math.min(cw,ch*1.25),h=Math.min(ch,cw*1.1);const area=w*h;if(!best||area>best.area)best={cols,w,h,area}}
- const b=$('board');b.style.setProperty('--cols',best.cols);b.style.setProperty('--cw',Math.floor(best.w)+'px');b.style.setProperty('--ch',Math.floor(best.h)+'px');b.style.setProperty('--gap',gap+'px');
- b.style.setProperty('--fs',Math.max(11,Math.min(19,Math.floor(Math.min(best.w,best.h*1.2)/9)))+'px');
+ const len=Math.max(...G.pairs.map(p=>Math.max(p.a.length,p.b.length-9)));
+ for(let cols=2;cols<=n;cols++){if(n%cols)continue;const rows=n/cols;const cw=(W-gap*(cols-1))/cols,ch=(H-gap*(rows-1))/rows;
+  const w=Math.min(cw,ch*1.7),h=Math.min(ch,w*1.1);const score=Math.min(w,h*1.3);if(!best||score>best.score)best={cols,w,h,score}}
+ /* Letra: la más grande (hasta 20 px) con la que el texto más largo cabe en la tarjeta. */
+ const minFs=W<700?12:11;let fs=20;while(fs>minFs&&needH(best.w,fs,len)>best.h)fs-=.5;
+ let scroll=false;
+ if(needH(best.w,fs,len)>best.h){/* No cabe legible en la pantalla (celular): tarjetas más grandes y tablero con desplazamiento. */
+  const want=W<500?3:Math.max(4,Math.round(W/190)),cols=[...Array(n).keys()].map(i=>i+1).filter(c=>n%c===0).reduce((a,c)=>Math.abs(c-want)<Math.abs(a-want)?c:a,1);const w=Math.min(260,(W-gap*(cols-1))/cols);fs=W<500?12.5:13.5;best={cols,w,h:Math.ceil(needH(w,fs,len))};scroll=true}
+ wrap.classList.toggle('scroll',scroll);
+ const b=$('board');b.style.setProperty('--cols',best.cols);b.style.setProperty('--cw',Math.floor(best.w)+'px');b.style.setProperty('--ch',Math.floor(best.h)+'px');b.style.setProperty('--gap',gap+'px');b.style.setProperty('--fs',fs+'px');
 }
 addEventListener('resize',layout);
 

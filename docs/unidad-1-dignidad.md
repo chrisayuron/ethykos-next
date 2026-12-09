@@ -17,7 +17,7 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 |---|---|---|---|---|---|
 | 1 | Conectar | Autoevaluación inicial (diagnóstico) | Plataforma | No | Preguntas 1, 3 y 4 respondidas; la 2 (experiencia personal) es opcional. (S) |
 | 1 | Comprender | ¿Qué es la dignidad? (lectura PDF) | Plataforma | No | Pregunta respondida + explicación con sus palabras (≥30 caracteres). |
-| 2 | Comprender | Juego de memoria por turnos (1–5 jugadores en un mismo dispositivo), en página independiente `juegos/memoria-dignidad/` | Plataforma | No | Terminar el juego en cualquier nivel (6, 8 o 12 parejas); el juego avisa a la actividad con `postMessage` (respaldo: `localStorage` `ethykosMemoriaDignidad`) y se guardan `memoryDone`, `memoryPairs`, `memoryMoves`, `memoryScores`. O marcar que se jugó con tarjetas físicas. Luego elegir las 4 situaciones que respetan la dignidad. |
+| 2 | Comprender | Juego de memoria por turnos (1–5 jugadores en un mismo dispositivo), en página independiente `juegos/memoria-dignidad/` | Plataforma | No | Terminar el juego en cualquier nivel (8, 12 o 18 parejas, tomadas al azar de 20); el juego avisa a la actividad con `postMessage` (respaldo: `localStorage` `ethykosMemoriaDignidad`) y se guardan `memoryDone`, `memoryPairs`, `memoryMoves`, `memoryScores`. O marcar que se jugó con tarjetas físicas. Luego elegir las 4 situaciones que respetan la dignidad. |
 | 2 | Discernir | ¿Qué decisión tomarías? | Plataforma | No | 2 elecciones + razón escrita. |
 | 3 | Discernir | **Evaluación 1:** caso de María | Mixta | Sí | 4 respuestas (≥25 caracteres). El docente califica 30/40/30. |
 | 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir | Plataforma | No | Elección + respuesta respetuosa escrita. |
