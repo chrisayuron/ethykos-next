@@ -10,9 +10,9 @@
     "resend": "6.37.0"
   },
   "scripts": {
-    "test": "node --test tests/accessControl.test.js tests/academicManage.test.js tests/academicInstitutions.test.js tests/accounts.test.js",
+    "test": "node --test tests/accessControl.test.js tests/academicManage.test.js tests/academicInstitutions.test.js tests/accounts.test.js tests/studentProgressLogout.test.js",
     "emulators": "firebase emulators:start --project demo-ethykos-next --only database",
-    "test:rules": "firebase emulators:exec --project demo-ethykos-next --only database \"node --test tests/rules.test.js\""
+    "test:rules": "firebase emulators:exec --project demo-ethykos-next --only database \"node --test tests/rules.test.js tests/studentProgressClient.rules.test.js\""
   },
   "devDependencies": {
     "firebase-tools": "14.7.0",

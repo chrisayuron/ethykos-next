@@ -39,11 +39,18 @@ test('rechaza fechas invertidas',async()=>{const{call}=fixture();const r=await c
 
 test('rechaza identificadores que no corresponden a grupos de 6.º a 11.º',async()=>{
  const{call}=fixture();
- for(const groupId of ['6','6-A','5A','12A','6a','CURSO6']) {
+ for(const groupId of ['6','6-A','5A','12A','6 A','6AB','CURSO6']) {
   const r=await call({institutionId:'instA',academicYearId:'2027',action:'createGroup',data:{groupId,name:'Grupo de prueba'}});
   assert.equal(r.status,400,groupId);
   assert.equal(r.payload.code,'INVALID_GROUP',groupId);
  }
+});
+test('normaliza a mayúsculas un identificador escrito en minúscula (6a → 6A)',async()=>{
+ const{data,call}=fixture();
+ const r=await call({institutionId:'instA',academicYearId:'2027',action:'createGroup',data:{groupId:' 6a ',name:'Sexto A'}});
+ assert.equal(r.status,200);
+ const groups=data.academicYears.instA[2027].groups;
+ assert.ok(groups['6A']);assert.equal(groups['6a'],undefined);assert.equal(groups['6A'].profile.gradeLevel,'6');
 });
 test('ignora cualquier estructura antigua courses > groups',async()=>{
  const{data,call}=fixture();
