@@ -17,20 +17,20 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 |---|---|---|---|---|---|
 | 1 | Conectar | Autoevaluación inicial (diagnóstico) | Plataforma | No | Preguntas 1, 3 y 4 respondidas; la 2 (experiencia personal) es opcional. (S) |
 | 1 | Comprender | ¿Qué es la dignidad? (lectura PDF) | Plataforma | No | Pregunta respondida + explicación con sus palabras (≥30 caracteres). |
-| 2 | Comprender | Juego de memoria | Clase | No | Confirma participación + elige exactamente las 4 situaciones que respetan la dignidad. |
+| 2 | Comprender | Juego de memoria digital por turnos (2–5 jugadores en un mismo dispositivo) | Plataforma | No | Encontrar las 8 parejas situación ↔ significado (`memoryDone`, `memoryScores`) o marcar que se jugó con tarjetas físicas; luego elegir las 4 situaciones que respetan la dignidad. |
 | 2 | Discernir | ¿Qué decisión tomarías? | Plataforma | No | 2 elecciones + razón escrita. |
 | 3 | Discernir | **Evaluación 1:** caso de María | Mixta | Sí | 4 respuestas (≥25 caracteres). El docente califica 30/40/30. |
 | 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir | Plataforma | No | Elección + respuesta respetuosa escrita. |
-| 4 | Aplicar | Mini-cartel | Clase | No | Confirma + título (≤6 palabras), frase y consejo. |
+| 4 | Aplicar | Mini-cartel | Clase (práctica) | No | Solo indicaciones; la evidencia va al cuaderno o se entrega al docente. Sin campos de respuesta. |
 | 4 | Aplicar | Mi compromiso con la dignidad (48 h) | Plataforma | No | Acción, obstáculo y evidencia. |
 | 5 | Comprender | **Evaluación 2:** prueba de 12 preguntas | Plataforma | Sí | Las 12 respondidas. Nota = % de aciertos en escala 0–5 (`scoreCorrect`, `scoreTotal`, `grade05`). Reemplaza o acompaña al Kahoot. (S) |
 | 5 | Practicar | Acciones cotidianas de respeto | Plataforma | No | 2–3 hábitos seguros + plan. |
-| 6 | Aplicar | Teatro relámpago sin palabras | Clase | No | Confirma + qué representaron y qué aprendió. |
+| 6 | Aplicar | Teatro relámpago sin palabras | Clase (práctica) | No | Solo indicaciones; actividad práctica. Sin campos de respuesta. |
 | 6 | Transferir | La dignidad en entornos digitales | Plataforma | No | Decisión + protocolo con ≥3 acciones seguras. |
-| 7 | Aplicar | **Evaluación 3:** cómic | Clase | Sí | Confirma entrega + título, conflicto y resolución. El docente califica 40/30/30. |
+| 7 | Aplicar | **Evaluación 3:** cómic | Clase | Sí | Consigna y rúbrica; el cómic se entrega al docente (40/30/30). Sin campos de respuesta. |
 | 7 | Aplicar | **Evaluación 4:** revisión de cuaderno | Clase | Sí | Lista de chequeo de 5 puntos. El docente califica 60/20/20. |
 | 7 | Conectar | El precio es… (complementaria, juego externo) | Mixta | No | Opcional. Reflexión en Éthykos; abrir el juego no la completa. |
-| 8 | Reflexionar | Autoevaluación actitudinal | Mixta | 10 % | 5 aspectos de 1 a 5. La heteroevaluación (30 %) se hace en clase en papel. |
+| 8 | Reflexionar | Autoevaluación actitudinal | Plataforma | 10 % | 5 aspectos del formato de autoevaluación de Ética (respeto por la clase, trabajo autónomo, participación, uso del material, seguimiento de instrucciones), calificados de 1 a 20 (`selfScores20`), y 5 preguntas abiertas (2 obligatorias). Al terminar se muestran fortalezas (≥18) y oportunidades de mejora (≤14). No se hace heteroevaluación. |
 | 8 | Reflexionar | Lo que estoy aprendiendo: dignidad en acción | Plataforma | No | 5 preguntas de cierre. |
 
 ## Cómo funciona la finalización
@@ -43,8 +43,11 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 | `write` | Al menos `minChars` caracteres. (S) |
 | `pick` | Entre `min` y `max` opciones y ninguna que vulnere la dignidad. |
 | `form` | Campos obligatorios con `minChars`; `maxWords` cuando aplica. (S) |
-| `clase` | El estudiante marca que hizo la actividad en clase (`confirm{paso}`). El docente verifica. (S) |
-| `scale` | Todos los aspectos calificados de 1 a 5. |
+| `clase` | Indicaciones de una actividad práctica o de experiencia, con el recuadro de evidencia (cuaderno o entrega). No lleva campos de respuesta; se completa al leerla. |
+| `scale` | Todos los aspectos calificados con un entero de 1 a `max` (5 por defecto; 20 en la autoevaluación). |
+| `memory` | Juego completo (8 parejas) o casilla de juego con tarjetas físicas. |
+
+En los pasos `write` y `form` se muestra el recuadro «En tu cuaderno»: fecha, tema y nombre de la actividad, para copiar las respuestas y presentarlas al profesor.
 
 Los mínimos de caracteres solo evitan respuestas vacías; la valoración la hace el docente.
 
