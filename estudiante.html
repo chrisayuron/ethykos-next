@@ -25,14 +25,14 @@
 const activities=[
  {
   "id": "diagnostic",
-  "emoji": "📝",
-  "title": "Autoevaluación inicial",
-  "desc": "Diagnóstico · sin nota",
+  "emoji": "📖",
+  "title": "Una historia para pensar",
+  "desc": "Lectura y preguntas en el cuaderno",
   "week": 1,
   "type": "lesson",
   "place": "plataforma",
-  "minutes": 15,
-  "criteria": "Responde las preguntas obligatorias con tus palabras. No tiene nota: sirve para saber de dónde partes."
+  "minutes": 20,
+  "criteria": "Lee la historia y responde todas las preguntas en tu cuaderno. Lo importante es conocer lo que piensas y lo que sabes hoy sobre la dignidad."
  },
  {
   "id": "meaning",
@@ -261,51 +261,31 @@ const weeks=[
 const lessonData={
  "diagnostic": {
   "eyebrow": "SEMANA 1 · CONECTAR",
-  "title": "Autoevaluación inicial",
-  "subtitle": "¿Qué sabes hoy sobre la dignidad? Aquí no hay respuestas malas.",
+  "title": "Una historia para pensar",
+  "subtitle": "Lee la historia y piensa: ¿qué hace valiosa a una persona?",
   "xp": 10,
-  "closing": "Gracias por responder. Al final de la unidad volverás a mirar estas respuestas para ver cuánto avanzaste.",
+  "closing": "Muy bien. Guarda tu cuaderno: al final de la unidad volverás a mirar estas respuestas para ver cuánto avanzaste.",
   "sections": [
    {
-    "kind": "intro",
-    "title": "Antes de empezar",
-    "body": "Esta autoevaluación no tiene nota. Sirve para que tú y tu docente sepan qué piensas hoy sobre la dignidad. Responde con tus propias palabras, sin buscar en internet.\n\nLa segunda pregunta es opcional: solo cuéntala si te sientes cómodo, y sin nombres de otras personas.",
-    "quote": "No hay respuestas correctas o incorrectas. Lo importante es que seas sincero contigo mismo."
+    "kind": "pdf",
+    "title": "Paso 1: lee la historia",
+    "body": "Lee con calma la historia «¿Quién merece estar en el equipo?». Detente en el recuadro «Para detenerte y pensar» antes de seguir.",
+    "src": "assets/Lecturas/Grado 6 - Dignidad.pdf"
    },
    {
-    "kind": "form",
-    "title": "Mis respuestas",
-    "key": "diagnostic",
-    "fields": [
-     {
-      "key": "meaning",
-      "label": "1. ¿Qué significa para ti la palabra «dignidad»? Escribe con tus propias palabras.",
-      "placeholder": "Para mí, dignidad es…",
-      "required": true,
-      "minChars": 10
-     },
-     {
-      "key": "experience",
-      "label": "2. ¿Alguna vez has visto o sentido que alguien no fue tratado con dignidad? ¿Cómo crees que se sintió?",
-      "placeholder": "Puedes describirlo sin nombres…",
-      "required": false
-     },
-     {
-      "key": "sameRespect",
-      "label": "3. ¿Crees que todas las personas merecen el mismo trato, sin importar su color de piel, su religión o su dinero? ¿Por qué sí o por qué no?",
-      "placeholder": "Creo que… porque…",
-      "required": true,
-      "minChars": 10
-     },
-     {
-      "key": "admire",
-      "label": "4. Piensa en alguien que admires. ¿Cómo demuestra esa persona que valora la dignidad de los demás?",
-      "placeholder": "Esa persona…",
-      "required": true,
-      "minChars": 10
-     }
+    "kind": "cuaderno",
+    "title": "Paso 2: responde en tu cuaderno",
+    "topic": "Dignidad",
+    "activityName": "UNA HISTORIA PARA PENSAR",
+    "body": "Lo importante es conocer lo que piensas y lo que sabes hoy sobre la dignidad. Responde con tus propias palabras, sin buscar en internet.",
+    "questions": [
+     "¿Qué crees que hizo difícil la decisión de Valentina de hablar?",
+     "¿Qué otras situaciones pueden hacer que alguien se sienta menospreciado en el colegio? Descríbelas sin nombres de personas.",
+     "¿Qué significa para ti la palabra «dignidad»? Escríbelo con tus propias palabras.",
+     "¿Crees que todas las personas merecen el mismo trato, sin importar su color de piel, su religión o su dinero? ¿Por qué?",
+     "Piensa en alguien que admires. ¿Cómo demuestra esa persona que valora la dignidad de los demás?"
     ],
-    "note": "No escribas nombres de compañeros ni detalles íntimos. Describe acciones, no personas."
+    "confirm": "Respondí las preguntas en mi cuaderno."
    }
   ]
  },
@@ -1305,9 +1285,10 @@ const lessonData={
     "fields": [
      {
       "key": "r1",
-      "label": "1. ¿Qué descubriste sobre tu manera de estimar los precios? (si no jugaste, puedes dejarla en blanco)",
+      "label": "1. ¿Qué descubriste sobre tu manera de estimar los precios? ",
       "placeholder": "Me sorprendió que…",
-      "required": false
+      "required": true,
+      "minChars": 3
      },
      {
       "key": "r2",
@@ -1398,19 +1379,22 @@ const lessonData={
       "key": "difficult",
       "label": "¿Hubo algo que te resultó difícil o que crees que se podría explicar de otra manera?",
       "placeholder": "…",
-      "required": false
+      "required": true,
+      "minChars": 3
      },
      {
       "key": "suggestions",
       "label": "¿Qué sugerencias tienes para que las clases sean aún más interesantes o para mejorar el ambiente de aprendizaje?",
       "placeholder": "…",
-      "required": false
+      "required": true,
+      "minChars": 3
      },
      {
       "key": "other",
       "label": "¿Hay algo más que quieras compartir sobre tu experiencia en las clases?",
       "placeholder": "…",
-      "required": false
+      "required": true,
+      "minChars": 3
      }
     ]
    }
@@ -1428,7 +1412,7 @@ const lessonData={
    {
     "kind": "intro",
     "title": "Mira tu recorrido",
-    "body": "En estas ocho semanas respondiste una autoevaluación inicial, leíste sobre la dignidad, jugaste, analizaste el caso de María y el efecto de las palabras, hiciste un mini-cartel, compusiste un cuento, poema o canción, actuaste en el teatro sin palabras, armaste un protocolo digital, creaste un cómic y te autoevaluaste.\n\nAhora es momento de mirar hacia atrás y hacia adelante. Aquí no hay respuestas correctas o incorrectas: se valora que expliques lo que comprendes y que tu compromiso sea concreto.",
+    "body": "En estas ocho semanas leíste una historia para pensar, aprendiste qué es la dignidad, jugaste, analizaste el caso de María y el efecto de las palabras, hiciste un mini-cartel, compusiste un cuento, poema o canción, actuaste en el teatro sin palabras, armaste un protocolo digital, creaste un cómic y te autoevaluaste.\n\nAhora es momento de mirar hacia atrás y hacia adelante. Aquí no hay respuestas correctas o incorrectas: se valora que expliques lo que comprendes y que tu compromiso sea concreto.",
     "quote": "No se califican confesiones personales ni se espera una respuesta religiosa determinada. Escribe con sinceridad y sin nombres de otras personas."
    },
    {
@@ -1438,15 +1422,10 @@ const lessonData={
     "fields": [
      {
       "key": "before",
-      "label": "1. Lee lo que escribiste el primer día. ¿Qué entendías antes por dignidad?",
+      "label": "1. Busca en tu cuaderno lo que respondiste en la semana 1 («Una historia para pensar»). ¿Qué entendías antes por dignidad?",
       "placeholder": "Antes pensaba que…",
       "required": true,
-      "minChars": 15,
-      "recall": {
-       "activity": "diagnostic",
-       "key": "meaning",
-       "label": "Esto escribiste en la semana 1"
-      }
+      "minChars": 15
      },
      {
       "key": "now",
@@ -1557,14 +1536,16 @@ function canReachStep(i){const d=lessonData[state.activeId],p=state.lessonProgre
 function goToStep(i){const d=lessonData[state.activeId];if(!d||i<0||i>=d.sections.length||i===state.step)return;if(!canReachStep(i)){toast('Completa este paso para avanzar.');return}state.step=i;renderLesson()}
 function textLen(v){return String(v||'').trim().length}
 /* Criterio de finalización de cada paso: devuelve '' si está completo o un mensaje que explica qué falta */
-function stepMissing(sec){const r=answers();if(sec.kind==='question')return stepState().answered?'':'Elige una respuesta para continuar.';if(sec.kind==='write')return textLen(r[sec.key])>=sec.minChars?'':`Escribe tu respuesta (al menos ${sec.minChars} caracteres) para continuar.`;if(sec.kind==='pick'){const sel=Array.isArray(r[sec.key])?r[sec.key]:[];if(sel.some(i=>!sec.options[i]?.safe))return'Revisa tu selección: hay una opción que no protege la dignidad.';if(sel.length<sec.min)return`Elige al menos ${sec.min} opciones.`;if(sel.length>sec.max)return`Elige como máximo ${sec.max} opciones.`;return''}if(sec.kind==='form'){const miss=sec.fields.filter(f=>f.required&&textLen(r[f.key])<(f.minChars||1));if(miss.length)return'Completa las preguntas obligatorias con una respuesta concreta.';const long=sec.fields.find(f=>f.maxWords&&String(r[f.key]||'').trim().split(/\s+/).filter(Boolean).length>f.maxWords);return long?`«${long.label}»: usa máximo ${long.maxWords} palabras.`:''}if(sec.kind==='memory')return(r.memoryDone||r.memoryPhysical)?'':'Terminen el juego de memoria para continuar.';if(sec.kind==='clase')return(!sec.confirm||r['confirm'+state.step]===true)?'':'Marca la casilla cuando hayas hecho la actividad en clase.';if(sec.kind==='scale'){const v=Array.isArray(r[sec.key])?r[sec.key]:[],mx=sec.max||5;return sec.items.every((_,i)=>Number.isInteger(v[i])&&v[i]>=1&&v[i]<=mx)?'':`Califica todos los aspectos con un número entero de 1 a ${mx}.`}return''}
+function stepMissing(sec){const r=answers();if(sec.kind==='question')return stepState().answered?'':'Elige una respuesta para continuar.';if(sec.kind==='write')return textLen(r[sec.key])>=sec.minChars?'':`Escribe tu respuesta (al menos ${sec.minChars} caracteres) para continuar.`;if(sec.kind==='pick'){const sel=Array.isArray(r[sec.key])?r[sec.key]:[];if(sel.some(i=>!sec.options[i]?.safe))return'Revisa tu selección: hay una opción que no protege la dignidad.';if(sel.length<sec.min)return`Elige al menos ${sec.min} opciones.`;if(sel.length>sec.max)return`Elige como máximo ${sec.max} opciones.`;return''}if(sec.kind==='form'){const miss=sec.fields.filter(f=>f.required&&textLen(r[f.key])<(f.minChars||1));if(miss.length)return'Completa las preguntas obligatorias con una respuesta concreta.';const long=sec.fields.find(f=>f.maxWords&&String(r[f.key]||'').trim().split(/\s+/).filter(Boolean).length>f.maxWords);return long?`«${long.label}»: usa máximo ${long.maxWords} palabras.`:''}if(sec.kind==='memory')return(r.memoryDone||r.memoryPhysical)?'':'Terminen el juego de memoria para continuar.';if(sec.kind==='clase')return(!sec.confirm||r['confirm'+state.step]===true)?'':'Marca la casilla cuando hayas hecho la actividad en clase.';if(sec.kind==='cuaderno')return r['confirm'+state.step]===true?'':'Marca la casilla cuando hayas respondido las preguntas en tu cuaderno.';if(sec.kind==='scale'){const v=Array.isArray(r[sec.key])?r[sec.key]:[],mx=sec.max||5;return sec.items.every((_,i)=>Number.isInteger(v[i])&&v[i]>=1&&v[i]<=mx)?'':`Califica todos los aspectos con un número entero de 1 a ${mx}.`}return''}
 function paragraphs(t){return String(t||'').split('\n\n').map(p=>`<p>${p}</p>`).join('')}
 function renderLesson(){const a=activities.find(x=>x.id===state.activeId),d=lessonData[state.activeId],sec=d.sections[state.step],last=state.step===d.sections.length-1;$('lessonEmoji').textContent=a.emoji;$('lessonEyebrow').textContent=d.eyebrow;$('lessonTitle').textContent=d.title;$('lessonSubtitle').textContent=d.subtitle;const lessonKey=state.activeId+':'+state.step;setScreen('lessonScreen',lessonKey!==lastLessonKey);lastLessonKey=lessonKey;saveStepState();const reach=d.sections.map((_,i)=>canReachStep(i));$('stepbar').innerHTML=d.sections.map((_,i)=>`<button type="button" class="step-dot${i<=state.step?' on':''}${i===state.step?' cur':''}" data-goto-step="${i}" ${reach[i]&&i!==state.step?'':'disabled'} aria-label="Ir al paso ${i+1} de ${d.sections.length}${i===state.step?' (paso actual)':''}" title="Paso ${i+1}"><i></i></button>`).join('');$('stepbar').querySelectorAll('[data-goto-step]').forEach(b=>b.onclick=()=>goToStep(Number(b.dataset.gotoStep)));
  const criteria=state.step===0?`<div class="feedback" style="background:#f3f5ff;color:#33407a"><strong>Para completar esta actividad (~${a.minutes} min):</strong> ${a.criteria}</div>`:'';
  const notebook=(sec.kind==='write'||sec.kind==='form')&&!sec.noNotebook?`<div class="notebook-box"><strong>📒 En tu cuaderno:</strong> escribe la <b>fecha</b> (${new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}), el <b>tema</b> (Dignidad) y el <b>nombre de la actividad</b> («${a.title}»). Copia tus respuestas y preséntalas a tu profesor.</div>`:'';
  const note=sec.note?`<p class="sub" style="font-size:12px;margin-top:10px">🔒 ${sec.note}</p>`:'';
  const r=answers();let eyebrow='EXPLORA',body='';
- if(sec.kind==='intro'){body=`<h2>${sec.title}</h2>${paragraphs(sec.body)}${sec.quote?`<div class="quote">${sec.quote}</div>`:''}${state.activeId==='meaning'&&state.step===0?`<section style="margin-top:18px"><h3>Lectura inicial: Una historia para pensar</h3><p>Antes de continuar, lee la historia sobre dignidad humana.</p><div style="border:1px solid #e3e7f5;border-radius:14px;overflow:hidden"><iframe title="Lectura sobre dignidad" src="assets/Lecturas/Grado%206%20-%20Dignidad.pdf" style="width:100%;height:520px;border:0" loading="lazy"></iframe></div><p style="margin-top:10px"><a href="assets/Lecturas/Grado%206%20-%20Dignidad.pdf" target="_blank" rel="noopener">Abrir o descargar PDF de la lectura</a></p></section>`:''}`}
+ if(sec.kind==='intro'){body=`<h2>${sec.title}</h2>${paragraphs(sec.body)}${sec.quote?`<div class="quote">${sec.quote}</div>`:''}`}
+ else if(sec.kind==='pdf'){eyebrow='LEE';const src=encodeURI(sec.src);body=`<h2>${sec.title}</h2>${paragraphs(sec.body)}<div style="border:1px solid #e3e7f5;border-radius:14px;overflow:hidden"><iframe title="${escapeHtml(sec.title)}" src="${src}" style="width:100%;height:560px;border:0" loading="lazy"></iframe></div><p style="margin-top:10px"><a class="btn btn-light" href="${src}" target="_blank" rel="noopener">Abrir o descargar el PDF ↗</a></p>`}
+ else if(sec.kind==='cuaderno'){eyebrow='EN TU CUADERNO';const ok=r['confirm'+state.step]===true;body=`<h2>📒 ${sec.title}</h2>${paragraphs(sec.body)}<div class="notebook-box"><strong>En tu cuaderno, coloca:</strong><br><b>Date:</b> la fecha de la clase<br><b>Topic:</b> ${sec.topic}<br><b>Activity:</b> «${sec.activityName}»<br>Responde las preguntas en tu cuaderno y presenta al profesor.</div><ol class="notebook-questions" style="margin:14px 0 16px 20px;line-height:1.55">${sec.questions.map(q=>`<li style="margin-bottom:8px">${q}</li>`).join('')}</ol><label class="choice${ok?' selected':''}" style="cursor:pointer;align-items:center"><input type="checkbox" id="classConfirm" ${ok?'checked':''} style="width:20px;height:20px"><span>${sec.confirm}</span></label><p class="sub" style="font-size:12px;margin-top:8px">Tu profesor revisa tus respuestas en el cuaderno.</p>`}
  else if(sec.kind==='link'){eyebrow='JUEGO EXTERNO';const opened=r.openedAt?`<p class="sub" style="font-size:12px">Abriste el juego por última vez el ${new Date(r.openedAt).toLocaleString('es-CO')}.</p>`:'';body=`<h2>${sec.title}</h2>${paragraphs(sec.body)}<p><a class="btn btn-primary" id="openExternal" href="${sec.href}" target="_blank" rel="noopener">${sec.cta} ↗</a></p>${opened}${sec.note?`<div class="quote">${sec.note}</div>`:''}`}
  else if(sec.kind==='question'){eyebrow='PIENSA Y DECIDE';const st=stepState(),tried=Array.isArray(st.tried)?st.tried:[];body=`<h2>${sec.title}</h2><p>${sec.question}</p><div class="choice-list">${sec.options.map((o,i)=>{const w=!st.answered&&tried.includes(i);return `<button class="choice${st.answered&&i===st.selected?' selected':''}${st.answered&&o.correct?' correct':''}${(st.answered&&i===st.selected&&!o.correct)||w?' wrong':''}" data-choice="${i}" ${st.answered||w?'disabled':''}><span class="choice-letter">${String.fromCharCode(65+i)}</span><span>${o.text}</span></button>`}).join('')}</div><div id="answerFeedback">${st.answered?feedbackHtml(sec.options[st.selected]):tried.length?feedbackHtml(sec.options[tried[tried.length-1]])+'<p class="sub" style="font-size:12.5px;margin-top:6px">Vuelve a intentarlo: elige otra opción.</p>':''}</div>`}
  else if(sec.kind==='write'){eyebrow='ESCRIBE';body=`<h2>${sec.title}</h2><label class="prompt-label" for="writeField">${sec.prompt}</label><textarea class="field" id="writeField" data-key="${sec.key}" placeholder="${sec.placeholder||''}">${escapeHtml(r[sec.key]||'')}</textarea>`}
@@ -1573,7 +1554,7 @@ function renderLesson(){const a=activities.find(x=>x.id===state.activeId),d=less
  else if(sec.kind==='scale'&&(sec.max||5)>5){eyebrow='AUTOEVALÚATE';const v=Array.isArray(r[sec.key])?r[sec.key]:[];body=`<h2>${sec.title}</h2><p>${sec.prompt}</p><div class="reflection-prompts">${sec.items.map((it,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid #dfe4f3;border-radius:14px;padding:10px 12px"><label for="sc_${i}" style="margin:0"><span class="prompt-label" style="margin:0">${i+1}. ${it.label||it}</span>${it.desc?`<span class="sub" style="display:block;font-size:12.5px;margin-top:3px">${it.desc}</span>`:''}</label><input class="score-input" id="sc_${i}" data-scale-input="${i}" type="number" inputmode="numeric" min="1" max="${sec.max}" step="1" value="${v[i]>0?v[i]:''}" placeholder="1–${sec.max}" aria-label="${it.label||it}: de 1 a ${sec.max}"></div>`).join('')}</div><p class="sub" id="scaleSummary" style="margin-top:10px"></p>`}
  else if(sec.kind==='scale'){eyebrow='AUTOEVALÚATE';const v=Array.isArray(r[sec.key])?r[sec.key]:[];body=`<h2>${sec.title}</h2><p>${sec.prompt}</p><div class="reflection-prompts">${sec.items.map((it,i)=>`<div><div class="prompt-label">${i+1}. ${it}</div><div style="display:flex;gap:8px">${[1,2,3,4,5].map(n=>`<button class="btn ${v[i]===n?'btn-primary':'btn-light'}" data-scale="${i}" data-val="${n}" aria-pressed="${v[i]===n}" aria-label="${it} ${n} de 5">${n}</button>`).join('')}</div></div>`).join('')}</div>`}
  else if(sec.kind==='memory'){eyebrow='JUEGO EN GRUPO';const res=r.memoryDone?`<div class="feedback good"><strong>✓ ¡Terminaron el juego!</strong> ${r.memoryPairs||8} parejas en ${r.memoryMoves||'?'} turnos${Array.isArray(r.memoryScores)&&r.memoryScores.length>1?` · puntajes: ${r.memoryScores.join(' – ')}`:''}. Pueden jugar otra vez si quieren.</div>`:`<p class="sub" style="font-size:13px">${r.memoryOpenedAt?'⏳ Cuando terminen el juego, el resultado aparecerá aquí.':'El juego se abre en una ventana o pestaña nueva.'}</p>`;body=`<h2>🃏 ${sec.title}</h2>${paragraphs(sec.intro)}<p><button class="btn btn-primary" id="openMemoryGame">${sec.cta} ↗</button></p>${res}<label class="choice" style="cursor:pointer;align-items:center;margin-top:14px"><input type="checkbox" id="memoryPhysical" ${r.memoryPhysical?'checked':''} style="width:20px;height:20px"><span>${sec.physical}</span></label>`}
- else if(sec.kind==='form'){eyebrow='REGISTRA';body=`<h2>${sec.title}</h2><div class="reflection-prompts">${sec.fields.map(f=>`<div>${f.recall?recallHtml(f.recall):''}<label class="prompt-label" for="f_${f.key}">${f.label}${f.required?'':' <span class="sub">(opcional)</span>'}</label><textarea class="field" id="f_${f.key}" data-key="${f.key}" placeholder="${f.placeholder||''}">${escapeHtml(r[f.key]||'')}</textarea></div>`).join('')}</div>`}
+ else if(sec.kind==='form'){eyebrow='REGISTRA';body=`<h2>${sec.title}</h2><div class="reflection-prompts">${sec.fields.map(f=>`<div>${f.recall?recallHtml(f.recall):''}<label class="prompt-label" for="f_${f.key}">${f.label}</label><textarea class="field" id="f_${f.key}" data-key="${f.key}" placeholder="${f.placeholder||''}">${escapeHtml(r[f.key]||'')}</textarea></div>`).join('')}</div>`}
  $('lessonContent').innerHTML=`<article class="lesson-card"><div class="eyebrow">${eyebrow}</div>${criteria}${body}${notebook}${note}<div class="lesson-actions"><button class="btn btn-light" id="prevStep" ${state.step===0?'disabled':''}>← Anterior</button><span class="sub" style="font-size:12px;align-self:center">Paso ${state.step+1} de ${d.sections.length}</span><button class="btn btn-primary" id="nextStep">${last?'Terminar actividad ✓':'Continuar →'}</button></div><p class="sub" id="stepHint" style="font-size:12px;text-align:right;margin-top:8px"></p></article>`;
  $('prevStep').onclick=previousStep;$('nextStep').onclick=()=>nextStep(a,d,sec);
  document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>chooseAnswer(Number(b.dataset.choice),sec));
