@@ -21,7 +21,7 @@ Referencias: Plan de Área Ética 2027 (6.º, periodo I, Génesis 1:26–27, log
 | 8 | 4 | Mi compromiso con la dignidad (48 h) | Reemplazada (10-dic) | Ahora «Compongo por la dignidad» (cuento, poema, canción, acróstico), Evaluación 2 en la semana 5 | PR |
 | 9 | 5 | Prueba de 12 preguntas | Complementaria (10-dic) | Deja de ser Ev2; opcional; distractores mejorados | PR |
 | 10 | 5 | Acciones cotidianas de respeto | Complementaria (10-dic) | Opcional; se quitó la pregunta repetida | PR |
-| 11 | 6 | Teatro relámpago sin palabras | Aprobada con cambios (10-dic) | 8 situaciones; sorteo para proyectar; casilla | PR |
+| 11 | 6 | Teatro relámpago sin palabras | Aprobada con cambios (10-dic) | 8 situaciones descritas; casilla (sin sorteo ni cronómetro) | PR |
 | 12 | 6 | La dignidad en entornos digitales | Aprobada (10-dic) | Reintento en preguntas | PR |
 | 13 | 7 | Evaluación 3: cómic | Aprobada (10-dic) | Ejemplo de guion; casilla | PR |
 | 14 | 7 | Revisión de cuaderno | Quitada (10-dic) | Se califica en la plataforma oficial del colegio | PR |

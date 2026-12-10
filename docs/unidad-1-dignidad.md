@@ -25,7 +25,7 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 | 5 | Aplicar | **Evaluación 2:** compongo por la dignidad (cuento, poema, canción o acróstico) | Clase (cuaderno) | Sí | Indicaciones y rúbrica (40/30/30) + casilla. La composición va al cuaderno. |
 | 5 | Repaso | Prueba de 12 preguntas | Plataforma | No (complementaria, opcional) | Un solo intento por pregunta; muestra aciertos. |
 | 5 | Practicar | Acciones cotidianas de respeto | Plataforma | No (complementaria, opcional) | 2–3 hábitos seguros + plan. |
-| 6 | Aplicar | Teatro relámpago sin palabras (8 situaciones) | Clase (práctica) | No | Indicaciones + casilla. Sorteo para proyectar: `juegos/teatro-sorteo/`. |
+| 6 | Aplicar | Teatro relámpago sin palabras (8 situaciones) | Clase (práctica) | No | Indicaciones + casilla. |
 | 6 | Transferir | La dignidad en entornos digitales | Plataforma | No | Decisión (con reintento) + protocolo con ≥3 acciones seguras. |
 | 7 | Aplicar | **Evaluación 3:** cómic | Clase | Sí | Consigna, ejemplo de guion y rúbrica (40/30/30) + casilla «Hice mi cómic y lo entregué». |
 | 7 | Conectar | El precio es… (complementaria, juego externo) | Mixta | No | Opcional. Reflexión en Éthykos; abrir el juego no la completa. |
@@ -44,7 +44,7 @@ La revisión de cuaderno (antes Evaluación 4) no está en la plataforma: Ronald
 | `write` | Al menos `minChars` caracteres. (S) |
 | `pick` | Entre `min` y `max` opciones y ninguna que vulnere la dignidad. |
 | `form` | Campos obligatorios con `minChars`; `maxWords` cuando aplica. (S) |
-| `clase` | Indicaciones de una actividad de clase con el recuadro de evidencia (cuaderno o entrega). No lleva campos de respuesta; se completa con la casilla `confirm` («lo hice en clase»). Puede llevar `link` (p. ej., el sorteo del teatro). |
+| `clase` | Indicaciones de una actividad de clase con el recuadro de evidencia (cuaderno o entrega). No lleva campos de respuesta; se completa con la casilla `confirm` («lo hice en clase»). |
 | `scale` | Todos los aspectos calificados con un entero de 1 a `max` (5 por defecto; 20 en la autoevaluación). |
 | `memory` | Abre el juego independiente (`href`); se completa cuando llega el resultado del juego o con la casilla de juego con tarjetas físicas. |
 
