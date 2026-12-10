@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teatro relámpago sin palabras · Sorteo</title>
+<meta name="description" content="Sorteo de situaciones para el teatro relámpago sin palabras (Dignidad, 6.º). Para proyectar en clase.">
+<style>
+:root{--night:#14213d;--sun:#ffb703;--coral:#fb6f5b;--teal:#2ec4b6;--sky:#8ecae6;--cream:#fff8ec}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:"Nunito","Segoe UI Rounded","Trebuchet MS",system-ui,sans-serif;color:#fff;background:radial-gradient(1100px 700px at 10% -10%,#5b2a6e 0,transparent 60%),radial-gradient(900px 600px at 110% 110%,#1f4f7a 0,transparent 55%),var(--night);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px clamp(12px,3vw,40px) 30px;gap:18px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+header{width:100%;display:flex;align-items:center;gap:12px}
+h1{margin:0 auto 0 0;font-size:clamp(20px,3vw,30px)}h1 span{color:var(--sun)}
+.icon-btn{width:44px;height:44px;border-radius:50%;background:#ffffff1f;font-size:19px}
+.stage{width:min(980px,100%);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.card{width:100%;min-height:clamp(220px,38vh,380px);border-radius:28px;background:var(--cream);color:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-shadow:0 24px 60px #0007;transition:transform .5s cubic-bezier(.3,1.4,.6,1)}
+.card.spin{transform:rotateX(360deg)}
+.card .group{font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:2px;color:#7a5600;background:#ffe39a;border-radius:999px;padding:4px 14px}
+.card .em{font-size:clamp(48px,9vw,96px);line-height:1.1;margin:10px 0}
+.card .txt{font-weight:900;font-size:clamp(24px,4.2vw,46px);line-height:1.15;max-width:880px}
+.card.idle .txt{color:#5b6a8f}
+.btn{border-radius:999px;padding:14px 28px;font-weight:900;font-size:20px;background:var(--sun);color:var(--night);box-shadow:0 6px 0 #c98a00}
+.btn.ghost{background:#ffffff1f;color:#fff;box-shadow:none;font-size:16px;padding:10px 18px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.timer{font-size:clamp(44px,8vw,84px);font-weight:900;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
+.timer.low{color:var(--coral)}
+.phase{font-weight:800;color:var(--sky);text-transform:uppercase;letter-spacing:1.5px}
+.drawn{width:min(980px,100%);display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.drawn div{background:#ffffff14;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.3}
+.drawn b{color:var(--sun)}
+.rule{color:#dbe4ff;text-align:center;max-width:760px;margin:0;line-height:1.45}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎭 Teatro relámpago <span>sin palabras</span></h1>
+  <button class="icon-btn" id="fsBtn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+  <button class="icon-btn" id="resetBtn" title="Empezar de nuevo" aria-label="Empezar de nuevo">↺</button>
+</header>
+<p class="rule">Solo gestos, expresiones y sonidos: <b>nada de palabras</b>. 5 minutos para preparar, máximo 2 para actuar. Los demás grupos adivinan la situación.</p>
+<main class="stage">
+  <div class="card idle" id="card" aria-live="polite"><span class="group" id="group">Listos</span><div class="em" id="em">🎲</div><div class="txt" id="txt">Pulsa «Sortear» para el primer grupo</div></div>
+  <div class="row"><button class="btn" id="drawBtn">🎲 Sortear situación</button></div>
+  <div class="row"><span class="phase" id="phase">Cronómetro</span><span class="timer" id="timer">5:00</span></div>
+  <div class="row"><button class="btn ghost" id="prepBtn">Preparar (5 min)</button><button class="btn ghost" id="actBtn">Actuar (2 min)</button><button class="btn ghost" id="stopBtn">Detener</button></div>
+</main>
+<div class="drawn" id="drawn"></div>
+<script>
+'use strict';
+const SITUATIONS=[
+ ['👓','Un compañero se ríe de otro porque usa gafas'],
+ ['🤝','Un estudiante ayuda a levantarse a alguien que se cayó'],
+ ['🚫','Un grupo excluye a otro del juego'],
+ ['🛡️','Alguien defiende a un compañero humillado'],
+ ['🗣️','Alguien imita la forma de hablar de otro para burlarse'],
+ ['👋','Un grupo recibe e incluye a un estudiante nuevo'],
+ ['🤫','Un rumor pasa de boca en boca'],
+ ['🙏','Alguien pide disculpas después de herir a un compañero']];
+const $=id=>document.getElementById(id);
+let pool=[],n=0,tick=null,left=0;
+function reset(){pool=SITUATIONS.map((_,i)=>i);n=0;$('drawn').innerHTML='';$('card').className='card idle';$('group').textContent='Listos';$('em').textContent='🎲';$('txt').textContent='Pulsa «Sortear» para el primer grupo';$('drawBtn').disabled=false;$('drawBtn').textContent='🎲 Sortear situación';stop();setT(300,'Cronómetro')}
+function draw(){
+ if(!pool.length)return;const k=Math.floor(Math.random()*pool.length),i=pool.splice(k,1)[0];n++;
+ const c=$('card');c.classList.remove('idle','spin');void c.offsetWidth;c.classList.add('spin');
+ setTimeout(()=>{$('group').textContent=`Grupo ${n}`;$('em').textContent=SITUATIONS[i][0];$('txt').textContent=SITUATIONS[i][1]},250);
+ $('drawn').insertAdjacentHTML('beforeend',`<div><b>Grupo ${n}:</b> ${SITUATIONS[i][1]}</div>`);
+ if(!pool.length){$('drawBtn').disabled=true;$('drawBtn').textContent='Ya salieron las 8 situaciones'}
+ run(300,'Preparación');
+}
+function fmt(t){return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`}
+function setT(t,label){left=t;$('timer').textContent=fmt(t);$('timer').classList.toggle('low',t<=30&&t>0);$('phase').textContent=label}
+function stop(){clearInterval(tick);tick=null}
+function run(t,label){stop();setT(t,label);tick=setInterval(()=>{left--;setT(left,label);if(left<=0){stop();beep();$('phase').textContent=label==='Preparación'?'¡A actuar!':'¡Tiempo!'}},1000)}
+let ac=null;function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.15,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.2);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}}
+$('drawBtn').onclick=draw;$('prepBtn').onclick=()=>run(300,'Preparación');$('actBtn').onclick=()=>run(120,'Actuación');$('stopBtn').onclick=stop;$('resetBtn').onclick=reset;
+$('fsBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>{})};
+reset();
+</script>
+</body>
+</html>
