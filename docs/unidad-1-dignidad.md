@@ -19,19 +19,20 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 | 1 | Comprender | ¿Qué es la dignidad? (lectura PDF) | Plataforma | No | Pregunta respondida + explicación con sus palabras (≥30 caracteres). |
 | 2 | Comprender | Juego de memoria por turnos (1–5 jugadores en un mismo dispositivo), en página independiente `juegos/memoria-dignidad/` | Plataforma | No | Terminar el juego en cualquier nivel (8, 12 o 18 parejas, tomadas al azar de 20); el juego avisa a la actividad con `postMessage` (respaldo: `localStorage` `ethykosMemoriaDignidad`) y se guardan `memoryDone`, `memoryPairs`, `memoryMoves`, `memoryScores`. O marcar que se jugó con tarjetas físicas. Luego elegir las 4 situaciones que respetan la dignidad. |
 | 2 | Discernir | ¿Qué decisión tomarías? | Plataforma | No | 2 elecciones + razón escrita. |
-| 3 | Discernir | **Evaluación 1:** caso de María | Mixta | Sí | 4 respuestas (≥25 caracteres). El docente califica 30/40/30. |
-| 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir | Plataforma | No | Elección + respuesta respetuosa escrita. |
-| 4 | Aplicar | Mini-cartel | Clase (práctica) | No | Solo indicaciones; la evidencia va al cuaderno o se entrega al docente. Sin campos de respuesta. |
-| 4 | Aplicar | Mi compromiso con la dignidad (48 h) | Plataforma | No | Acción, obstáculo y evidencia. |
-| 5 | Comprender | **Evaluación 2:** prueba de 12 preguntas | Plataforma | Sí | Las 12 respondidas. Nota = % de aciertos en escala 0–5 (`scoreCorrect`, `scoreTotal`, `grade05`). Reemplaza o acompaña al Kahoot. (S) |
-| 5 | Practicar | Acciones cotidianas de respeto | Plataforma | No | 2–3 hábitos seguros + plan. |
-| 6 | Aplicar | Teatro relámpago sin palabras | Clase (práctica) | No | Solo indicaciones; actividad práctica. Sin campos de respuesta. |
-| 6 | Transferir | La dignidad en entornos digitales | Plataforma | No | Decisión + protocolo con ≥3 acciones seguras. |
-| 7 | Aplicar | **Evaluación 3:** cómic | Clase | Sí | Consigna y rúbrica; el cómic se entrega al docente (40/30/30). Sin campos de respuesta. |
-| 7 | Aplicar | **Evaluación 4:** revisión de cuaderno | Clase | Sí | Lista de chequeo de 5 puntos. El docente califica 60/20/20. |
+| 3 | Discernir | **Evaluación 1:** caso de María | Clase (cuaderno) | Sí | El caso y las 4 preguntas se muestran en la app; se responden en el cuaderno. Casilla «Respondí las 4 preguntas en mi cuaderno». El docente califica 30/40/30. |
+| 3 | Reflexionar | Mis palabras y acciones pueden dignificar o herir | Plataforma | No | Semáforo de frases (4 críticas respetuosas de 8), pregunta (con reintento) y respuesta respetuosa escrita. |
+| 4 | Aplicar | Mini-cartel | Clase (práctica) | No | Indicaciones + casilla «Hice mi mini-cartel en clase». Evidencia en el cuaderno o entregada. |
+| 5 | Aplicar | **Evaluación 2:** compongo por la dignidad (cuento, poema, canción o acróstico) | Clase (cuaderno) | Sí | Indicaciones y rúbrica (40/30/30) + casilla. La composición va al cuaderno. |
+| 5 | Repaso | Prueba de 12 preguntas | Plataforma | No (complementaria, opcional) | Un solo intento por pregunta; muestra aciertos. |
+| 5 | Practicar | Acciones cotidianas de respeto | Plataforma | No (complementaria, opcional) | 2–3 hábitos seguros + plan. |
+| 6 | Aplicar | Teatro relámpago sin palabras (8 situaciones) | Clase (práctica) | No | Indicaciones + casilla. |
+| 6 | Transferir | La dignidad en entornos digitales | Plataforma | No | Decisión (con reintento) + protocolo con ≥3 acciones seguras. |
+| 7 | Aplicar | **Evaluación 3:** cómic | Clase | Sí | Consigna, ejemplo de guion y rúbrica (40/30/30) + casilla «Hice mi cómic y lo entregué». |
 | 7 | Conectar | El precio es… (complementaria, juego externo) | Mixta | No | Opcional. Reflexión en Éthykos; abrir el juego no la completa. |
-| 8 | Reflexionar | Autoevaluación actitudinal | Plataforma | 10 % | 5 aspectos del formato de autoevaluación de Ética (respeto por la clase, trabajo autónomo, participación, uso del material, seguimiento de instrucciones), calificados de 1 a 20 (`selfScores20`), y 5 preguntas abiertas (2 obligatorias). Al terminar se muestran fortalezas (≥18) y oportunidades de mejora (≤14). No se hace heteroevaluación. |
-| 8 | Reflexionar | Lo que estoy aprendiendo: dignidad en acción | Plataforma | No | 5 preguntas de cierre. |
+| 8 | Reflexionar | Autoevaluación actitudinal | Plataforma | 10 % | 5 aspectos de 1 a 20 (`selfScores20`) y 5 preguntas abiertas (2 obligatorias). Fortalezas (≥18) y oportunidades (≤14). No se hace heteroevaluación. |
+| 8 | Reflexionar | Lo que estoy aprendiendo: dignidad en acción | Plataforma | No | 5 preguntas de cierre; la primera muestra lo que el estudiante escribió en la semana 1 (`recall`). |
+
+La revisión de cuaderno (antes Evaluación 4) no está en la plataforma: Ronald la califica en la plataforma oficial del colegio.
 
 ## Cómo funciona la finalización
 
@@ -39,11 +40,11 @@ Lugar: **Clase** = se hace en el salón y el estudiante confirma y registra aqu�
 |---|---|
 | `intro` | Ninguna. |
 | `link` | Ninguna. Abrir el enlace registra `openedAt` solo como indicador. |
-| `question` | Elegir una respuesta (no se exige acertar; en la prueba sí cuenta para la nota). |
+| `question` | Acertar. Una respuesta incorrecta muestra la explicación y permite intentar de nuevo. En la prueba (`scored`) hay un solo intento. |
 | `write` | Al menos `minChars` caracteres. (S) |
 | `pick` | Entre `min` y `max` opciones y ninguna que vulnere la dignidad. |
 | `form` | Campos obligatorios con `minChars`; `maxWords` cuando aplica. (S) |
-| `clase` | Indicaciones de una actividad práctica o de experiencia, con el recuadro de evidencia (cuaderno o entrega). No lleva campos de respuesta; se completa al leerla. |
+| `clase` | Indicaciones de una actividad de clase con el recuadro de evidencia (cuaderno o entrega). No lleva campos de respuesta; se completa con la casilla `confirm` («lo hice en clase»). |
 | `scale` | Todos los aspectos calificados con un entero de 1 a `max` (5 por defecto; 20 en la autoevaluación). |
 | `memory` | Abre el juego independiente (`href`); se completa cuando llega el resultado del juego o con la casilla de juego con tarjetas físicas. |
 
