@@ -82,4 +82,15 @@ test('el contexto del estudiante incluye el grupo de su matrícula activa',async
  assert.equal(context.groupId,'6B');
  assert.deepEqual(context.groupIds,['6B']);
  assert.equal(context.institution.academicYear,'2027');
+ assert.equal(context.gradeLevel,'6');
+});
+
+test('el contexto del estudiante incluye el grado del grupo para mostrar su ruta',async()=>{
+ const data=g=>({memberships:{s1:{schoolA:{role:'student',status:'active'}}},institutions:{schoolA:{profile:{name:'Colegio A',status:'active',academicYear:'2027'}}},academicYears:{schoolA:{2027:{profile:{status:'active'},groups:g}}}});
+ let [c]=await listActiveInstitutionContexts('s1',fakeApp({token:{uid:'s1',role:'student',institutionId:'schoolA'},data:data({'10B':{profile:{status:'active'},enrollments:{s1:{status:'active'}}}})}));
+ assert.equal(c.gradeLevel,'10');
+ [c]=await listActiveInstitutionContexts('s1',fakeApp({token:{uid:'s1',role:'student',institutionId:'schoolA'},data:data({'ONCE':{profile:{status:'active',gradeLevel:'11'},enrollments:{s1:{status:'active'}}}})}));
+ assert.equal(c.gradeLevel,'11');
+ [c]=await listActiveInstitutionContexts('s1',fakeApp({token:{uid:'s1',role:'student',institutionId:'schoolA'},data:data({'X1':{profile:{status:'active'},enrollments:{s1:{status:'active'}}}})}));
+ assert.equal(c.gradeLevel,undefined);
 });

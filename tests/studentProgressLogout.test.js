@@ -2,7 +2,7 @@
 const {test}=require('node:test');const assert=require('node:assert');const fs=require('node:fs');const vm=require('node:vm');
 function load(){
  const html=fs.readFileSync('estudiante.html','utf8');const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1];
- const store={};const el=()=>({textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){},toggle(){}},set onclick(v){}});
+ const store={};const el=()=>({textContent:'',innerHTML:'',style:{},classList:{add(){},remove(){},toggle(){}},querySelectorAll:()=>[],set onclick(v){}});
  const sandbox={console:{...console,error(){}},setTimeout,clearTimeout,Promise,Date,JSON,Math,Number,String,Object,Array,Set,
   localStorage:{getItem:k=>k in store?store[k]:null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]},
   document:{getElementById:()=>el(),addEventListener(){},querySelectorAll:()=>[]},window:{addEventListener(){},scrollTo(){}},
