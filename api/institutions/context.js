@@ -5,6 +5,7 @@ const {
 } = require('../../lib/api/accessControl');
 
 const { getAdmin } = require('../../lib/api/firebaseAdmin');
+const { listTeacherProgress } = require('../../lib/api/teacherProgress');
 
 module.exports = async function (req, res) {
   if (req.method !== 'GET') {
@@ -21,6 +22,12 @@ module.exports = async function (req, res) {
 
     stage = 'VERIFY_USER';
     const user = await requireVerifiedUser(req, app);
+
+    // Vista del profesor: avance de los estudiantes de sus grupos (?view=progress).
+    if (req.query && req.query.view === 'progress') {
+      stage = 'LOAD_TEACHER_PROGRESS';
+      return res.status(200).json({ institutions: await listTeacherProgress(user.uid, app) });
+    }
 
     stage = 'LOAD_INSTITUTION_CONTEXTS';
     const institutions = await listActiveInstitutionContexts(
